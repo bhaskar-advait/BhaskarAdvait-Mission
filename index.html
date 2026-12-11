@@ -589,10 +589,46 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
         </div>
     </section>
 
-    <!-- ============ 5) CONTACT ============ -->
+    <!-- ============ 5) EVENTS ============ -->
+    <style>
+    .events { display: grid; gap: 24px; }
+    .events h3 { font-family: var(--serif); font-weight: 400; font-size: 1.25rem; line-height: 1.3; color: var(--night); }
+    .events p { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+    .media { display: grid; gap: 14px; align-items: start; }
+    .media img { width: 100%; height: auto; border-radius: var(--r-md); }
+    .media img[src="iitid.jpg"] { width: 50%; justify-self: center; }
+    @media (min-width: 700px) { .media { grid-template-columns: 1fr 1fr; } }
+    </style>
+    <section class="wrap section" aria-labelledby="events-title">
+        <h2 id="events-title"><span class="n">5</span>Events I attended</h2>
+        <div class="events">
+            <article class="card">
+                <h3>IoT Expo, Bharat Mandapam, Delhi</h3>
+                <p>2026</p>
+                <div class="media">
+                    <div class="phone">
+                        <video controls playsinline preload="metadata" src="iot.mp4">
+                            <a href="iot.mp4">Watch the video</a>
+                        </video>
+                    </div>
+                    <a href="iot.jpg" target="_blank" rel="noopener"><img src="iot.jpg" alt="IoT Expo at Bharat Mandapam, Delhi" loading="lazy"></a>
+                </div>
+            </article>
+            <article class="card">
+                <h3>E-Summit, IIT Bombay</h3>
+                <p>11–12 December 2025</p>
+                <div class="media">
+                    <a href="iit.jpg" target="_blank" rel="noopener"><img src="iit.jpg" alt="At E-Summit, IIT Bombay" loading="lazy"></a>
+                    <a href="iitid.jpg" target="_blank" rel="noopener"><img src="iitid.jpg" alt="E-Summit ID card" loading="lazy"></a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============ 6) CONTACT ============ -->
     <section class="wrap section" aria-labelledby="contact">
         <div class="card">
-            <h2 id="contact"><span class="n">5</span>Contact me at</h2>
+            <h2 id="contact"><span class="n">6</span>Contact me at</h2>
             <div class="pills">
                 <a class="pill" style="--c:#f5b335" href="https://app.acharyaprashant.org/?id=11-2131173a-44bc-4023-a22d-05d8aeb45638">Acharya Prashant app<small>BHASKAR TIWARI</small></a>
                 <a class="pill" style="--c:#e1306c" href="https://www.instagram.com/bhaskar_emperor?igsh=N3pyczE5bGlnYzI3">Instagram<small>@bhaskar_emperor</small></a>
