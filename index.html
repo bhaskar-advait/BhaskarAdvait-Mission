@@ -448,6 +448,7 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
         <div class="hero-title">
             <p class="hint">You can click images for more results 🧐</p>
             <h1>Voice of Bhaskar with truth 🎙️</h1>
+            <a class="btn" href="#test">Take the Test</a>
         </div>
 
         <div class="hero-visual">
@@ -491,6 +492,31 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
             </div>
         </section>
     </div>
+
+    <!-- ============ CONSCIOUSNESS TEST ============ -->
+    <section class="wrap section" id="test" aria-labelledby="test-title">
+        <div class="card" style="text-align:center">
+            <h2 id="test-title">🧠 Check your consciousness level</h2>
+            <p>Philosophy &amp; Psychology</p>
+            <a class="btn" href="quiz.html">Start Test</a>
+            <p style="margin-top:18px">Share this test</p>
+            <a class="btn" id="test-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" style="background:#25d366">WhatsApp</a>
+            <button class="btn" id="test-copy" type="button" style="border:0;font:inherit;font-weight:700;cursor:pointer">Copy link</button>
+            <p id="test-note" role="status"></p>
+            <script>
+            (function () {
+                var url = new URL("quiz.html", location.href).href;
+                var note = document.getElementById("test-note");
+                document.getElementById("test-wa").href = "https://wa.me/?text=" + encodeURIComponent("🧠 Check your consciousness level: " + url);
+                document.getElementById("test-copy").onclick = function () {
+                    function manual() { note.textContent = url; }
+                    if (!navigator.clipboard) return manual();
+                    navigator.clipboard.writeText(url).then(function () { note.textContent = "Link copied ✓"; }, manual);
+                };
+            })();
+            </script>
+        </div>
+    </section>
 
     <!-- ============ OPERATION 2030 ============ -->
     <section class="wrap section" id="operation-2030" aria-labelledby="mission">
