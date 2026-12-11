@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consciousness with Bhaskar</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#eef0f6; color:#1b1a2e; font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.6; padding:16px; overflow-wrap:anywhere; }
+h1,h2 { font-family:Georgia,serif; font-weight:400; line-height:1.25; margin-bottom:14px; }
+h1 { font-size:1.7rem; } h2 { font-size:1.3rem; }
+h4 { margin-top:12px; }
+.language-screen,.assessment-container,.result-container { max-width:640px; margin:0 auto; }
+.language-card,.question-card,.score-card,.review-card,.gita-community,.final-message,.gift,.share { background:#fff; border:1px solid #d9dce8; border-radius:18px; padding:20px; margin-bottom:16px; }
+.language-card,.score-card,.gift,.share,.gita-community { text-align:center; }
+button,.gita-community a,.btn { display:inline-block; font:inherit; font-weight:700; border:0; border-radius:999px; padding:12px 20px; margin:5px; background:#f5b335; color:#15132b; cursor:pointer; text-decoration:none; }
+button:disabled { opacity:.4; }
+.option-button { display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; margin:8px 0; border-radius:14px; background:#eef0f6; font-weight:500; border:2px solid transparent; }
+.option-button.selected { border-color:#c98a0b; background:#fff3d6; }
+.option-letter { font-weight:700; }
+.navigation { display:flex; justify-content:space-between; }
+.voice-controls { text-align:center; font-size:.85rem; margin-top:12px; }
+.progress,.raw-score,.result-note { text-align:center; color:#5b5d78; margin-bottom:12px; }
+.score-number { font-size:3.5rem; font-weight:700; color:#26245a; }
+.review-correct { border-left:6px solid #1f9d55; }
+.review-wrong { border-left:6px solid #d64545; }
+.more-conscious-answer,.personal-explanation,.quote-box { background:#eef0f6; border-radius:12px; padding:12px; margin-top:12px; }
+.gift { background:#15132b; color:#fff; }
+.share-wa { background:#25d366; }
+</style>
+</head>
+<body>
+<script src="script.js"></script>
+<script>
+(function () {
+    var GIFT = "https://acharyaprashant.org/en/gita/referral?referrerId=2131173a-44bc-4023-a22d-05d8aeb45638";
+    var showResult = renderResult;
+
+    renderResult = function (score, percentage, classification) {
+        showResult(score, percentage, classification);
+
+        var hi = currentLanguage === "hi";
+        var link = location.href.split("#")[0];
+        var msg = (hi
+            ? "मेरा Consciousness Score " + percentage + "% है। आप भी टेस्ट करें: "
+            : "My Consciousness Score is " + percentage + "%. Check yours: ") + link;
+
+        document.querySelector(".score-card").insertAdjacentHTML("afterend",
+            '<div class="share"><h2>' + (hi ? "अपना स्कोर शेयर करें" : "Share your consciousness score") + '</h2>' +
+            '<a class="btn share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">WhatsApp</a>' +
+            '<button type="button" id="copy">Copy link</button><p id="note" role="status"></p></div>' +
+            '<div class="gift"><h2>🎁 ' + (hi ? "टेस्ट पूरा करने पर बधाई!" : "Congratulations on completing the test!") + '</h2>' +
+            '<p>' + (hi ? "PrashantAdvait Foundation की गीता community से जुड़ें। ज़रूरतमंदों के लिए Scholarship उपलब्ध है।"
+                        : "Join the PrashantAdvait Foundation Gita community. Scholarship is available for those who need it.") + '</p>' +
+            '<a class="btn" target="_blank" rel="noopener" href="' + GIFT + '">Click here</a></div>');
+
+        document.querySelector(".result-container").insertAdjacentHTML("beforeend",
+            '<p style="text-align:center">' +
+            '<a class="btn" href="index.html">' + (hi ? "Website पर वापस" : "Back to website") + '</a></p>');
+
+        document.getElementById("copy").onclick = function () {
+            var note = document.getElementById("note");
+            navigator.clipboard.writeText(msg).then(
+                function () { note.textContent = "Copied ✓"; },
+                function () { note.textContent = msg; });
+        };
+        try { sessionStorage.setItem("quizScore", percentage); } catch (e) {}
+        window.scrollTo(0, 0);
+    };
+
+    /* keyboard keys must not reopen questions on the result page */
+    var pick = selectAnswer, next = nextQuestion, prev = previousQuestion;
+    function onResult() { return !!document.querySelector(".result-container"); }
+    selectAnswer = function (i) { if (!onResult()) pick(i); };
+    nextQuestion = function () { if (!onResult()) next(); };
+    previousQuestion = function () { if (!onResult()) prev(); };
+
+    /* one attempt per visit */
+    var done = null;
+    try { done = sessionStorage.getItem("quizScore"); } catch (e) {}
+    if (done === null) {
+        showLanguageSelection();
+    } else {
+        document.body.innerHTML = '<div class="language-screen"><div class="language-card">' +
+            '<h1>Consciousness with Bhaskar</h1>' +
+            '<p>You have already taken the test in this visit.<br>आप इस visit में test दे चुके हैं।</p>' +
+            '<div class="score-number">' + Number(done) + '%</div>' +
+            '<a class="btn" href="index.html">Back to website</a></div></div>';
+    }
+})();
+</script>
+</body>
+</html>
