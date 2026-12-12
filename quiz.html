@@ -45,11 +45,23 @@ button:disabled { opacity:.4; }
             ? "मेरा Consciousness Score " + percentage + "% है। आप भी टेस्ट करें: "
             : "My Consciousness Score is " + percentage + "%. Check yours: ") + link;
 
+        var p = {};
+        try { p = JSON.parse(localStorage.getItem("bhaskarProfile")) || {}; } catch (e) {}
+        var lines = ["Consciousness test result from Voice of Bhaskar with Truth website", "Name: " + (p.name || user)];
+        if (p.contact) lines.push("Mobile/Email: " + p.contact);
+        if (p.prof) lines.push("Profession: " + p.prof);
+        if (p.city) lines.push("City: " + p.city);
+        if (p.country) lines.push("Country: " + p.country);
+        lines.push("Score: " + percentage + "% (Raw " + score + "/40)", "Level: " + classification.en);
+        var adminBox = '<div class="share"><h2>' + (hi ? "क्या आप अपनी details और score admin को भेजना चाहते हैं?" : "Do you want to send your details and score to the admin?") + '</h2>' +
+            '<p>' + (hi ? "जब तक आप बटन नहीं दबाते, कुछ नहीं भेजा जाएगा।" : "Nothing is sent unless you tap the button.") + '</p>' +
+            '<a class="btn share-wa" target="_blank" rel="noopener" href="https://wa.me/918959342071?text=' + encodeURIComponent(lines.join("\n")) + '">' + (hi ? "हाँ, WhatsApp पर भेजें" : "Yes, send on WhatsApp") + '</a></div>';
+
         document.querySelector(".score-card").insertAdjacentHTML("afterend",
             '<div class="share"><h2>' + (hi ? "अपना स्कोर शेयर करें" : "Share your consciousness score") + '</h2>' +
             '<a class="btn share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">WhatsApp</a>' +
             '<button type="button" id="copy">Copy link</button><p id="note" role="status"></p></div>' +
-            '<div class="gift"><h2>🎁 ' + (hi ? "टेस्ट पूरा करने पर बधाई!" : "Congratulations on completing the test!") + '</h2>' +
+            adminBox + '<div class="gift"><h2>🎁 ' + (hi ? "टेस्ट पूरा करने पर बधाई!" : "Congratulations on completing the test!") + '</h2>' +
             '<p>' + (hi ? "PrashantAdvait Foundation की गीता community से जुड़ें। ज़रूरतमंदों के लिए Scholarship उपलब्ध है।"
                         : "Join the PrashantAdvait Foundation Gita community. Scholarship is available for those who need it.") + '</p>' +
             '<a class="btn" target="_blank" rel="noopener" href="' + GIFT + '">Click here</a></div>');
@@ -75,6 +87,10 @@ button:disabled { opacity:.4; }
     nextQuestion = function () { if (!onResult()) next(); };
     previousQuestion = function () { if (!onResult()) prev(); };
 
+    /* login needed */
+    var user = null;
+    try { if (JSON.parse(localStorage.getItem("bhaskarProfile")).contact) user = localStorage.getItem("bhaskarUser"); } catch (e) {}
+    if (!user) { location.replace("index.html#login"); return; }
     /* one attempt per visit */
     var done = null;
     try { done = sessionStorage.getItem("quizScore"); } catch (e) {}
