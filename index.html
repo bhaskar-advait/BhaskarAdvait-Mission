@@ -61,7 +61,7 @@ a:focus-visible, button:focus-visible, video:focus-visible {
     z-index: 100;
 }
 #toTop {
-    position: fixed; right: 18px; bottom: 22px;
+    position: fixed; left: 18px; bottom: 22px;
     width: 48px; height: 48px; border: 0; border-radius: 50%;
     background: var(--night); color: #fff; font-size: 22px; line-height: 1;
     box-shadow: 0 8px 24px rgba(21,19,43,.3);
@@ -463,6 +463,21 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
 .eod-stats div { background: var(--mist); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 4px; }
 .eod-stats b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.1rem, 5vw, 1.9rem); line-height: 1.2; color: var(--night); }
 .eod-stats span { display: block; font-size: .72rem; color: var(--muted); line-height: 1.3; }
+
+.eod-chart { margin: 22px 0 6px; }
+.eod-chart h3 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; color: var(--night); margin-bottom: 8px; }
+.eod-chart svg { display: block; width: 100%; height: auto; }
+.eod-chart text { font-family: var(--sans); fill: var(--muted); font-size: 10px; }
+.eod-chart text.val { fill: var(--night); font-weight: 700; }
+.eod-grid { stroke: var(--line); stroke-width: 1; }
+.eod-line { fill: none; stroke: var(--marigold-deep); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s ease-out; }
+.go .eod-line { stroke-dashoffset: 0; }
+.eod-dot { fill: var(--marigold); stroke: var(--night); stroke-width: 2; opacity: 0; cursor: pointer; transition: opacity .4s; }
+.eod-dot.last { fill: #e5251b; }
+.go .eod-dot { opacity: 1; }
+.eod-tip { margin-top: 8px; font-weight: 600; color: var(--night); min-height: 1.5em; }
+.eod-note { margin-top: 6px; font-size: .8rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .eod-line, .eod-dot { transition: none; } }
 </style>
 </head>
 
@@ -578,6 +593,13 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
                 <div><span>Global milestone</span><b>30 July 2026</b></div>
                 <div><span>Earths needed</span><b>1.73</b></div>
                 <div><span>Overuse rate</span><b>73%</b><span>faster than renewal</span></div>
+            </div>
+            <div class="eod-chart" id="eod-chart">
+                <h3>Earth Overshoot Day: last 10 years</h3>
+                <svg id="eod-svg" viewBox="0 0 400 250" role="img" aria-label="Line chart of Earth Overshoot Day dates from 2017 to 2026"></svg>
+                <p class="eod-tip" id="eod-tip" role="status"></p>
+                <p class="eod-note">A lower line means an earlier date, which means more overuse. Dates are recalculated by Global Footprint Network with its 2026 data, so they can differ from dates reported in earlier years.
+                    Source: <a href="https://overshoot.footprintnetwork.org/newsroom/past-earth-overshoot-days/" style="text-decoration:underline">Global Footprint Network, Past Earth Overshoot Days</a></p>
             </div>
             <a class="btn" href="https://overshoot.footprintnetwork.org/newsroom/press-release-june-2026-english/">Read the source</a>
         </div>
@@ -941,6 +963,58 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     if (location.hash === "#login" && !user()) open(true);
     paint();
+})();
+</script>
+<script>
+(function () {
+    var data = [[2017,8,8],[2018,8,4],[2019,8,6],[2020,8,18],[2021,8,5],[2022,8,2],[2023,8,2],[2024,8,1],[2025,8,1],[2026,7,30]];
+    var host = document.getElementById("eod-chart"), svg = document.getElementById("eod-svg"), tip = document.getElementById("eod-tip");
+    if (!host || !svg) return;
+    var NS = "http://www.w3.org/2000/svg", W = 400, H = 250, L = 52, R = 16, T = 24, B = 34, lo = 208, hi = 235;
+    var pw = W - L - R, ph = H - T - B, last = data.length - 1;
+    function doy(m, d) { return (Date.UTC(2026, m - 1, d) - Date.UTC(2026, 0, 0)) / 864e5; }
+    function day(n, long) { return new Date(Date.UTC(2026, 0, n)).toLocaleDateString("en-GB", { day: "numeric", month: long ? "long" : "short", timeZone: "UTC" }); }
+    function X(i) { return L + i * pw / last; }
+    function Y(v) { return T + (hi - v) / (hi - lo) * ph; }
+    function mk(tag, attrs, text) {
+        var e = document.createElementNS(NS, tag);
+        for (var k in attrs) e.setAttribute(k, attrs[k]);
+        if (text !== undefined) e.textContent = text;
+        svg.appendChild(e); return e;
+    }
+
+    [212, 219, 226, 233].forEach(function (v) {
+        mk("line", { "class": "eod-grid", x1: L, x2: W - R, y1: Y(v), y2: Y(v) });
+        mk("text", { x: L - 8, y: Y(v) + 3, "text-anchor": "end" }, day(v));
+    });
+    data.forEach(function (d, i) { mk("text", { x: X(i), y: H - 12, "text-anchor": "middle" }, d[0]); });
+
+    var pts = data.map(function (d, i) { return X(i).toFixed(1) + " " + Y(doy(d[1], d[2])).toFixed(1); });
+    mk("path", { "class": "eod-line", pathLength: 1, d: "M" + pts.join(" L") });
+
+    function show(i) {
+        var d = data[i];
+        tip.textContent = d[0] + ": " + day(doy(d[1], d[2]), true) + (i === last ? " (highest overshoot ever recorded)" : "");
+    }
+    data.forEach(function (d, i) {
+        var v = doy(d[1], d[2]);
+        var c = mk("circle", { "class": "eod-dot" + (i === last ? " last" : ""), cx: X(i), cy: Y(v), r: 5.5, tabindex: 0, role: "button", "aria-label": d[0] + ": " + day(v, true) });
+        c.style.transitionDelay = (0.25 + i * 0.17) + "s";
+        c.addEventListener("click", function () { show(i); });
+        c.addEventListener("mouseenter", function () { show(i); });
+        c.addEventListener("focus", function () { show(i); });
+    });
+    [0, last].forEach(function (i) {
+        var v = doy(data[i][1], data[i][2]);
+        mk("text", { "class": "val", x: X(i), y: Y(v) - 12, "text-anchor": i ? "end" : "start" }, day(v));
+    });
+    show(last);
+
+    function go() { host.classList.add("go"); }
+    if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { go(); io.disconnect(); } }, { threshold: 0.35 });
+        io.observe(host);
+    } else { go(); }
 })();
 </script>
 <script src="bodh.js"></script>
