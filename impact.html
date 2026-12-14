@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15132b">
+<meta name="description" content="Estimate your monthly personal carbon footprint from home energy, travel, cooking, food and shopping.">
+<title>Know Your Impact | Voice of Bhaskar with Truth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<script>
+(function () {
+    var allowed = false;
+    try {
+        var profile = JSON.parse(localStorage.getItem("bhaskarProfile") || "null");
+        allowed = !!(localStorage.getItem("bhaskarUser") && profile && profile.contact);
+    } catch (e) {}
+    if (allowed) document.documentElement.classList.add("logged-in");
+    else location.replace("index.html#impact-login");
+})();
+</script>
+<style>
+:root {
+    --night: #15132b; --indigo: #26245a; --marigold: #f5b335;
+    --marigold-deep: #c98a0b; --mist: #eef0f6; --paper: #fff;
+    --ink: #1b1a2e; --muted: #5b5d78; --line: #d9dce8;
+    --serif: "Young Serif", Georgia, "Times New Roman", serif;
+    --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html:not(.logged-in) body { visibility: hidden; }
+body { margin: 0; min-height: 100vh; background: var(--mist); color: var(--ink); font: 1rem/1.6 var(--sans); }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+.wrap { width: min(980px, calc(100% - 32px)); margin-inline: auto; }
+.hero { position: relative; overflow: hidden; padding: 80px 0 62px; color: #fff; background: radial-gradient(circle at 82% 20%, rgba(245,179,53,.28), transparent 40%), radial-gradient(circle at 8% 100%, rgba(255,122,47,.17), transparent 42%), var(--night); border-radius: 0 0 34px 34px; }
+.nav { position: absolute; top: 18px; left: max(16px, calc((100% - 980px)/2)); display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #fff; text-decoration: none; font-weight: 700; background: rgba(255,255,255,.08); }
+.nav:hover { background: rgba(255,255,255,.16); }
+.kicker { color: var(--marigold); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { max-width: 720px; margin: 8px 0 12px; font: 400 clamp(2.3rem, 7vw, 4.4rem)/1.08 var(--serif); letter-spacing: -.03em; }
+.hero p { max-width: 650px; margin-bottom: 0; color: #d8d7e8; font-size: 1.08rem; }
+.hero-mark { display: inline-grid; width: 45px; height: 45px; margin-left: 8px; place-items: center; border-radius: 50%; background: var(--marigold); color: var(--night); font: 700 1.1rem var(--sans); vertical-align: 8px; box-shadow: 0 8px 24px rgba(245,179,53,.25); }
+main { padding: 24px 0 64px; }
+.card { margin: 20px 0; padding: clamp(20px, 4vw, 32px); border: 1px solid var(--line); border-radius: 24px; background: var(--paper); box-shadow: 0 14px 36px rgba(21,19,43,.08); }
+.section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font: 400 1.65rem/1.2 var(--serif); color: var(--night); }
+.section-title .n { display: inline-grid; flex: none; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--marigold); font: 700 .9rem var(--sans); }
+.intro { color: var(--muted); margin-bottom: 20px; }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.action {
+    --action-accent: var(--marigold);
+    --action-tint: #fff8e8;
+    --action-delay: 0ms;
+    position: relative; min-height: 205px; overflow: hidden;
+    padding: 66px 19px 19px; border: 1px solid var(--line);
+    border-left: 4px solid var(--action-accent); border-radius: 20px;
+    background: linear-gradient(145deg,#fff 18%,var(--action-tint));
+    box-shadow: 0 8px 20px rgba(21,19,43,.07);
+    animation: actionRise .55s cubic-bezier(.2,.8,.2,1) var(--action-delay) both;
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.action:nth-child(1) { --action-accent: #c98a0b; --action-tint: #fff8e8; --action-delay: 40ms; }
+.action:nth-child(2) { --action-accent: var(--indigo); --action-tint: #f0f0fb; --action-delay: 110ms; }
+.action:nth-child(3) { --action-accent: var(--marigold-deep); --action-tint: #fff8e8; --action-delay: 180ms; }
+.action:nth-child(4) { --action-accent: #ff7a2f; --action-tint: #fff2eb; --action-delay: 250ms; }
+.action:nth-child(5) { --action-accent: var(--night); --action-tint: var(--mist); --action-delay: 320ms; }
+.action::before {
+    content: attr(data-icon); position: absolute; top: 14px; left: 17px;
+    display: grid; width: 38px; height: 38px; place-items: center;
+    border: 1px solid rgba(21,19,43,.06); border-radius: 13px;
+    background: var(--action-tint); font-size: 1.35rem;
+    animation: iconFloat 4.6s ease-in-out var(--action-delay) infinite;
+}
+.action::after {
+    content: attr(data-tag); position: absolute; top: 22px; right: 16px;
+    padding: 5px 9px; border: 1px solid rgba(21,19,43,.08); border-radius: 999px;
+    background: rgba(255,255,255,.72); color: var(--action-accent);
+    font-size: .63rem; font-weight: 700; letter-spacing: .09em;
+}
+.action a { color: var(--indigo); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.action a:hover { color: var(--marigold-deep); }
+.action:hover { transform: translateY(-4px) rotate(-.25deg); border-color: var(--action-accent); box-shadow: 0 16px 30px rgba(21,19,43,.13); }
+.action:nth-child(even):hover { transform: translateY(-4px) rotate(.25deg); }
+.action:focus-within { outline: 3px solid var(--marigold); outline-offset: 3px; }
+@keyframes actionRise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes iconFloat { 0%,100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -3px; rotate: 3deg; } }
+.action b { display: block; margin-bottom: 8px; color: var(--night); font-size: 1.06rem; line-height: 1.3; }
+.action span { display: block; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.notice { margin: 16px 0 0; padding: 12px 14px; border-left: 4px solid var(--marigold); border-radius: 8px; background: #fff8e8; color: #51401d; font-size: .9rem; }
+.group { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.group:first-of-type { border-top: 0; padding-top: 0; }
+.group h3 { margin-bottom: 4px; color: var(--night); font-size: 1.12rem; }
+.group-help { color: var(--muted); font-size: .88rem; margin-bottom: 12px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.field { min-width: 0; }
+.field label { display: block; margin-bottom: 5px; font-size: .91rem; font-weight: 700; color: var(--ink); }
+.field input, .field select { width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #c9ccda; border-radius: 12px; background: #fff; color: var(--ink); }
+.field input::placeholder { color: #9294a8; }
+.unit { margin: 5px 2px 0; color: var(--muted); font-size: .78rem; }
+.full { grid-column: 1 / -1; }
+.form-error { min-height: 1.45em; margin: 10px 0 0; color: #a72d27; font-weight: 600; }
+.primary { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 48px; padding: 11px 22px; border: 0; border-radius: 999px; background: var(--night); color: #fff; font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px rgba(21,19,43,.2); transition: transform .2s, background .2s; }
+.primary:hover { transform: translateY(-2px); background: var(--indigo); }
+.calculate-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.calculate-hint { color: var(--muted); font-size: .86rem; }
+.result-shell { margin-top: 26px; }
+.result-shell[hidden] { display: none; }
+.result-shell.show { animation: resultIn .5s ease-out both; }
+@keyframes resultIn { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+.result-hero { position: relative; overflow: hidden; padding: clamp(22px,4vw,34px); border-radius: 22px; color: #fff; background: radial-gradient(circle at 88% 12%,rgba(245,179,53,.3),transparent 36%), linear-gradient(135deg,var(--night),var(--indigo)); text-align: center; box-shadow: 0 18px 44px rgba(21,19,43,.18); }
+.result-hero::after { content: ""; position: absolute; top: -85px; right: -55px; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(circle,rgba(245,179,53,.24),rgba(245,179,53,0) 70%); pointer-events: none; animation: heroGlow 4.5s ease-in-out infinite alternate; }
+.result-hero > * { position: relative; z-index: 1; }
+@keyframes heroGlow { from { transform: scale(.88); opacity: .65; } to { transform: scale(1.12); opacity: 1; } }
+.result-hero .eyebrow { margin-bottom: 4px; color: #e9e7fa; font-weight: 600; }
+.result-number { display: block; color: var(--marigold); font: 400 clamp(2.5rem, 8vw, 4.5rem)/1.1 var(--serif); font-variant-numeric: tabular-nums; text-shadow: 0 0 28px rgba(245,179,53,.28); animation: numberReveal .65s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes numberReveal { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+.result-unit { color: #e9e7fa; font-weight: 600; }
+.result-year { margin: 12px 0 0; color: #fff; font-size: 1rem; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+.stat { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--mist); }
+.stat small { display: block; color: var(--muted); }
+.stat b { display: block; color: var(--night); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.compare-graph { margin-top: 14px; padding: clamp(18px,3vw,24px); border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg,#fff,#f5f6fb); box-shadow: 0 12px 30px rgba(21,19,43,.06); }
+.compare-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.compare-heading h3 { margin: 0 0 4px; color: var(--night); }
+.compare-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
+.graph-badge { flex: 0 0 auto; padding: 7px 11px; border-radius: 999px; background: #f8ebca; color: var(--night); font-size: .76rem; font-weight: 700; }
+.compare-row { display: grid; grid-template-columns: minmax(110px,1fr) minmax(80px,2fr) auto; align-items: center; gap: 12px; margin: 13px 0; color: var(--ink); font-size: .88rem; }
+.compare-track { height: 13px; overflow: hidden; border-radius: 999px; background: #e8e9f0; }
+.compare-fill { display: block; width: 0; height: 100%; border-radius: inherit; transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.compare-fill.user { background: linear-gradient(90deg,var(--marigold),#ff7a2f); }
+.compare-fill.india { background: linear-gradient(90deg,#65b78b,#3b9570); }
+.compare-fill.global { background: linear-gradient(90deg,#8f83d9,#5544a6); }
+.compare-value { min-width: 92px; color: var(--night); text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.benchmark-note { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.benchmark-note a { color: var(--indigo); font-weight: 700; }
+.breakdown { margin-top: 14px; padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.breakdown-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.breakdown h3 { margin: 0; color: var(--night); }
+.breakdown-subtitle { margin: 5px 0 0; color: var(--muted); font-size: .84rem; }
+.breakdown-insight { margin: 14px 0; padding: 10px 13px; border-radius: 12px; background: #f8ebca; color: var(--night); font-size: .85rem; font-weight: 700; }
+.xy-chart { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 9px; margin-top: 14px; }
+.xy-y-axis { box-sizing: border-box; display: flex; height: 252px; flex-direction: column; justify-content: space-between; padding: 8px 0 36px; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; text-align: right; }
+.xy-plot { position: relative; min-width: 0; height: 252px; border-left: 1px solid var(--line); }
+.xy-plot::after { position: absolute; right: 0; bottom: 36px; left: 0; border-bottom: 1px solid var(--line); content: ""; }
+.xy-gridlines { position: absolute; inset: 8px 0 36px; pointer-events: none; }
+.xy-gridline { position: absolute; right: 0; left: 0; border-top: 1px dashed #d9dbe5; }
+.xy-columns { position: absolute; inset: 8px 0 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(3px,1vw,12px); }
+.xy-column { display: grid; min-width: 0; grid-template-rows: minmax(0,1fr) 36px; }
+.xy-bar-area { position: relative; display: flex; min-height: 0; align-items: flex-end; justify-content: center; }
+.xy-bar { position: absolute; bottom: 0; width: min(54px,62%); height: 0; border-radius: 12px 12px 3px 3px; background: linear-gradient(180deg,#f5c452,#ff7a2f); box-shadow: 0 5px 16px rgba(201,138,11,.18); transition: height .95s cubic-bezier(.2,.8,.2,1); }
+.xy-column:not(:first-child) .xy-bar { background: linear-gradient(180deg,#9c91e3,#5544a6); box-shadow: 0 5px 16px rgba(85,68,166,.16); }
+.xy-value { position: absolute; z-index: 1; bottom: calc(var(--bar-height) + 4px); left: 50%; color: var(--night); font-size: clamp(.6rem,.9vw,.76rem); font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); }
+.xy-label { display: flex; align-items: flex-start; justify-content: center; padding: 5px 2px 0; color: var(--muted); font-size: .72rem; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.result-copy { margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
+.share-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.share-row .primary { flex: 1 1 160px; }
+.share-wa { background: #25d366; color: #06210f; }
+.share-wa:hover { background: #3be67b; }
+.share-alt { border: 1px solid var(--night); background: transparent; color: var(--night); box-shadow: none; }
+.share-alt:hover { color: #fff; }
+.share-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+.admin-share { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--mist); }
+.admin-share h3 { margin: 0 0 6px; color: var(--night); font-size: 1.05rem; }
+.admin-share p { margin: 0 0 12px; color: var(--muted); font-size: .88rem; }
+details { margin-top: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: pointer; }
+.sources { padding: 0 18px 16px; color: var(--muted); font-size: .84rem; }
+.sources li { margin: 8px 0; }
+.sources a { color: var(--indigo); }
+.footer { padding: 8px 0 32px; color: var(--muted); font-size: .82rem; text-align: center; }
+@media (max-width: 620px) {
+    .hero { padding: 76px 0 48px; border-radius: 0 0 26px 26px; }
+    .actions, .fields, .result-grid { grid-template-columns: 1fr; }
+    .action { min-height: 0; }
+    .full { grid-column: auto; }
+    .xy-chart { grid-template-columns: 34px minmax(0,1fr); gap: 6px; }
+    .xy-value, .xy-label { font-size: .62rem; }
+    .compare-row { grid-template-columns: 92px minmax(55px,1fr) auto; gap: 8px; font-size: .78rem; }
+    .compare-value { min-width: 76px; font-size: .76rem; }
+    .compare-heading { align-items: flex-start; }
+    .graph-badge { font-size: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+    <a class="nav" href="index.html#know-your-impact" aria-label="Back to Know your impact section">← Back to site</a>
+    <div class="wrap">
+        <div class="kicker">Know your impact</div>
+        <h1>Your footprint,<br>made visible.<span class="hero-mark" aria-hidden="true">CO₂</span></h1>
+        <p>Estimate your monthly footprint from home energy, travel, cooking, food and shopping. Then share your total or start with a small change.</p>
+    </div>
+</header>
+<main class="wrap">
+    <section class="card" aria-labelledby="actions-title">
+        <h2 class="section-title" id="actions-title"><span class="n">✦</span>Small moves, real momentum</h2>
+        <p class="intro">You can start making a difference without calculating anything first. Pick one idea that feels doable this month.</p>
+        <div class="actions">
+            <div class="action" data-icon="🌱" data-tag="PERSONAL CHOICE"><b>Having one fewer child</b><span>Family size is a personal choice. One developed-country model estimated that having one fewer child could avoid 58.6 tonnes of CO₂e per year when future descendants are included. This is not a newborn’s direct annual emissions or a universal figure. At a rough 22 kg per mature tree per year, it equals about 2,664 tree-years of absorption. <a href="https://doi.org/10.1088/1748-9326/aa7e1e" target="_blank" rel="noopener noreferrer">Read the study</a> · <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:52021SC0651" target="_blank" rel="noopener noreferrer">Tree estimate</a> · <a href="https://doi.org/10.1088/1748-9326/aab213" target="_blank" rel="noopener noreferrer">Methodology discussion</a></span></div>
+            <div class="action" data-icon="🛍️" data-tag="CONSUME LESS"><b>Reduce overconsumption</b><span>Earth Overshoot Day shows how humanity uses resources faster than Earth can regenerate them. <a href="index.html#overshoot">Visit the Earth Overshoot Day section</a>.</span></div>
+            <div class="action" data-icon="🐄" data-tag="FOOD CHOICES"><b>Reduce meat and dairy</b><span>Explore animal welfare and farming impacts with <a href="https://www.greenpeace.org.uk/challenges/meat-and-dairy/" target="_blank" rel="noopener noreferrer">Greenpeace UK</a>, compare food emissions with <a href="https://ourworldindata.org/grapher/food-footprints?view_type=commodity&amp;impact=carbon&amp;unit=per_kg&amp;by_stage=combined" target="_blank" rel="noopener noreferrer">Our World in Data</a>, or <a href="https://www.instagram.com/reel/DgLGlqxNxEV/?bqrl=Y2s1OXIxZDE2NnM2" target="_blank" rel="noopener noreferrer">watch this reel about being vegan</a>.</span></div>
+            <div class="action" data-icon="📣" data-tag="SPEAK UP"><b>Question climate denial</b><span>Check claims—even from celebrities, public figures or people you respect—and speak up respectfully. A 2025 study attributed two-thirds of warming between 1990 and 2020 to emissions from the wealthiest 10%. <a href="https://www.iiasa.ac.at/news/may-2025/worlds-wealthiest-10-caused-two-thirds-of-global-warming-since-1990" target="_blank" rel="noopener noreferrer">Read the IIASA study summary</a>.</span></div>
+            <div class="action" data-icon="⚡" data-tag="ENERGY"><b>Use less fossil fuel</b><span>Coal, oil and gas account for around 68% of global greenhouse-gas emissions and nearly 90% of carbon dioxide emissions. Walk, cycle, take public transport or save electricity when you can. <a href="https://www.un.org/en/climatechange/science/causes-effects-climate-change" target="_blank" rel="noopener noreferrer">Read the UN explanation</a>.</span></div>
+        </div>
+    </section>
+    <section class="card" aria-labelledby="calculator-title">
+        <h2 class="section-title" id="calculator-title"><span class="n">1</span>Build your monthly estimate</h2>
+        <p class="intro">Add the details you know. Leave unused travel or fuel at 0. Your diet and shopping choices are required because the estimate includes those categories.</p>
+        <form id="impact-form" novalidate>
+            <div class="group">
+                <h3>🏠 Home electricity</h3>
+                <p class="group-help">Your household bill is divided by the number of people in your family.</p>
+                <div class="fields">
+                    <div class="field"><label for="units">Monthly electricity use</label><input id="units" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Units (kWh) per month · factor 0.675 kg CO₂/kWh</p></div>
+                    <div class="field"><label for="family">People in your household</label><input id="family" type="number" min="1" step="1" inputmode="numeric" value="1"><p class="unit">Used to estimate your share of electricity and cooking fuel</p></div>
+                </div>
+            </div>
+            <div class="group">
+                <h3>🛵 Monthly travel</h3>
+                <p class="group-help">Enter your own distance travelled in kilometres for a typical month.</p>
+                <div class="fields">
+                    <div class="field"><label for="bike">Motorbike</label><input id="bike" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0458 kg CO₂/km</p></div>
+                    <div class="field"><label for="scooty">Scooty</label><input id="scooty" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0377 kg CO₂/km</p></div>
+                    <div class="field"><label for="bus">Bus</label><input id="bus" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0152 kg CO₂/passenger-km</p></div>
+                    <div class="field"><label for="train">Train</label><input id="train" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0079 kg CO₂/passenger-km</p></div>
+                    <div class="field"><label for="auto-fuel">Auto rickshaw fuel</label><select id="auto-fuel"><option value="0.1077">CNG</option><option value="0.1135">Petrol</option><option value="0.1322">Diesel</option></select><p class="unit">Choose fuel for your auto distance</p></div>
+                    <div class="field"><label for="auto-km">Auto rickshaw distance</label><input id="auto-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month</p></div>
+                    <div class="field"><label for="car-fuel">Car fuel</label><select id="car-fuel"><option value="0.145">Petrol</option><option value="0.068">CNG</option><option value="0.175">Diesel</option></select><p class="unit">Choose fuel for your car distance</p></div>
+                    <div class="field"><label for="car-km">Car distance</label><input id="car-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month</p></div>
+                    <div class="field"><label for="flight-km">Domestic commercial flight</label><input id="flight-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Passenger-km / month · 0.121 kg CO₂/passenger-km</p></div>
+                    <div class="field"><label for="jet-km">Private jet</label><input id="jet-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Passenger-km / month · estimated 1.15 kg CO₂/passenger-km</p></div>
+                </div>
+            </div>
+            <div class="group">
+                <h3>🔥 Cooking fuel</h3>
+                <p class="group-help">Choose the fuel used at home. Household cooking emissions are divided by your household size.</p>
+                <div class="fields">
+                    <div class="field"><label for="cooking">Cooking fuel</label><select id="cooking"><option value="none">None / not sure</option><option value="lpg">LPG cylinder</option><option value="png">Pipeline natural gas (PNG)</option></select></div>
+                    <div class="field" id="lpg-field" hidden><label for="lpg-cylinders">LPG cylinders used at home</label><input id="lpg-cylinders" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">14.2 kg cylinders per year · 42.36 kg CO₂/cylinder</p></div>
+                    <div class="field" id="png-field" hidden><label for="png-usage">Monthly PNG usage at home</label><input id="png-usage" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">SCM per month · 2.02 kg CO₂e/SCM</p></div>
+                </div>
+            </div>
+            <div class="group">
+                <h3>🥗 Food & shopping</h3>
+                <p class="group-help">These are broad monthly estimates, not measurements of every item you buy or eat.</p>
+                <div class="fields">
+                    <div class="field"><label for="diet">Which best describes your diet?</label><select id="diet" required><option value="">Choose a diet</option><option value="70">Vegan · ~70 kg CO₂e/month (approx.)</option><option value="125">Pure vegetarian · 125 kg/month</option><option value="180">Occasional non-veg / eggetarian · 180 kg/month</option><option value="240">Regular non-veg · 240 kg/month</option></select></div>
+                    <div class="field"><label for="shopping">Which best describes your shopping?</label><select id="shopping" required><option value="">Choose a shopping habit</option><option value="25">Minimal shopping · 25 kg/month</option><option value="45">Normal shopping · 45 kg/month</option><option value="75">Frequent shopping · 75 kg/month</option></select></div>
+                </div>
+            </div>
+            <p id="form-error" class="form-error" role="alert"></p>
+            <div class="calculate-row"><button class="primary" type="submit">Calculate my footprint <span aria-hidden="true">→</span></button><span class="calculate-hint">Your inputs stay in this browser. They are not sent to the site.</span></div>
+        </form>
+        <section class="result-shell" id="results" aria-labelledby="result-title" hidden>
+            <div class="result-hero">
+                <p class="eyebrow" id="result-title">Your estimated monthly footprint</p>
+                <strong class="result-number"><span id="monthly-total">0.00</span></strong>
+                <span class="result-unit">kg CO₂ / month</span>
+                <p class="result-year">About <strong><span id="annual-total">0.00</span> kg CO₂ per year</strong></p>
+            </div>
+            <div class="stats"><div class="stat"><small>Compared with India average*</small><b id="india-compare">—</b></div><div class="stat"><small>Compared with global average*</small><b id="global-compare">—</b></div></div>
+            <div class="compare-graph" aria-labelledby="compare-title">
+                <div class="compare-heading"><div><h3 id="compare-title">Your monthly footprint, in context</h3><p>Same scale for all three estimates.</p></div><span class="graph-badge">kg CO₂ / month</span></div>
+                <div class="compare-row"><span>Your estimate</span><span class="compare-track" aria-hidden="true"><span class="compare-fill user" id="compare-user-bar"></span></span><strong class="compare-value" id="compare-user-value">—</strong></div>
+                <div class="compare-row"><span>India average</span><span class="compare-track" aria-hidden="true"><span class="compare-fill india" id="compare-india-bar"></span></span><strong class="compare-value" id="compare-india-value">~167 kg</strong></div>
+                <div class="compare-row"><span>Global average</span><span class="compare-track" aria-hidden="true"><span class="compare-fill global" id="compare-global-bar"></span></span><strong class="compare-value" id="compare-global-value">~383 kg</strong></div>
+                <p class="benchmark-note">These rounded per-person benchmarks come from the IEA’s 2023 report: India ~2.0 tonnes/year ÷ 12 ≈ 167 kg/month; global ~4.6 tonnes/year ÷ 12 ≈ 383 kg/month. They are national averages, not measurements of an individual household. <a href="https://www.iea.org/reports/CO2-emissions-in-2023/energy-intensive-economic-growth-compounded-by-unfavourable-weather-pushed-emissions-up-in-china-and-india" target="_blank" rel="noopener noreferrer">See the IEA figures</a>.</p>
+            </div>
+            <div class="breakdown">
+                <div class="breakdown-head"><div><h3>Where your estimate comes from</h3><p class="breakdown-subtitle">X-axis: category · Y-axis: estimated kg CO₂/month.</p></div><span class="graph-badge">High → low</span></div>
+                <p class="breakdown-insight" id="breakdown-insight" aria-live="polite"></p>
+                <div id="breakdown-rows"></div>
+            </div>
+            <div class="result-grid">
+                <article class="result-card"><h3>🌳 Tree equivalent</h3><p id="tree-result">Calculate first to see your estimate.</p><p class="result-copy">A mature tree absorbs about 22 kg CO₂ in a year on average. This is a scale comparison, not a promise that trees can offset emissions.</p></article>
+                <article class="result-card"><h3>❄️ Arctic sea-ice scale estimate</h3><p id="ice-result">Calculate first to see your estimate.</p><p class="result-copy">Uses a study’s observed long-term relationship of about 3 m² September sea-ice-area loss per tonne of CO₂. This is a global statistical scale estimate, not a specific patch melting because of one person’s emissions.</p></article>
+            </div>
+            <p class="notice"><strong>Heat & wildlife:</strong> IPBES estimates that around 1 million species face extinction risk from human activity overall. Climate change is one pressure, alongside habitat loss and other drivers. Extreme heat and marine heatwaves are already harming vulnerable ecosystems.</p>
+            <div class="share-row"><button class="primary" id="share-result" type="button">Share result</button><a class="primary share-wa" id="share-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><button class="primary share-alt" id="copy-result" type="button">Copy result</button></div>
+            <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+            <div class="admin-share">
+                <h3>Do you want to send your CO₂ result and login details to the admin?</h3>
+                <p>The WhatsApp draft includes your name, mobile/email, profession, city, country and CO₂ breakdown. Nothing is sent unless you open WhatsApp and tap Send. This site does not ask for a password.</p>
+                <a class="primary share-wa" id="admin-share-whatsapp" href="https://wa.me/918959342071" target="_blank" rel="noopener noreferrer">Yes, send on WhatsApp</a>
+            </div>
+            <p class="result-copy">*India and global figures are rough annual per-person CO₂ benchmarks converted to monthly estimates. They use national emissions data, so they are not a like-for-like comparison with this broader personal lifestyle estimate.</p>
+            <details>
+                <summary>How this estimate works & sources</summary>
+                <div class="sources">
+                    <p>The calculator follows the factors and formulas shown beside each input. Transport, diet, shopping and private-jet values include estimates or averages; they are not a formal personal emissions audit. Some published factors are expressed as CO₂e while this simplified display says CO₂, so treat the combined total as an awareness estimate.</p>
+                    <ul>
+                        <li>Electricity: <a href="https://cea.nic.in/cdm-co2-baseline-view?lang=en" target="_blank" rel="noopener noreferrer">Central Electricity Authority, CO₂ Baseline Database</a>.</li>
+                        <li>Road, rail and air transport: <a href="https://indiaghgp.org/transport-emission-factors" target="_blank" rel="noopener noreferrer">India GHG Program transport emission factors</a>. Vehicle values depend on model, fuel and occupancy; the calculator uses the supplied fixed estimates.</li>
+                        <li>LPG and natural gas: <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html" target="_blank" rel="noopener noreferrer">IPCC 2006 Guidelines, Energy</a> and <a href="https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting" target="_blank" rel="noopener noreferrer">UK government greenhouse-gas conversion factors</a>.</li>
+                        <li>Food context: <a href="https://ourworldindata.org/food-choice-vs-eating-local" target="_blank" rel="noopener noreferrer">Our World in Data, food and emissions</a>. The vegan estimate (~70 kg CO₂e/month) is rounded from a peer-reviewed Icelandic study reporting 2.3 kg CO₂e/person/day among 68 vegans; it is not India-specific. <a href="https://doi.org/10.18261/ntfe.22.5.140" target="_blank" rel="noopener noreferrer">Read the study</a>. Other diet-category values are broad illustrative estimates.</li>
+                        <li>Tree comparison: <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC124374" target="_blank" rel="noopener noreferrer">European Commission Joint Research Centre</a>.</li>
+                        <li>Arctic sea-ice relationship: <a href="https://www.science.org/doi/10.1126/science.aag2345" target="_blank" rel="noopener noreferrer">Notz & Stroeve, Science (2016)</a>.</li>
+                        <li>Biodiversity context: <a href="https://ipbes.net/global-assessment" target="_blank" rel="noopener noreferrer">IPBES Global Assessment</a> and <a href="https://www.ipcc.ch/report/ar6/wg2/" target="_blank" rel="noopener noreferrer">IPCC Sixth Assessment, impacts and adaptation</a>.</li>
+                        <li>Per-person benchmarks: <a href="https://www.iea.org/reports/co2-emissions-in-2023" target="_blank" rel="noopener noreferrer">IEA CO₂ Emissions in 2023</a> and <a href="https://globalcarbonbudget.org/" target="_blank" rel="noopener noreferrer">Global Carbon Budget</a>.</li>
+                    </ul>
+                </div>
+            </details>
+        </section>
+    </section>
+</main>
+<footer class="footer wrap">A simple estimate for awareness. Understanding your impact can be a starting point for changing it.</footer>
+<script>
+(function () {
+    var form = document.getElementById("impact-form");
+    var cooking = document.getElementById("cooking");
+    var results = document.getElementById("results");
+    var error = document.getElementById("form-error");
+    var INDIA_AVERAGE = 167, GLOBAL_AVERAGE = 383;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function number(id) {
+        var value = Number(document.getElementById(id).value);
+        return Number.isFinite(value) && value > 0 ? value : 0;
+    }
+    function format(value) {
+        return Number(value).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function updateComparisonGraph(monthly) {
+        var max = Math.max(monthly, INDIA_AVERAGE, GLOBAL_AVERAGE, 1);
+        var rows = [
+            { bar: "compare-user-bar", value: "compare-user-value", amount: monthly },
+            { bar: "compare-india-bar", value: "compare-india-value", amount: INDIA_AVERAGE },
+            { bar: "compare-global-bar", value: "compare-global-value", amount: GLOBAL_AVERAGE }
+        ];
+        rows.forEach(function (row) {
+            var bar = document.getElementById(row.bar);
+            var width = Math.max(0, Math.min(100, row.amount / max * 100)) + "%";
+            document.getElementById(row.value).textContent = format(row.amount) + " kg";
+            bar.style.width = reduceMotion ? width : "0%";
+            if (!reduceMotion) {
+                void bar.offsetWidth;
+                requestAnimationFrame(function () { bar.style.width = width; });
+            }
+        });
+    }
+    function animate(el, target, decimals) {
+        if (reduceMotion) {
+            el.textContent = Number(target).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+            return;
+        }
+        var start = performance.now(), duration = 900;
+        function frame(now) {
+            var progress = Math.min(1, (now - start) / duration);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = (target * eased).toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+            if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+    }
+    function updateCookingFields() {
+        document.getElementById("lpg-field").hidden = cooking.value !== "lpg";
+        document.getElementById("png-field").hidden = cooking.value !== "png";
+    }
+    function addBreakdown(rows) {
+        var host = document.getElementById("breakdown-rows");
+        host.textContent = "";
+        var ranked = rows.slice().sort(function (a, b) { return b.value - a.value; });
+        var max = Math.max.apply(null, ranked.map(function (row) { return row.value; }).concat([1]));
+        if (ranked.length) {
+            document.getElementById("breakdown-insight").textContent = "Highest: " + ranked[0].label + " (" + format(ranked[0].value) + " kg/month) · Lowest: " + ranked[ranked.length - 1].label + " (" + format(ranked[ranked.length - 1].value) + " kg/month)";
+        }
+        var rawStep = max / 4;
+        var magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+        var step = Math.ceil(rawStep / magnitude) * magnitude;
+        var axisMax = step * 4;
+        var chart = document.createElement("div");
+        chart.className = "xy-chart";
+        chart.setAttribute("role", "group");
+        chart.setAttribute("aria-label", "Estimated monthly CO₂ contribution by category, ranked highest to lowest.");
+        var yAxis = document.createElement("div");
+        yAxis.className = "xy-y-axis";
+        yAxis.setAttribute("aria-hidden", "true");
+        var plot = document.createElement("div");
+        plot.className = "xy-plot";
+        var gridlines = document.createElement("div");
+        gridlines.className = "xy-gridlines";
+        gridlines.setAttribute("aria-hidden", "true");
+        for (var tickIndex = 0; tickIndex <= 4; tickIndex++) {
+            var tick = axisMax - step * tickIndex;
+            var tickLabel = document.createElement("span");
+            tickLabel.textContent = tick.toLocaleString(undefined, { maximumFractionDigits: 1 });
+            yAxis.appendChild(tickLabel);
+            var line = document.createElement("span");
+            line.className = "xy-gridline";
+            line.style.top = (tickIndex / 4 * 100) + "%";
+            gridlines.appendChild(line);
+        }
+        var columns = document.createElement("div");
+        columns.className = "xy-columns";
+        ranked.forEach(function (row) {
+            var column = document.createElement("div");
+            column.className = "xy-column";
+            var area = document.createElement("div");
+            area.className = "xy-bar-area";
+            var bar = document.createElement("span");
+            bar.className = "xy-bar";
+            bar.setAttribute("aria-hidden", "true");
+            var percent = Math.max(0, Math.min(100, row.value / axisMax * 100));
+            bar.style.height = reduceMotion ? percent + "%" : "0%";
+            var value = document.createElement("span");
+            value.className = "xy-value";
+            value.style.setProperty("--bar-height", percent + "%");
+            value.textContent = Number(row.value).toLocaleString(undefined, { maximumFractionDigits: 1 });
+            area.appendChild(bar);
+            area.appendChild(value);
+            var label = document.createElement("span");
+            label.className = "xy-label";
+            label.textContent = row.label;
+            column.appendChild(area);
+            column.appendChild(label);
+            columns.appendChild(column);
+            if (!reduceMotion) requestAnimationFrame(function () { bar.style.height = percent + "%"; });
+        });
+        plot.appendChild(gridlines);
+        plot.appendChild(columns);
+        chart.appendChild(yAxis);
+        chart.appendChild(plot);
+        host.appendChild(chart);
+    }
+    function fallbackCopy(text, status) {
+        var field = document.createElement("textarea");
+        field.value = text; field.setAttribute("readonly", "");
+        field.style.position = "fixed"; field.style.opacity = "0";
+        document.body.appendChild(field); field.select();
+        try {
+            status.textContent = document.execCommand("copy") ? "Your total and calculator link are copied." : "Copy was unavailable. Please copy the result manually.";
+        } catch (e) { status.textContent = "Copy was unavailable. Please copy the result manually."; }
+        document.body.removeChild(field);
+    }
+    function setShareLinks(monthly, annual, categories) {
+        var message = "My estimated footprint: " + format(monthly) + " kg CO₂/month (" + format(annual) + " kg CO₂/year). Calculate yours: " + location.href.split("#")[0];
+        document.getElementById("share-whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(message);
+        document.getElementById("share-result").onclick = function () {
+            if (navigator.share) navigator.share({ title: "My CO₂ footprint estimate", text: message }).catch(function () {});
+            else window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener");
+        };
+        document.getElementById("copy-result").onclick = function () {
+            var status = document.getElementById("share-status");
+            function done() { status.textContent = "Your total and calculator link are copied."; }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(message).then(done).catch(function () { fallbackCopy(message, status); });
+            else fallbackCopy(message, status);
+        };
+        var profile = {}, accountName = "", adminLines = [];
+        try {
+            profile = JSON.parse(localStorage.getItem("bhaskarProfile") || "{}") || {};
+            accountName = localStorage.getItem("bhaskarUser") || "";
+        } catch (e) {}
+        adminLines.push("Login profile:", "Name: " + (profile.name || accountName));
+        if (profile.contact) adminLines.push("Mobile/Email: " + profile.contact);
+        if (profile.prof) adminLines.push("Profession: " + profile.prof);
+        if (profile.city) adminLines.push("City: " + profile.city);
+        if (profile.country) adminLines.push("Country: " + profile.country);
+        adminLines.push("", "Know Your Impact result from Voice of Bhaskar with Truth", "Monthly total: " + format(monthly) + " kg CO₂", "Annual total: " + format(annual) + " kg CO₂", "Category breakdown:");
+        categories.forEach(function (row) { adminLines.push(row.label + ": " + format(row.value) + " kg CO₂"); });
+        document.getElementById("admin-share-whatsapp").href = "https://wa.me/918959342071?text=" + encodeURIComponent(adminLines.join("\n"));
+    }
+    function calculate(event) {
+        event.preventDefault(); error.textContent = "";
+        var numericInputs = form.querySelectorAll('input[type="number"]');
+        for (var i = 0; i < numericInputs.length; i++) {
+            var raw = numericInputs[i].value;
+            if (raw !== "" && (!Number.isFinite(Number(raw)) || Number(raw) < 0)) {
+                error.textContent = "Enter 0 or a positive number in each amount field.";
+                numericInputs[i].focus(); return;
+            }
+        }
+        var family = number("family"), units = number("units");
+        var lpg = number("lpg-cylinders"), png = number("png-usage");
+        if (!family || family < 1 || family % 1 !== 0) {
+            error.textContent = "Please enter a whole number of at least 1 person in your household.";
+            document.getElementById("family").focus(); return;
+        }
+        if (!document.getElementById("diet").value || !document.getElementById("shopping").value) {
+            error.textContent = "Choose a diet and shopping habit to complete the estimate.";
+            if (!document.getElementById("diet").value) document.getElementById("diet").focus();
+            else document.getElementById("shopping").focus();
+            return;
+        }
+        var electricity = (units / family) * 0.675;
+        var transport = number("bike") * 0.0458 + number("scooty") * 0.0377 + number("bus") * 0.0152
+            + number("train") * 0.0079 + number("auto-km") * Number(document.getElementById("auto-fuel").value)
+            + number("car-km") * Number(document.getElementById("car-fuel").value)
+            + number("flight-km") * 0.121 + number("jet-km") * 1.15;
+        var fuel = 0;
+        if (cooking.value === "lpg") fuel = (lpg * 42.36) / (12 * family);
+        if (cooking.value === "png") fuel = (png * 2.02) / family;
+        var food = Number(document.getElementById("diet").value);
+        var shopping = Number(document.getElementById("shopping").value);
+        var monthly = electricity + transport + fuel + food + shopping;
+        var annual = monthly * 12;
+        var trees = Math.ceil(annual / 22);
+        var iceMonthly = monthly * 0.003;
+        var iceAnnual = annual * 0.003;
+        var categories = [
+            { label: "Electricity", value: electricity },
+            { label: "Travel", value: transport },
+            { label: "Cooking", value: fuel },
+            { label: "Food", value: food },
+            { label: "Shopping", value: shopping }
+        ];
+        animate(document.getElementById("monthly-total"), monthly, 2);
+        animate(document.getElementById("annual-total"), annual, 2);
+        document.getElementById("tree-result").textContent = "To absorb your estimated annual CO₂, about " + trees.toLocaleString() + " mature trees would need to work for one full year.";
+        document.getElementById("ice-result").textContent = "For the CO₂ in your monthly footprint: about " + format(iceMonthly) + " m². Annualized estimate: about " + format(iceAnnual) + " m² of September Arctic sea-ice area.";
+        document.getElementById("india-compare").textContent = format(monthly / INDIA_AVERAGE * 100) + "% of ~167 kg/month";
+        document.getElementById("global-compare").textContent = format(monthly / GLOBAL_AVERAGE * 100) + "% of ~383 kg/month";
+        updateComparisonGraph(monthly);
+        addBreakdown(categories); setShareLinks(monthly, annual, categories);
+        results.hidden = false; results.classList.remove("show"); void results.offsetWidth; results.classList.add("show");
+        results.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    cooking.addEventListener("change", updateCookingFields);
+    form.addEventListener("submit", calculate);
+    updateCookingFields();
+})();
+</script>
+</body>
+</html>
