@@ -535,6 +535,17 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
     @keyframes shimmer { 0% { left: -60%; } 60%, 100% { left: 130%; } }
     @keyframes softpulse { 50% { box-shadow: 0 0 0 9px rgba(245,179,53,.25); } }
 }
+.page-share { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; }
+.page-share-label { margin: 0 0 9px; color: var(--muted); font-size: .88rem; font-weight: 700; }
+.page-share-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.page-share-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 17px; border: 1px solid transparent; border-radius: 999px; font: inherit; font-size: .88rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s, background .2s; }
+.page-share-btn:hover { transform: translateY(-2px); }
+.page-share-wa { background: #25d366; color: #06210f; }
+.page-share-wa:hover { background: #3be67b; }
+.page-share-copy { border-color: var(--line); background: #fff; color: var(--night); }
+.page-share-copy:hover { background: var(--mist); }
+.page-share-note { min-height: 1.3em; margin: 7px 0 0; color: var(--muted); font-size: .8rem; }
+.daily-share { margin-top: 14px; border-top: 0; padding-top: 0; }
 </style>
 </head>
 
@@ -719,7 +730,15 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
         <div class="card impact-card">
             <h2 id="impact-title"><span class="n">3</span>Know your impact 🌱</h2>
             <p>Your carbon footprint, calculated from your daily choices.</p>
-            <span class="soon">Coming soon...</span>
+            <a class="btn" href="impact.html">Open the CO₂ calculator →</a>
+            <div class="page-share" aria-label="Share Know Your Impact">
+                <p class="page-share-label">Share Know Your Impact</p>
+                <div class="page-share-row">
+                    <a class="page-share-btn page-share-wa" id="impact-share-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <button class="page-share-btn page-share-copy" id="impact-share-copy" type="button">Copy link</button>
+                </div>
+                <p class="page-share-note" id="impact-share-note" role="status" aria-live="polite"></p>
+            </div>
         </div>
     </section>
 
@@ -736,6 +755,14 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
             <p>One minute a day for the planet. 🌍</p>
             <span class="daily-btn">Log today’s activity ✨ <i>→</i></span>
         </a>
+        <div class="page-share daily-share" aria-label="Share Daily Activity">
+            <p class="page-share-label">Share Daily Activity</p>
+            <div class="page-share-row">
+                <a class="page-share-btn page-share-wa" id="daily-share-wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <button class="page-share-btn page-share-copy" id="daily-share-copy" type="button">Copy link</button>
+            </div>
+            <p class="page-share-note" id="daily-share-note" role="status" aria-live="polite"></p>
+        </div>
     </section>
 
     <!-- ============ 5) WHAT HUMANITY NEEDS ============ -->
@@ -970,7 +997,7 @@ document.addEventListener("DOMContentLoaded", function () {
 (function () {
     var KEY = "bhaskarUser", PROFILE = "bhaskarProfile", OWNER = "918959342071";
     var $ = function (id) { return document.getElementById(id); };
-    var modal = $("login-modal"), btn = $("login-btn"), goQuiz = false, goFb = false;
+    var modal = $("login-modal"), btn = $("login-btn"), goQuiz = false, goFb = false, goImpact = false;
 
     function user() {
         try {
@@ -985,8 +1012,8 @@ document.addEventListener("DOMContentLoaded", function () {
         $("login-out-view").hidden = !u;
         $("login-who").textContent = u || "";
     }
-    function open(thenQuiz, intro) {
-        goQuiz = !!thenQuiz; goFb = false; paint();
+    function open(thenQuiz, intro, thenImpact) {
+        goQuiz = !!thenQuiz; goFb = false; goImpact = !!thenImpact; paint();
         $("login-intro").textContent = intro || (thenQuiz ? "Enter your details to take the consciousness test. No password needed." : "Enter your details to continue. No password needed."); $("login-err").textContent = ""; modal.classList.add("open"); }
     function close() { modal.classList.remove("open"); }
 
@@ -1006,6 +1033,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try { localStorage.setItem(PROFILE, JSON.stringify({ name: name, contact: contact, prof: prof, city: city, country: country })); } catch (e) {}
         paint(); close();
         if (goQuiz) setTimeout(function () { location.href = "quiz.html"; }, 300);
+        else if (goImpact) setTimeout(function () { location.href = "impact.html"; }, 300);
         else if (goFb) openFb();
     };
     $("login-out").onclick = function () { try { localStorage.removeItem(KEY); localStorage.removeItem(PROFILE); } catch (e) {} paint(); close(); };
@@ -1042,7 +1070,13 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll('a[href="quiz.html"]').forEach(function (a) {
         a.addEventListener("click", function (e) { if (!user()) { e.preventDefault(); open(true); } });
     });
-    if (location.hash === "#login" && !user()) open(true);
+    document.querySelectorAll('a[href="impact.html"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+            if (!user()) { e.preventDefault(); open(false, "Please login first to use the impact calculator.", true); }
+        });
+    });
+    if (location.hash === "#impact-login" && !user()) open(false, "Please login first to use the impact calculator.", true);
+    else if (location.hash === "#login" && !user()) open(true);
     paint();
 })();
 </script>
@@ -1098,6 +1132,36 @@ document.addEventListener("DOMContentLoaded", function () {
     } else { go(); }
 })();
 </script>
-<script src="bodh.js"></script>
+<script>
+(function () {
+    function bindShare(prefix, url, text) {
+        var wa = document.getElementById(prefix + "-wa");
+        var copy = document.getElementById(prefix + "-copy");
+        var note = document.getElementById(prefix + "-note");
+        if (!wa || !copy || !note) return;
+        wa.href = "https://wa.me/?text=" + encodeURIComponent(text + "\n" + url);
+        function show(message) { note.textContent = message; }
+        function fallbackCopy() {
+            var field = document.createElement("textarea");
+            field.value = url; field.setAttribute("readonly", "");
+            field.style.position = "fixed"; field.style.opacity = "0";
+            document.body.appendChild(field); field.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(field);
+            show(ok ? "Link copied ✓" : "Copy unavailable. Link: " + url);
+        }
+        copy.addEventListener("click", function () {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(url).then(function () { show("Link copied ✓"); }, fallbackCopy);
+            } else fallbackCopy();
+        });
+    }
+    var impactUrl = new URL("impact.html", location.href).href;
+    bindShare("impact-share", impactUrl, "Know Your Impact: estimate your monthly carbon footprint.");
+    var daily = document.querySelector("#daily-activity .daily");
+    if (daily) bindShare("daily-share", daily.href, "Daily Activity: take one minute a day for the planet.");
+})();
+</script><script src="bodh.js"></script>
 </body>
 </html>
