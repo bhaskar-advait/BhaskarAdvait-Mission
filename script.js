@@ -1,4 +1,4 @@
-/* Consciousness with Bhaskar: quiz engine */
+/* BhaskarAdvait Mission: consciousness test engine */
 
 const AGREE = {
     en: ["Strongly Agree","Agree","Neutral","Disagree","Strongly Disagree"],
@@ -93,7 +93,7 @@ function languageCard(title, text, buttons) {
 }
 
 function showLanguageSelection() {
-    languageCard("Consciousness with Bhaskar", "Choose your language",
+    languageCard("BhaskarAdvait Mission🎙️", "Choose your language",
         `<button onclick="selectLanguage('en')">English</button>
          <button onclick="selectLanguage('hi')">हिन्दी</button>
          <button onclick="showVoiceLanguageSelection()">🎙️ Voice Assistant</button>`);
@@ -130,7 +130,7 @@ function renderQuestion() {
         </button>`).join("");
 
     show(`<div class="assessment-container">
-        <h1>Consciousness with Bhaskar</h1>
+        <h1>BhaskarAdvait Mission🎙️</h1>
         <div class="progress">${currentQuestion + 1} / ${questions.length}</div>
         <div class="question-card"><h2>${esc(q.question[currentLanguage])}</h2>${options}</div>
         <div class="navigation">
@@ -207,7 +207,7 @@ function reviewCard(q, i) {
 
 function renderResult(score, percentage, result) {
     show(`<div class="result-container">
-        <h1>Consciousness with Bhaskar</h1>
+        <h1>BhaskarAdvait Mission🎙️</h1>
         <h2>${L("Your Consciousness Assessment Result", "आपका Consciousness Assessment Result")}</h2>
         <div class="score-card">
             <div class="score-number">${percentage}%</div>
