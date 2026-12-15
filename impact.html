@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15132b">
 <meta name="description" content="Estimate your monthly personal carbon footprint from home energy, travel, cooking, food and shopping.">
-<title>Know Your Impact | Voice of Bhaskar with Truth</title>
+<title>Know Your Impact | BhaskarAdvait Mission🎙️</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
@@ -208,6 +208,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
             <div class="action" data-icon="🐄" data-tag="FOOD CHOICES"><b>Reduce meat and dairy</b><span>Explore animal welfare and farming impacts with <a href="https://www.greenpeace.org.uk/challenges/meat-and-dairy/" target="_blank" rel="noopener noreferrer">Greenpeace UK</a>, compare food emissions with <a href="https://ourworldindata.org/grapher/food-footprints?view_type=commodity&amp;impact=carbon&amp;unit=per_kg&amp;by_stage=combined" target="_blank" rel="noopener noreferrer">Our World in Data</a>, or <a href="https://www.instagram.com/reel/DgLGlqxNxEV/?bqrl=Y2s1OXIxZDE2NnM2" target="_blank" rel="noopener noreferrer">watch this reel about being vegan</a>.</span></div>
             <div class="action" data-icon="📣" data-tag="SPEAK UP"><b>Question climate denial</b><span>Check claims—even from celebrities, public figures or people you respect—and speak up respectfully. A 2025 study attributed two-thirds of warming between 1990 and 2020 to emissions from the wealthiest 10%. <a href="https://www.iiasa.ac.at/news/may-2025/worlds-wealthiest-10-caused-two-thirds-of-global-warming-since-1990" target="_blank" rel="noopener noreferrer">Read the IIASA study summary</a>.</span></div>
             <div class="action" data-icon="⚡" data-tag="ENERGY"><b>Use less fossil fuel</b><span>Coal, oil and gas account for around 68% of global greenhouse-gas emissions and nearly 90% of carbon dioxide emissions. Walk, cycle, take public transport or save electricity when you can. <a href="https://www.un.org/en/climatechange/science/causes-effects-climate-change" target="_blank" rel="noopener noreferrer">Read the UN explanation</a>.</span></div>
+            <div class="action" data-icon="🎉" data-tag="EVENT CHOICES"><b>Avoid unnecessary mass events (e.g., marriages, parties, etc.)</b><span>Learn about the carbon footprint of large-scale events, including conferences, festivals and sports tournaments. <a href="https://diversedaily.com/the-carbon-footprint-of-large-scale-events-conferences-festivals-and-sports-tournaments/" target="_blank" rel="noopener noreferrer">Read more</a>.</span></div>
         </div>
     </section>
     <section class="card" aria-labelledby="calculator-title">
@@ -283,7 +284,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
                 <article class="result-card"><h3>❄️ Arctic sea-ice scale estimate</h3><p id="ice-result">Calculate first to see your estimate.</p><p class="result-copy">Uses a study’s observed long-term relationship of about 3 m² September sea-ice-area loss per tonne of CO₂. This is a global statistical scale estimate, not a specific patch melting because of one person’s emissions.</p></article>
             </div>
             <p class="notice"><strong>Heat & wildlife:</strong> IPBES estimates that around 1 million species face extinction risk from human activity overall. Climate change is one pressure, alongside habitat loss and other drivers. Extreme heat and marine heatwaves are already harming vulnerable ecosystems.</p>
-            <div class="share-row"><button class="primary" id="share-result" type="button">Share result</button><a class="primary share-wa" id="share-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><button class="primary share-alt" id="copy-result" type="button">Copy result</button></div>
+            <div class="share-row"><button class="primary" id="share-result" type="button" disabled>Preparing…</button><button class="primary share-alt" id="copy-result" type="button">Copy link</button></div>
             <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
             <div class="admin-share">
                 <h3>Do you want to send your CO₂ result and login details to the admin?</h3>
@@ -311,12 +312,14 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
     </section>
 </main>
 <footer class="footer wrap">A simple estimate for awareness. Understanding your impact can be a starting point for changing it.</footer>
+<script src="share-card.js"></script>
 <script>
 (function () {
     var form = document.getElementById("impact-form");
     var cooking = document.getElementById("cooking");
     var results = document.getElementById("results");
     var error = document.getElementById("form-error");
+    var preparedImpactCard = null;
     var INDIA_AVERAGE = 167, GLOBAL_AVERAGE = 383;
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function number(id) {
@@ -434,22 +437,65 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         field.style.position = "fixed"; field.style.opacity = "0";
         document.body.appendChild(field); field.select();
         try {
-            status.textContent = document.execCommand("copy") ? "Your total and calculator link are copied." : "Copy was unavailable. Please copy the result manually.";
+            status.textContent = document.execCommand("copy") ? "The calculator link is copied." : "Copy was unavailable. Please copy the link manually.";
         } catch (e) { status.textContent = "Copy was unavailable. Please copy the result manually."; }
         document.body.removeChild(field);
     }
     function setShareLinks(monthly, annual, categories) {
-        var message = "My estimated footprint: " + format(monthly) + " kg CO₂/month (" + format(annual) + " kg CO₂/year). Calculate yours: " + location.href.split("#")[0];
-        document.getElementById("share-whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(message);
-        document.getElementById("share-result").onclick = function () {
-            if (navigator.share) navigator.share({ title: "My CO₂ footprint estimate", text: message }).catch(function () {});
-            else window.open("https://wa.me/?text=" + encodeURIComponent(message), "_blank", "noopener");
+        var shareUrl = "https://bhaskar-advait.github.io/BhaskarAdvait-Mission/impact.html";
+        var message = "My estimated CO₂ footprint: " + format(monthly) + " kg/month (" + format(annual) + " kg/year).\n\nCalculate yours: " + shareUrl;
+        var shareButton = document.getElementById("share-result");
+        var status = document.getElementById("share-status");
+        var imageProfile = {}, imageName = "";
+        try {
+            imageProfile = JSON.parse(localStorage.getItem("bhaskarProfile") || "{}") || {};
+            imageName = imageProfile.name || localStorage.getItem("bhaskarUser") || "";
+        } catch (e) {}
+        preparedImpactCard = null;
+        shareButton.disabled = true;
+        shareButton.textContent = "Preparing…";
+        shareButton.onclick = function () {
+            if (!preparedImpactCard) return;
+            window.BAMShareCard.share(preparedImpactCard, { title: "My CO₂ footprint estimate", text: message }).then(function (result) {
+                if (result === "shared") status.textContent = "Share flow complete. The image and calculator link were included.";
+                else if (result === "downloaded") status.textContent = "Image saved. WhatsApp opens with the calculator link; attach the PNG before sending.";
+                else status.textContent = "Sharing cancelled.";
+            }).catch(function () { status.textContent = "Could not share the image. Try again or copy the calculator link."; });
         };
+        var categoryRows = categories.slice().sort(function (a, b) { return b.value - a.value; }).map(function (row) {
+            return { label: row.label, value: row.value };
+        });
+        window.BAMShareCard.prepare({
+            kicker: "CO₂ FOOTPRINT",
+            name: imageName,
+            title: "My climate footprint",
+            value: format(monthly),
+            unit: "kg CO₂ / month",
+            subtitle: "Estimated annual footprint · " + format(annual) + " kg CO₂",
+            comparisonRows: [
+                { label: "Your estimate", value: monthly, color: "#f5b335" },
+                { label: "India average", value: INDIA_AVERAGE, color: "#4da47b" },
+                { label: "Global average", value: GLOBAL_AVERAGE, color: "#6d5bc6" }
+            ],
+            comparisonSummary: {
+                india: format(monthly / INDIA_AVERAGE * 100) + "% of ~167 kg/month",
+                global: format(monthly / GLOBAL_AVERAGE * 100) + "% of ~383 kg/month"
+            },
+            categoryRows: categoryRows,
+            link: shareUrl,
+            filename: "bhaskaradvait-co2-result.png"
+        }).then(function (card) {
+            preparedImpactCard = card;
+            shareButton.disabled = false;
+            shareButton.textContent = "Share";
+        }).catch(function () {
+            shareButton.textContent = "Image unavailable";
+            status.textContent = "Could not prepare an image. Use Copy link instead.";
+        });
         document.getElementById("copy-result").onclick = function () {
-            var status = document.getElementById("share-status");
-            function done() { status.textContent = "Your total and calculator link are copied."; }
-            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(message).then(done).catch(function () { fallbackCopy(message, status); });
-            else fallbackCopy(message, status);
+            function done() { status.textContent = "Calculator link copied."; }
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl).then(done).catch(function () { fallbackCopy(shareUrl, status); });
+            else fallbackCopy(shareUrl, status);
         };
         var profile = {}, accountName = "", adminLines = [];
         try {
@@ -461,7 +507,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         if (profile.prof) adminLines.push("Profession: " + profile.prof);
         if (profile.city) adminLines.push("City: " + profile.city);
         if (profile.country) adminLines.push("Country: " + profile.country);
-        adminLines.push("", "Know Your Impact result from Voice of Bhaskar with Truth", "Monthly total: " + format(monthly) + " kg CO₂", "Annual total: " + format(annual) + " kg CO₂", "Category breakdown:");
+        adminLines.push("", "Know Your Impact result from BhaskarAdvait Mission🎙️", "Monthly total: " + format(monthly) + " kg CO₂", "Annual total: " + format(annual) + " kg CO₂", "Category breakdown:");
         categories.forEach(function (row) { adminLines.push(row.label + ": " + format(row.value) + " kg CO₂"); });
         document.getElementById("admin-share-whatsapp").href = "https://wa.me/918959342071?text=" + encodeURIComponent(adminLines.join("\n"));
     }
