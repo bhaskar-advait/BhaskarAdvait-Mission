@@ -1,4 +1,4 @@
-/* Bodh: simple helper for the Voice of Bhaskar website.
+/* Bodh: simple helper for the BhaskarAdvait Mission website.
    It answers only from the list below. To change an answer, edit the text here.
    Each topic: label (button), keys (words it listens for), answer, optional link. */
 
@@ -6,7 +6,7 @@ var ADMIN = "918959342071";
 
 var TOPICS = [
   { label: "Who is Bhaskar?", keys: ["bhaskar", "who", "about", "portfolio", "voice"],
-    answer: "This is Voice of Bhaskar with Truth. Bhaskar is part of Acharya Prashant's Gita community since 1 January 2024. He works on Vedanta, social awareness, veganism, climate change and women empowerment, as much as he can.",
+    answer: "This is BhaskarAdvait Mission🎙️. Bhaskar is part of Acharya Prashant's Gita community since 1 January 2024. He works on Vedanta, social awareness, veganism, climate change and women empowerment, as much as he can.",
     link: ["See Bhaskar's portfolio", "https://bhaskar-advait.github.io/My-Portfolio/"] },
   { label: "Vedanta", keys: ["vedanta"],
     answer: "Vedanta is one of the topics Bhaskar works on. In the section 'What humanity needs today' there is an Instagram reel called 'What is Vedanta?'.",
@@ -157,7 +157,7 @@ if (typeof document !== "undefined" && document.body) (function () {
     var topic = bodhFind(q);
     if (topic) return botSays(topic.answer, topic.link);
     if (/^(hi|hello|hey|namaste|namaskar)\b/i.test(q)) return botSays("Hello! I am Bodh. Ask me about this website, or tap a topic below.");
-    var msg = "Hello, I have a question from the Voice of Bhaskar with Truth website:\n" + q;
+    var msg = "Hello, I have a question from the BhaskarAdvait Mission🎙️ website:\n" + q;
     botSays("Sorry, I don't know this. Please contact the admin.", ["Contact admin on WhatsApp", "https://wa.me/" + ADMIN + "?text=" + encodeURIComponent(msg)]);
   }
 
