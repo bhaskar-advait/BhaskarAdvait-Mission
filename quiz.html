@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consciousness with Bhaskar</title>
+<title>Consciousness Test | BhaskarAdvait Mission🎙️</title>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:#eef0f6; color:#1b1a2e; font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif; line-height:1.6; padding:16px; overflow-wrap:anywhere; }
@@ -30,6 +30,7 @@ button:disabled { opacity:.4; }
 </style>
 </head>
 <body>
+<script src="share-card.js"></script>
 <script src="script.js"></script>
 <script>
 (function () {
@@ -40,14 +41,14 @@ button:disabled { opacity:.4; }
         showResult(score, percentage, classification);
 
         var hi = currentLanguage === "hi";
-        var link = location.href.split("#")[0];
+        var link = "https://bhaskar-advait.github.io/BhaskarAdvait-Mission/quiz.html";
         var msg = (hi
-            ? "मेरा Consciousness Score " + percentage + "% है। आप भी टेस्ट करें: "
-            : "My Consciousness Score is " + percentage + "%. Check yours: ") + link;
+            ? "मेरा Consciousness Score " + percentage + "% है।\n\nTest link: "
+            : "My Consciousness Score is " + percentage + "% (" + classification.en + ").\n\nTake the test: ") + link;
 
         var p = {};
         try { p = JSON.parse(localStorage.getItem("bhaskarProfile")) || {}; } catch (e) {}
-        var lines = ["Consciousness test result from Voice of Bhaskar with Truth website", "Name: " + (p.name || user)];
+        var lines = ["Consciousness test result from BhaskarAdvait Mission🎙️", "Name: " + (p.name || user)];
         if (p.contact) lines.push("Mobile/Email: " + p.contact);
         if (p.prof) lines.push("Profession: " + p.prof);
         if (p.city) lines.push("City: " + p.city);
@@ -59,8 +60,8 @@ button:disabled { opacity:.4; }
 
         document.querySelector(".score-card").insertAdjacentHTML("afterend",
             '<div class="share"><h2>' + (hi ? "अपना स्कोर शेयर करें" : "Share your consciousness score") + '</h2>' +
-            '<a class="btn share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">WhatsApp</a>' +
-            '<button type="button" id="copy">Copy link</button><p id="note" role="status"></p></div>' +
+            '<button type="button" id="share-card" disabled>Preparing…</button>' +
+            '<button type="button" id="copy">Copy link</button><p id="share-note" role="status" aria-live="polite"></p><p id="note" role="status" aria-live="polite"></p></div>' +
             adminBox + '<div class="gift"><h2>🎁 ' + (hi ? "टेस्ट पूरा करने पर बधाई!" : "Congratulations on completing the test!") + '</h2>' +
             '<p>' + (hi ? "PrashantAdvait Foundation की गीता community से जुड़ें। ज़रूरतमंदों के लिए Scholarship उपलब्ध है।"
                         : "Join the PrashantAdvait Foundation Gita community. Scholarship is available for those who need it.") + '</p>' +
@@ -70,11 +71,53 @@ button:disabled { opacity:.4; }
             '<p style="text-align:center">' +
             '<a class="btn" href="index.html">' + (hi ? "Website पर वापस" : "Back to website") + '</a></p>');
 
+        var imageButton = document.getElementById("share-card");
+        var imageNote = document.getElementById("share-note");
+        var preparedCard = null;
+        var cardOptions = {
+            kicker: "CONSCIOUSNESS TEST",
+            name: p.name || user,
+            title: "My consciousness score",
+            value: percentage + "%",
+            unit: classification.en,
+            subtitle: "Raw score · " + score + " / 40",
+            detailTitle: "YOUR RESULT",
+            details: [{ label: "Score", value: percentage + "%" }, { label: "Awareness level", value: classification.en }],
+            link: link,
+            filename: "bhaskaradvait-consciousness-result.png"
+        };
+        window.BAMShareCard.prepare(cardOptions).then(function (card) {
+            preparedCard = card;
+            imageButton.disabled = false;
+            imageButton.textContent = "Share";
+        }).catch(function () {
+            imageButton.textContent = "Image unavailable";
+            imageNote.textContent = "Could not prepare an image. Use Copy link instead.";
+        });
+        imageButton.onclick = function () {
+            if (!preparedCard) return;
+            window.BAMShareCard.share(preparedCard, { title: "My consciousness score", text: msg }).then(function (result) {
+                if (result === "shared") imageNote.textContent = "Share flow complete. The image and test link were included.";
+                else if (result === "downloaded") imageNote.textContent = "Image saved. WhatsApp opens with the test link; attach the PNG before sending.";
+                else imageNote.textContent = "Sharing cancelled.";
+            }).catch(function () { imageNote.textContent = "Could not share the image. Try again or copy the test link."; });
+        };
+
         document.getElementById("copy").onclick = function () {
             var note = document.getElementById("note");
-            navigator.clipboard.writeText(msg).then(
-                function () { note.textContent = "Copied ✓"; },
-                function () { note.textContent = msg; });
+            function fallbackCopy() {
+                var field = document.createElement("textarea");
+                field.value = link; field.setAttribute("readonly", "");
+                field.style.position = "fixed"; field.style.opacity = "0";
+                document.body.appendChild(field); field.select();
+                var copied = false;
+                try { copied = document.execCommand("copy"); } catch (e) {}
+                document.body.removeChild(field);
+                note.textContent = copied ? "Test link copied ✓" : link;
+            }
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(link).then(function () { note.textContent = "Test link copied ✓"; }, fallbackCopy);
+            } else fallbackCopy();
         };
         try { sessionStorage.setItem("quizScore", percentage); } catch (e) {}
         window.scrollTo(0, 0);
@@ -98,7 +141,7 @@ button:disabled { opacity:.4; }
         showLanguageSelection();
     } else {
         document.body.innerHTML = '<div class="language-screen"><div class="language-card">' +
-            '<h1>Consciousness with Bhaskar</h1>' +
+            '<h1>BhaskarAdvait Mission🎙️</h1>' +
             '<p>You have already taken the test in this visit.<br>आप इस visit में test दे चुके हैं।</p>' +
             '<div class="score-number">' + Number(done) + '%</div>' +
             '<a class="btn" href="index.html">Back to website</a></div></div>';
