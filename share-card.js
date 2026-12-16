@@ -47,7 +47,7 @@
         ctx.fill();
         ctx.fillStyle = "#26245a";
         ctx.font = "700 22px 'Hanken Grotesk', system-ui, sans-serif";
-        ctx.fillText("MONTHLY COMPARISON · KG CO₂", 116, 758);
+        ctx.fillText("MONTHLY COMPARISON · KG CO₂e", 116, 758);
 
         var max = Math.max.apply(null, rows.map(function (row) { return row.value; }).concat([1]));
         rows.forEach(function (row, index) {
@@ -70,7 +70,7 @@
 
         ctx.fillStyle = "#45465d";
         ctx.font = "600 17px 'Hanken Grotesk', system-ui, sans-serif";
-        ctx.fillText("Compared with India average*: " + summary.india, 116, 911);
+        ctx.fillText("Compared with India total average*: " + summary.india, 116, 911);
         ctx.fillText("Compared with global average*: " + summary.global, 116, 935);
     }
 
@@ -80,7 +80,7 @@
         ctx.fill();
         ctx.fillStyle = "#26245a";
         ctx.font = "700 21px 'Hanken Grotesk', system-ui, sans-serif";
-        ctx.fillText("CATEGORY BREAKDOWN · KG CO₂/MONTH", 116, 995);
+        ctx.fillText("CATEGORY BREAKDOWN · KG CO₂e/MONTH", 116, 995);
 
         var maxValue = Math.max.apply(null, rows.map(function (row) { return row.value; }).concat([1]));
         var axis = niceAxis(maxValue);
