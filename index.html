@@ -915,13 +915,13 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
         var card = document.getElementById("event-org-card");
         function setAvailability(enabled) {
             if (enabled) {
-                status.textContent = "Event page available · Enabled";
+                status.textContent = "Ongoing event . Live";
                 status.classList.add("is-enabled");
                 link.setAttribute("aria-disabled", "false");
                 link.removeAttribute("tabindex");
                 card.classList.add("is-enabled");
             } else {
-                status.textContent = "No events listed · Disabled";
+                status.textContent = "No events listed . Keep connected for upcoming events";
                 status.classList.remove("is-enabled");
                 link.setAttribute("aria-disabled", "true");
                 link.setAttribute("tabindex", "-1");
