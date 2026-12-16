@@ -142,13 +142,18 @@ main { padding: 24px 0 64px; }
 .breakdown h3 { margin: 0; color: var(--night); }
 .breakdown-subtitle { margin: 5px 0 0; color: var(--muted); font-size: .84rem; }
 .breakdown-insight { margin: 14px 0; padding: 10px 13px; border-radius: 12px; background: #f8ebca; color: var(--night); font-size: .85rem; font-weight: 700; }
+.travel-mode-details { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--mist); }
+.travel-mode-details h4 { margin: 0 0 8px; color: var(--night); font-size: .92rem; }
+.travel-mode-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; color: var(--muted); font-size: .85rem; }
+.travel-mode-row + .travel-mode-row { border-top: 1px solid var(--line); }
+.travel-mode-row strong { color: var(--night); font-variant-numeric: tabular-nums; text-align: right; }
 .xy-chart { display: grid; grid-template-columns: 42px minmax(0,1fr); gap: 9px; margin-top: 14px; }
 .xy-y-axis { box-sizing: border-box; display: flex; height: 252px; flex-direction: column; justify-content: space-between; padding: 8px 0 36px; color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; text-align: right; }
 .xy-plot { position: relative; min-width: 0; height: 252px; border-left: 1px solid var(--line); }
 .xy-plot::after { position: absolute; right: 0; bottom: 36px; left: 0; border-bottom: 1px solid var(--line); content: ""; }
 .xy-gridlines { position: absolute; inset: 8px 0 36px; pointer-events: none; }
 .xy-gridline { position: absolute; right: 0; left: 0; border-top: 1px dashed #d9dbe5; }
-.xy-columns { position: absolute; inset: 8px 0 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: clamp(3px,1vw,12px); }
+.xy-columns { position: absolute; inset: 8px 0 0; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(3px,1vw,12px); }
 .xy-column { display: grid; min-width: 0; grid-template-rows: minmax(0,1fr) 36px; }
 .xy-bar-area { position: relative; display: flex; min-height: 0; align-items: flex-end; justify-content: center; }
 .xy-bar { position: absolute; bottom: 0; width: min(54px,62%); height: 0; border-radius: 12px 12px 3px 3px; background: linear-gradient(180deg,#f5c452,#ff7a2f); box-shadow: 0 5px 16px rgba(201,138,11,.18); transition: height .95s cubic-bezier(.2,.8,.2,1); }
@@ -174,7 +179,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
 .footer { padding: 8px 0 32px; color: var(--muted); font-size: .82rem; text-align: center; }
 @media (max-width: 620px) {
     .hero { padding: 76px 0 48px; border-radius: 0 0 26px 26px; }
-    .actions, .fields, .result-grid { grid-template-columns: 1fr; }
+    .actions, .fields, .result-grid, .stats { grid-template-columns: 1fr; }
     .action { min-height: 0; }
     .full { grid-column: auto; }
     .xy-chart { grid-template-columns: 34px minmax(0,1fr); gap: 6px; }
@@ -194,7 +199,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
     <a class="nav" href="index.html#know-your-impact" aria-label="Back to Know your impact section">← Back to site</a>
     <div class="wrap">
         <div class="kicker">Know your impact</div>
-        <h1>Your footprint,<br>made visible.<span class="hero-mark" aria-hidden="true">CO₂</span></h1>
+        <h1>Your footprint,<br>made visible.<span class="hero-mark" aria-hidden="true">CO₂e</span></h1>
         <p>Estimate your monthly footprint from home energy, travel, cooking, food and shopping. Then share your total or start with a small change.</p>
     </div>
 </header>
@@ -213,13 +218,13 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
     </section>
     <section class="card" aria-labelledby="calculator-title">
         <h2 class="section-title" id="calculator-title"><span class="n">1</span>Build your monthly estimate</h2>
-        <p class="intro">Add the details you know. Leave unused travel or fuel at 0. Your diet and shopping choices are required because the estimate includes those categories.</p>
+        <p class="intro">Add the details you know. Leave unused travel or fuel at 0. Choose a diet and shopping estimate to complete your monthly CO₂e estimate.</p>
         <form id="impact-form" novalidate>
             <div class="group">
                 <h3>🏠 Home electricity</h3>
                 <p class="group-help">Your household bill is divided by the number of people in your family.</p>
                 <div class="fields">
-                    <div class="field"><label for="units">Monthly electricity use</label><input id="units" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Units (kWh) per month · factor 0.675 kg CO₂/kWh</p></div>
+                    <div class="field"><label for="units">Monthly electricity use</label><input id="units" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Units (kWh) per month · approx. 0.675 kg CO₂e/kWh (CO₂-only grid proxy)</p></div>
                     <div class="field"><label for="family">People in your household</label><input id="family" type="number" min="1" step="1" inputmode="numeric" value="1"><p class="unit">Used to estimate your share of electricity and cooking fuel</p></div>
                 </div>
             </div>
@@ -227,16 +232,16 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
                 <h3>🛵 Monthly travel</h3>
                 <p class="group-help">Enter your own distance travelled in kilometres for a typical month.</p>
                 <div class="fields">
-                    <div class="field"><label for="bike">Motorbike</label><input id="bike" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0458 kg CO₂/km</p></div>
-                    <div class="field"><label for="scooty">Scooty</label><input id="scooty" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0377 kg CO₂/km</p></div>
-                    <div class="field"><label for="bus">Bus</label><input id="bus" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0152 kg CO₂/passenger-km</p></div>
-                    <div class="field"><label for="train">Train</label><input id="train" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · 0.0079 kg CO₂/passenger-km</p></div>
-                    <div class="field"><label for="auto-fuel">Auto rickshaw fuel</label><select id="auto-fuel"><option value="0.1077">CNG</option><option value="0.1135">Petrol</option><option value="0.1322">Diesel</option></select><p class="unit">Choose fuel for your auto distance</p></div>
+                    <div class="field"><label for="bike">Motorbike</label><input id="bike" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · approx. 0.0458 kg CO₂e/km (CO₂-based estimate)</p></div>
+                    <div class="field"><label for="scooty">Scooty</label><input id="scooty" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · approx. 0.0377 kg CO₂e/km (CO₂-based estimate)</p></div>
+                    <div class="field"><label for="bus">Bus</label><input id="bus" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · approx. 0.0152 kg CO₂e/passenger-km (CO₂-based estimate)</p></div>
+                    <div class="field"><label for="train">Train</label><input id="train" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month · approx. 0.0079 kg CO₂e/passenger-km (CO₂-based estimate)</p></div>
+                    <div class="field"><label for="auto-fuel">Auto rickshaw fuel</label><select id="auto-fuel"><option value="0.1077">CNG · approx. 0.1077 kg CO₂e/km</option><option value="0.1135">Petrol · approx. 0.1135 kg CO₂e/km</option><option value="0.1322">Diesel · approx. 0.1322 kg CO₂e/km</option></select><p class="unit">Approximate CO₂-based fuel factors per kilometre</p></div>
                     <div class="field"><label for="auto-km">Auto rickshaw distance</label><input id="auto-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month</p></div>
-                    <div class="field"><label for="car-fuel">Car fuel</label><select id="car-fuel"><option value="0.145">Petrol</option><option value="0.068">CNG</option><option value="0.175">Diesel</option></select><p class="unit">Choose fuel for your car distance</p></div>
+                    <div class="field"><label for="car-fuel">Car fuel</label><select id="car-fuel"><option value="0.145">Petrol · approx. 0.145 kg CO₂e/km</option><option value="0.068">CNG · approx. 0.068 kg CO₂e/km</option><option value="0.175">Diesel · approx. 0.175 kg CO₂e/km</option></select><p class="unit">Approximate CO₂-based fuel factors per kilometre</p></div>
                     <div class="field"><label for="car-km">Car distance</label><input id="car-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">km / month</p></div>
-                    <div class="field"><label for="flight-km">Domestic commercial flight</label><input id="flight-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Passenger-km / month · 0.121 kg CO₂/passenger-km</p></div>
-                    <div class="field"><label for="jet-km">Private jet</label><input id="jet-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Passenger-km / month · estimated 1.15 kg CO₂/passenger-km</p></div>
+                    <div class="field"><label for="flight-km">Domestic commercial flight</label><input id="flight-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Passenger-km / month · approx. 0.121 kg CO₂e/passenger-km (CO₂-only estimate)</p></div>
+                    <div class="field"><label for="jet-km">Private jet</label><input id="jet-km" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">Passenger-km / month · rough estimate 1.15 kg CO₂e/passenger-km</p></div>
                 </div>
             </div>
             <div class="group">
@@ -244,16 +249,24 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
                 <p class="group-help">Choose the fuel used at home. Household cooking emissions are divided by your household size.</p>
                 <div class="fields">
                     <div class="field"><label for="cooking">Cooking fuel</label><select id="cooking"><option value="none">None / not sure</option><option value="lpg">LPG cylinder</option><option value="png">Pipeline natural gas (PNG)</option></select></div>
-                    <div class="field" id="lpg-field" hidden><label for="lpg-cylinders">LPG cylinders used at home</label><input id="lpg-cylinders" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">14.2 kg cylinders per year · 42.36 kg CO₂/cylinder</p></div>
-                    <div class="field" id="png-field" hidden><label for="png-usage">Monthly PNG usage at home</label><input id="png-usage" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">SCM per month · 2.02 kg CO₂e/SCM</p></div>
+                    <div class="field" id="lpg-field" hidden><label for="lpg-cylinders">LPG cylinders used at home</label><input id="lpg-cylinders" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">14.2 kg cylinders per year · approx. 42.36 kg CO₂e/cylinder (CO₂-only proxy)</p></div>
+                    <div class="field" id="png-field" hidden><label for="png-usage">Monthly PNG usage at home</label><input id="png-usage" type="number" min="0" step="any" inputmode="decimal" value="0"><p class="unit">SCM per month · approx. 2.1 kg CO₂e/SCM</p></div>
                 </div>
             </div>
             <div class="group">
                 <h3>🥗 Food & shopping</h3>
                 <p class="group-help">These are broad monthly estimates, not measurements of every item you buy or eat.</p>
                 <div class="fields">
-                    <div class="field"><label for="diet">Which best describes your diet?</label><select id="diet" required><option value="">Choose a diet</option><option value="70">Vegan · ~70 kg CO₂e/month (approx.)</option><option value="125">Pure vegetarian · 125 kg/month</option><option value="180">Occasional non-veg / eggetarian · 180 kg/month</option><option value="240">Regular non-veg · 240 kg/month</option></select></div>
-                    <div class="field"><label for="shopping">Which best describes your shopping?</label><select id="shopping" required><option value="">Choose a shopping habit</option><option value="25">Minimal shopping · 25 kg/month</option><option value="45">Normal shopping · 45 kg/month</option><option value="75">Frequent shopping · 75 kg/month</option></select></div>
+                    <div class="field"><label for="diet">Which best describes your diet?</label><select id="diet" required><option value="">Choose a diet</option><option value="14.1">Vegan · ~14.1 kg CO₂e/month (rough estimate)</option><option value="21.7">Vegetarian · 21.7 kg CO₂e/month (Pathak male sample)</option><option value="28">Eggetarian · ~28.0 kg CO₂e/month (rough estimate)</option><option value="39.1">Non-veg · ~39.1 kg CO₂e/month (rough estimate)</option></select></div>
+                    <div class="field"><label for="shopping">Which best describes your shopping?</label><select id="shopping" required><option value="">Choose a shopping habit</option><option value="15">Minimal / basic shopping · 15 kg CO₂e/month (rough estimate)</option><option value="27.5">Moderate / urban regular shopping · 27.5 kg CO₂e/month (rough estimate)</option><option value="47.5">Frequent / heavy shopping (gadgets + fast fashion) · 47.5 kg CO₂e/month (rough estimate)</option></select></div>
+                </div>
+            </div>
+            <div class="group">
+                <h3>🎉 Mass events</h3>
+                <p class="group-help">Choose one type and count how many you personally attend per year. These rough per-person estimates exclude travel; event travel is counted in the travel section.</p>
+                <div class="fields">
+                    <div class="field"><label for="event-type">Choose event</label><select id="event-type"><option value="0">None / no event</option><option value="1.5">Local religious / cultural gathering · ~1.5 kg CO₂e/person (rough, no travel)</option><option value="5.5">Mega religious gathering (e.g., Kumbh Mela) · ~5.5 kg CO₂e/person (rough, no travel)</option><option value="15">Indian wedding · ~15 kg CO₂e/person (rough, no travel)</option><option value="45">Destination wedding / mega event · ~45 kg CO₂e/person (rough, no travel)</option></select><p class="unit">Per-person event factor; estimates are illustrative</p></div>
+                    <div class="field"><label for="event-count">No. of events</label><input id="event-count" type="number" min="0" step="1" inputmode="numeric" value="0"><p class="unit">Events attended per year · monthly estimate = event factor × events/year ÷ 12</p></div>
                 </div>
             </div>
             <p id="form-error" class="form-error" role="alert"></p>
@@ -263,48 +276,51 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
             <div class="result-hero">
                 <p class="eyebrow" id="result-title">Your estimated monthly footprint</p>
                 <strong class="result-number"><span id="monthly-total">0.00</span></strong>
-                <span class="result-unit">kg CO₂ / month</span>
-                <p class="result-year">About <strong><span id="annual-total">0.00</span> kg CO₂ per year</strong></p>
+                <span class="result-unit">kg CO₂e / month</span>
+                <p class="result-year">About <strong><span id="annual-total">0.00</span> kg CO₂e per year</strong></p>
             </div>
-            <div class="stats"><div class="stat"><small>Compared with India average*</small><b id="india-compare">—</b></div><div class="stat"><small>Compared with global average*</small><b id="global-compare">—</b></div></div>
+            <div class="stats"><div class="stat"><small>Compared with India total average*</small><b id="india-compare">—</b></div><div class="stat"><small>Compared with global average*</small><b id="global-compare">—</b></div></div>
             <div class="compare-graph" aria-labelledby="compare-title">
-                <div class="compare-heading"><div><h3 id="compare-title">Your monthly footprint, in context</h3><p>Same scale for all three estimates.</p></div><span class="graph-badge">kg CO₂ / month</span></div>
+                <div class="compare-heading"><div><h3 id="compare-title">Your monthly footprint, in context</h3><p>Same scale for all three estimates.</p></div><span class="graph-badge">kg CO₂e / month</span></div>
                 <div class="compare-row"><span>Your estimate</span><span class="compare-track" aria-hidden="true"><span class="compare-fill user" id="compare-user-bar"></span></span><strong class="compare-value" id="compare-user-value">—</strong></div>
-                <div class="compare-row"><span>India average</span><span class="compare-track" aria-hidden="true"><span class="compare-fill india" id="compare-india-bar"></span></span><strong class="compare-value" id="compare-india-value">~167 kg</strong></div>
-                <div class="compare-row"><span>Global average</span><span class="compare-track" aria-hidden="true"><span class="compare-fill global" id="compare-global-bar"></span></span><strong class="compare-value" id="compare-global-value">~383 kg</strong></div>
-                <p class="benchmark-note">These rounded per-person benchmarks come from the IEA’s 2023 report: India ~2.0 tonnes/year ÷ 12 ≈ 167 kg/month; global ~4.6 tonnes/year ÷ 12 ≈ 383 kg/month. They are national averages, not measurements of an individual household. <a href="https://www.iea.org/reports/CO2-emissions-in-2023/energy-intensive-economic-growth-compounded-by-unfavourable-weather-pushed-emissions-up-in-china-and-india" target="_blank" rel="noopener noreferrer">See the IEA figures</a>.</p>
+                <div class="compare-row"><span>India total average</span><span class="compare-track" aria-hidden="true"><span class="compare-fill india" id="compare-india-bar"></span></span><strong class="compare-value" id="compare-india-value">~242 kg</strong></div>
+                <div class="compare-row"><span>Global average</span><span class="compare-track" aria-hidden="true"><span class="compare-fill global" id="compare-global-bar"></span></span><strong class="compare-value" id="compare-global-value">~558 kg</strong></div>
+                <p class="benchmark-note">India: 2.9 tonnes per person/year ÷ 12 ≈ 242 kg/month; global: 6.7 tonnes/year ÷ 12 ≈ 558 kg/month (2024 net GHG estimates, including land-use change). These national per-person figures are context benchmarks, not like-for-like targets for this personal awareness estimate. <a href="https://www.niti.gov.in/node/2162" target="_blank" rel="noopener noreferrer">NITI Aayog benchmark source</a>.</p>
             </div>
             <div class="breakdown">
-                <div class="breakdown-head"><div><h3>Where your estimate comes from</h3><p class="breakdown-subtitle">X-axis: category · Y-axis: estimated kg CO₂/month.</p></div><span class="graph-badge">High → low</span></div>
+                <div class="breakdown-head"><div><h3>Where your estimate comes from</h3><p class="breakdown-subtitle">X-axis: category · Y-axis: estimated kg CO₂e/month.</p></div><span class="graph-badge">High → low</span></div>
                 <p class="breakdown-insight" id="breakdown-insight" aria-live="polite"></p>
                 <div id="breakdown-rows"></div>
+                <div class="travel-mode-details" id="travel-mode-details" hidden aria-live="polite"><h4>Travel emissions by mode</h4><div id="travel-mode-rows"></div></div>
             </div>
             <div class="result-grid">
-                <article class="result-card"><h3>🌳 Tree equivalent</h3><p id="tree-result">Calculate first to see your estimate.</p><p class="result-copy">A mature tree absorbs about 22 kg CO₂ in a year on average. This is a scale comparison, not a promise that trees can offset emissions.</p></article>
-                <article class="result-card"><h3>❄️ Arctic sea-ice scale estimate</h3><p id="ice-result">Calculate first to see your estimate.</p><p class="result-copy">Uses a study’s observed long-term relationship of about 3 m² September sea-ice-area loss per tonne of CO₂. This is a global statistical scale estimate, not a specific patch melting because of one person’s emissions.</p></article>
+                <article class="result-card"><h3>🌳 Tree equivalent</h3><p id="tree-result">Calculate first to see your estimate.</p><p class="result-copy">A mature tree absorbs about 22 kg CO₂ per year. Comparing a total CO₂e estimate with this CO₂-only rate gives rough tree-year equivalents, not actual tree removal or an offset.</p></article>
+                <article class="result-card"><h3>❄️ Arctic sea-ice scale estimate</h3><p id="ice-result">Calculate first to see your estimate.</p><p class="result-copy">This applies a CO₂-based global relationship as a rough CO₂e-equivalent scale estimate. It is not a specific patch melting because of one person’s emissions.</p></article>
             </div>
             <p class="notice"><strong>Heat & wildlife:</strong> IPBES estimates that around 1 million species face extinction risk from human activity overall. Climate change is one pressure, alongside habitat loss and other drivers. Extreme heat and marine heatwaves are already harming vulnerable ecosystems.</p>
             <div class="share-row"><button class="primary" id="share-result" type="button" disabled>Preparing…</button><button class="primary share-alt" id="copy-result" type="button">Copy link</button></div>
             <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
             <div class="admin-share">
-                <h3>Do you want to send your CO₂ result and login details to the admin?</h3>
-                <p>The WhatsApp draft includes your name, mobile/email, profession, city, country and CO₂ breakdown. Nothing is sent unless you open WhatsApp and tap Send. This site does not ask for a password.</p>
+                <h3>Do you want to send your CO₂e result and login details to the admin?</h3>
+                <p>The WhatsApp draft includes your name, mobile/email, profession, city, country and CO₂e breakdown. Nothing is sent unless you open WhatsApp and tap Send. This site does not ask for a password.</p>
                 <a class="primary share-wa" id="admin-share-whatsapp" href="https://wa.me/918959342071" target="_blank" rel="noopener noreferrer">Yes, send on WhatsApp</a>
             </div>
-            <p class="result-copy">*India and global figures are rough annual per-person CO₂ benchmarks converted to monthly estimates. They use national emissions data, so they are not a like-for-like comparison with this broader personal lifestyle estimate.</p>
+            <p class="result-copy">*India and global benchmarks are rounded per-person monthly net GHG figures, including land-use change. Their scope differs from this awareness estimate, so comparisons are not like-for-like.</p>
             <details>
                 <summary>How this estimate works & sources</summary>
                 <div class="sources">
-                    <p>The calculator follows the factors and formulas shown beside each input. Transport, diet, shopping and private-jet values include estimates or averages; they are not a formal personal emissions audit. Some published factors are expressed as CO₂e while this simplified display says CO₂, so treat the combined total as an awareness estimate.</p>
+                    <p>The result is displayed in kg CO₂e. Published CO₂e factors are used as reported; where a source gives only CO₂, it is used as a rough CO₂e proxy (CO₂ has a GWP100 of 1, while non-CO₂ gases are not included in that proxy). The factors have different scopes and years, so this is an awareness estimate, not a fully harmonised emissions inventory.</p>
                     <ul>
-                        <li>Electricity: <a href="https://cea.nic.in/cdm-co2-baseline-view?lang=en" target="_blank" rel="noopener noreferrer">Central Electricity Authority, CO₂ Baseline Database</a>.</li>
-                        <li>Road, rail and air transport: <a href="https://indiaghgp.org/transport-emission-factors" target="_blank" rel="noopener noreferrer">India GHG Program transport emission factors</a>. Vehicle values depend on model, fuel and occupancy; the calculator uses the supplied fixed estimates.</li>
-                        <li>LPG and natural gas: <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html" target="_blank" rel="noopener noreferrer">IPCC 2006 Guidelines, Energy</a> and <a href="https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting" target="_blank" rel="noopener noreferrer">UK government greenhouse-gas conversion factors</a>.</li>
-                        <li>Food context: <a href="https://ourworldindata.org/food-choice-vs-eating-local" target="_blank" rel="noopener noreferrer">Our World in Data, food and emissions</a>. The vegan estimate (~70 kg CO₂e/month) is rounded from a peer-reviewed Icelandic study reporting 2.3 kg CO₂e/person/day among 68 vegans; it is not India-specific. <a href="https://doi.org/10.18261/ntfe.22.5.140" target="_blank" rel="noopener noreferrer">Read the study</a>. Other diet-category values are broad illustrative estimates.</li>
-                        <li>Tree comparison: <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC124374" target="_blank" rel="noopener noreferrer">European Commission Joint Research Centre</a>.</li>
-                        <li>Arctic sea-ice relationship: <a href="https://www.science.org/doi/10.1126/science.aag2345" target="_blank" rel="noopener noreferrer">Notz & Stroeve, Science (2016)</a>.</li>
+                        <li>Electricity: approx. 0.675 kg CO₂e/kWh uses CEA’s FY 2025–26 weighted-average factor of 0.675 kg CO₂/kWh as a CO₂-only proxy; the CEA factor does not include non-CO₂ gases. <a href="https://cea.nic.in/api/cdm-report-version/view-pdf/en/82" target="_blank" rel="noopener noreferrer">Central Electricity Authority, CO₂ Baseline Database Version 22.0</a>.</li>
+                        <li>Road, rail and air transport: the India GHG Program’s <a href="https://indiaghgp.org/transport-emission-factors" target="_blank" rel="noopener noreferrer">India-specific transport papers</a> include older CO₂-only factors (including domestic air at 0.121 kg CO₂/passenger-km). Those are shown as rough CO₂e proxies where no matching CO₂e factor is available; vehicle, fuel, occupancy and aviation non-CO₂ effects vary.</li>
+                        <li>Cooking fuels: LPG uses approx. 42.36 kg CO₂e per 14.2 kg cylinder as a CO₂-only proxy. PNG uses approx. 2.1 kg CO₂e/SCM, derived from PPAC’s Indian standard-gas calorific value and the <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html" target="_blank" rel="noopener noreferrer">IPCC natural-gas combustion factor</a>; gas composition can vary. <a href="https://ppac.gov.in/uploads/rep_studies/1664173089_Ready%20rocker%20June%202022.pdf" target="_blank" rel="noopener noreferrer">PPAC Ready Reckoner</a>.</li>
+                        <li>Diet: <a href="https://doi.org/10.1016/j.agee.2010.07.002" target="_blank" rel="noopener noreferrer">Pathak et al. (2010), Carbon footprints of Indian food items</a> reports the male vegetarian sample menu used for the 21.7 kg/month option (723.7 g CO₂e/day × 30). Vegan (~14.1), eggetarian (~28.0) and non-veg (~39.1 kg CO₂e/month) options are rough estimates; the paper does not verify these as fixed monthly diet-category totals.</li>
+                        <li>Shopping: these are rough estimates because a reproducible product-level factor is not available. The calculator uses 15, 27.5 and 47.5 kg CO₂e/month for minimal, moderate and frequent shopping, respectively.</li>
+                        <li>Mass events: the displayed 1.5 / 5.5 / 15 / 45 kg CO₂e per person per event are rough user-provided estimates excluding travel, not verified measurements. <a href="https://gamasusco.com/article-indian-weddings-carbon-footprint.html" target="_blank" rel="noopener noreferrer">GAMASUSCO wedding/event context</a> and <a href="https://www.downtoearth.org.in/environment/how-kumbh-mela-global-mega-events-can-be-decarbonised" target="_blank" rel="noopener noreferrer">Down To Earth on Kumbh and mega-event practices</a> do not establish these exact per-person factors.</li>
+                        <li>Tree comparison: <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC124374" target="_blank" rel="noopener noreferrer">European Commission Joint Research Centre</a>; its CO₂ absorption figure is only used for rough tree-year equivalence.</li>
                         <li>Biodiversity context: <a href="https://ipbes.net/global-assessment" target="_blank" rel="noopener noreferrer">IPBES Global Assessment</a> and <a href="https://www.ipcc.ch/report/ar6/wg2/" target="_blank" rel="noopener noreferrer">IPCC Sixth Assessment, impacts and adaptation</a>.</li>
-                        <li>Per-person benchmarks: <a href="https://www.iea.org/reports/co2-emissions-in-2023" target="_blank" rel="noopener noreferrer">IEA CO₂ Emissions in 2023</a> and <a href="https://globalcarbonbudget.org/" target="_blank" rel="noopener noreferrer">Global Carbon Budget</a>.</li>
+                        <li>Benchmarks: <a href="https://www.niti.gov.in/node/2162" target="_blank" rel="noopener noreferrer">NITI Aayog’s 2024 per-capita net GHG figures</a> (India 2.9 t/year; world 6.7 t/year, including land-use change), converted to monthly averages by dividing by 12.</li>
+                        <li>Arctic sea-ice scale: <a href="https://www.science.org/doi/10.1126/science.aag2345" target="_blank" rel="noopener noreferrer">Notz &amp; Stroeve, Science (2016)</a>; the result is an illustrative CO₂e-equivalent scale, not a person-specific melt estimate.</li>
                     </ul>
                 </div>
             </details>
@@ -320,7 +336,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
     var results = document.getElementById("results");
     var error = document.getElementById("form-error");
     var preparedImpactCard = null;
-    var INDIA_AVERAGE = 167, GLOBAL_AVERAGE = 383;
+    var INDIA_AVERAGE = 242, GLOBAL_AVERAGE = 558;
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function number(id) {
         var value = Number(document.getElementById(id).value);
@@ -371,7 +387,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         var ranked = rows.slice().sort(function (a, b) { return b.value - a.value; });
         var max = Math.max.apply(null, ranked.map(function (row) { return row.value; }).concat([1]));
         if (ranked.length) {
-            document.getElementById("breakdown-insight").textContent = "Highest: " + ranked[0].label + " (" + format(ranked[0].value) + " kg/month) · Lowest: " + ranked[ranked.length - 1].label + " (" + format(ranked[ranked.length - 1].value) + " kg/month)";
+            document.getElementById("breakdown-insight").textContent = "Highest: " + ranked[0].label + " (" + format(ranked[0].value) + " kg CO₂e/month) · Lowest: " + ranked[ranked.length - 1].label + " (" + format(ranked[ranked.length - 1].value) + " kg CO₂e/month)";
         }
         var rawStep = max / 4;
         var magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
@@ -380,7 +396,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         var chart = document.createElement("div");
         chart.className = "xy-chart";
         chart.setAttribute("role", "group");
-        chart.setAttribute("aria-label", "Estimated monthly CO₂ contribution by category, ranked highest to lowest.");
+        chart.setAttribute("aria-label", "Estimated monthly CO₂e contribution by category, ranked highest to lowest.");
         var yAxis = document.createElement("div");
         yAxis.className = "xy-y-axis";
         yAxis.setAttribute("aria-hidden", "true");
@@ -431,6 +447,23 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         chart.appendChild(plot);
         host.appendChild(chart);
     }
+    function showTravelModeBreakdown(rows) {
+        var panel = document.getElementById("travel-mode-details");
+        var host = document.getElementById("travel-mode-rows");
+        host.textContent = "";
+        var usedModes = rows.filter(function (row) { return row.value > 0; });
+        panel.hidden = usedModes.length === 0;
+        usedModes.forEach(function (row) {
+            var line = document.createElement("div");
+            line.className = "travel-mode-row";
+            var label = document.createElement("span");
+            label.textContent = row.label;
+            var value = document.createElement("strong");
+            value.textContent = format(row.value) + " kg CO₂e/month";
+            line.append(label, value);
+            host.appendChild(line);
+        });
+    }
     function fallbackCopy(text, status) {
         var field = document.createElement("textarea");
         field.value = text; field.setAttribute("readonly", "");
@@ -443,7 +476,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
     }
     function setShareLinks(monthly, annual, categories) {
         var shareUrl = "https://bhaskar-advait.github.io/BhaskarAdvait-Mission/impact.html";
-        var message = "My estimated CO₂ footprint: " + format(monthly) + " kg/month (" + format(annual) + " kg/year).\n\nCalculate yours: " + shareUrl;
+        var message = "My estimated CO₂e footprint: " + format(monthly) + " kg/month (" + format(annual) + " kg/year).\n\nCalculate yours: " + shareUrl;
         var shareButton = document.getElementById("share-result");
         var status = document.getElementById("share-status");
         var imageProfile = {}, imageName = "";
@@ -456,7 +489,7 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         shareButton.textContent = "Preparing…";
         shareButton.onclick = function () {
             if (!preparedImpactCard) return;
-            window.BAMShareCard.share(preparedImpactCard, { title: "My CO₂ footprint estimate", text: message }).then(function (result) {
+            window.BAMShareCard.share(preparedImpactCard, { title: "My CO₂e footprint estimate", text: message }).then(function (result) {
                 if (result === "shared") status.textContent = "Share flow complete. The image and calculator link were included.";
                 else if (result === "downloaded") status.textContent = "Image saved. WhatsApp opens with the calculator link; attach the PNG before sending.";
                 else status.textContent = "Sharing cancelled.";
@@ -466,24 +499,24 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
             return { label: row.label, value: row.value };
         });
         window.BAMShareCard.prepare({
-            kicker: "CO₂ FOOTPRINT",
+            kicker: "CO₂e FOOTPRINT",
             name: imageName,
             title: "My climate footprint",
             value: format(monthly),
-            unit: "kg CO₂ / month",
-            subtitle: "Estimated annual footprint · " + format(annual) + " kg CO₂",
+            unit: "kg CO₂e / month",
+            subtitle: "Estimated annual footprint · " + format(annual) + " kg CO₂e",
             comparisonRows: [
                 { label: "Your estimate", value: monthly, color: "#f5b335" },
                 { label: "India average", value: INDIA_AVERAGE, color: "#4da47b" },
                 { label: "Global average", value: GLOBAL_AVERAGE, color: "#6d5bc6" }
             ],
             comparisonSummary: {
-                india: format(monthly / INDIA_AVERAGE * 100) + "% of ~167 kg/month",
-                global: format(monthly / GLOBAL_AVERAGE * 100) + "% of ~383 kg/month"
+                india: format(monthly / INDIA_AVERAGE * 100) + "% of ~242 kg/month",
+                global: format(monthly / GLOBAL_AVERAGE * 100) + "% of ~558 kg/month"
             },
             categoryRows: categoryRows,
             link: shareUrl,
-            filename: "bhaskaradvait-co2-result.png"
+            filename: "bhaskaradvait-co2e-result.png"
         }).then(function (card) {
             preparedImpactCard = card;
             shareButton.disabled = false;
@@ -507,8 +540,8 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         if (profile.prof) adminLines.push("Profession: " + profile.prof);
         if (profile.city) adminLines.push("City: " + profile.city);
         if (profile.country) adminLines.push("Country: " + profile.country);
-        adminLines.push("", "Know Your Impact result from BhaskarAdvait Mission🎙️", "Monthly total: " + format(monthly) + " kg CO₂", "Annual total: " + format(annual) + " kg CO₂", "Category breakdown:");
-        categories.forEach(function (row) { adminLines.push(row.label + ": " + format(row.value) + " kg CO₂"); });
+        adminLines.push("", "Know Your Impact result from BhaskarAdvait Mission🎙️", "Monthly total: " + format(monthly) + " kg CO₂e", "Annual total: " + format(annual) + " kg CO₂e", "Category breakdown:");
+        categories.forEach(function (row) { adminLines.push(row.label + ": " + format(row.value) + " kg CO₂e"); });
         document.getElementById("admin-share-whatsapp").href = "https://wa.me/918959342071?text=" + encodeURIComponent(adminLines.join("\n"));
     }
     function calculate(event) {
@@ -523,6 +556,16 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
         }
         var family = number("family"), units = number("units");
         var lpg = number("lpg-cylinders"), png = number("png-usage");
+        var eventsPerYear = number("event-count");
+        var eventFactor = Number(document.getElementById("event-type").value);
+        if (eventsPerYear % 1 !== 0) {
+            error.textContent = "Enter a whole number of events per year.";
+            document.getElementById("event-count").focus(); return;
+        }
+        if (eventsPerYear > 0 && eventFactor <= 0) {
+            error.textContent = "Choose an event type when the yearly event count is above 0.";
+            document.getElementById("event-type").focus(); return;
+        }
         if (!family || family < 1 || family % 1 !== 0) {
             error.textContent = "Please enter a whole number of at least 1 person in your household.";
             document.getElementById("family").focus(); return;
@@ -534,16 +577,26 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
             return;
         }
         var electricity = (units / family) * 0.675;
-        var transport = number("bike") * 0.0458 + number("scooty") * 0.0377 + number("bus") * 0.0152
-            + number("train") * 0.0079 + number("auto-km") * Number(document.getElementById("auto-fuel").value)
-            + number("car-km") * Number(document.getElementById("car-fuel").value)
-            + number("flight-km") * 0.121 + number("jet-km") * 1.15;
+        var autoFuel = document.getElementById("auto-fuel");
+        var carFuel = document.getElementById("car-fuel");
+        var travelModes = [
+            { label: "Motorbike", value: number("bike") * 0.0458 },
+            { label: "Scooty", value: number("scooty") * 0.0377 },
+            { label: "Bus", value: number("bus") * 0.0152 },
+            { label: "Train", value: number("train") * 0.0079 },
+            { label: "Auto rickshaw (" + autoFuel.options[autoFuel.selectedIndex].text + ")", value: number("auto-km") * Number(autoFuel.value) },
+            { label: "Car (" + carFuel.options[carFuel.selectedIndex].text + ")", value: number("car-km") * Number(carFuel.value) },
+            { label: "Domestic commercial flight", value: number("flight-km") * 0.121 },
+            { label: "Private jet", value: number("jet-km") * 1.15 }
+        ];
+        var transport = travelModes.reduce(function (total, mode) { return total + mode.value; }, 0);
         var fuel = 0;
         if (cooking.value === "lpg") fuel = (lpg * 42.36) / (12 * family);
-        if (cooking.value === "png") fuel = (png * 2.02) / family;
+        if (cooking.value === "png") fuel = (png * 2.1) / family;
         var food = Number(document.getElementById("diet").value);
         var shopping = Number(document.getElementById("shopping").value);
-        var monthly = electricity + transport + fuel + food + shopping;
+        var eventMonthly = (eventFactor * eventsPerYear) / 12;
+        var monthly = electricity + transport + fuel + food + shopping + eventMonthly;
         var annual = monthly * 12;
         var trees = Math.ceil(annual / 22);
         var iceMonthly = monthly * 0.003;
@@ -553,16 +606,17 @@ summary { padding: 13px 16px; color: var(--night); font-weight: 700; cursor: poi
             { label: "Travel", value: transport },
             { label: "Cooking", value: fuel },
             { label: "Food", value: food },
-            { label: "Shopping", value: shopping }
+            { label: "Shopping", value: shopping },
+            { label: "Mass events", value: eventMonthly }
         ];
         animate(document.getElementById("monthly-total"), monthly, 2);
         animate(document.getElementById("annual-total"), annual, 2);
-        document.getElementById("tree-result").textContent = "To absorb your estimated annual CO₂, about " + trees.toLocaleString() + " mature trees would need to work for one full year.";
-        document.getElementById("ice-result").textContent = "For the CO₂ in your monthly footprint: about " + format(iceMonthly) + " m². Annualized estimate: about " + format(iceAnnual) + " m² of September Arctic sea-ice area.";
-        document.getElementById("india-compare").textContent = format(monthly / INDIA_AVERAGE * 100) + "% of ~167 kg/month";
-        document.getElementById("global-compare").textContent = format(monthly / GLOBAL_AVERAGE * 100) + "% of ~383 kg/month";
+        document.getElementById("tree-result").textContent = "As a rough CO₂e scale comparison, your annual total equals about " + trees.toLocaleString() + " mature-tree-years at 22 kg CO₂ per tree-year.";
+        document.getElementById("ice-result").textContent = "As a rough CO₂e-equivalent scale comparison: about " + format(iceMonthly) + " m² for the monthly total; about " + format(iceAnnual) + " m² annualized.";
+        document.getElementById("india-compare").textContent = format(monthly / INDIA_AVERAGE * 100) + "% of ~242 kg/month";
+        document.getElementById("global-compare").textContent = format(monthly / GLOBAL_AVERAGE * 100) + "% of ~558 kg/month";
         updateComparisonGraph(monthly);
-        addBreakdown(categories); setShareLinks(monthly, annual, categories);
+        addBreakdown(categories); showTravelModeBreakdown(travelModes); setShareLinks(monthly, annual, categories);
         results.hidden = false; results.classList.remove("show"); void results.offsetWidth; results.classList.add("show");
         results.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
