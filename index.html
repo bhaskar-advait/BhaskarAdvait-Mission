@@ -843,6 +843,31 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
     .media { display: grid; gap: 14px; align-items: start; }
     .media img { width: 100%; height: auto; border-radius: var(--r-md); }
     .media img[src="iitid.jpg"] { width: 50%; justify-self: center; }
+    .event-org-card { position: relative; display: flex; align-items: center; justify-content: space-between; gap: clamp(14px,3vw,30px); min-height: 228px; overflow: hidden; border: 1px solid rgba(245,179,53,.5); background: radial-gradient(circle at 78% 48%,rgba(245,179,53,.2),transparent 30%),linear-gradient(125deg,var(--night),var(--indigo)); box-shadow: 0 18px 44px rgba(21,19,43,.2); }
+    .event-org-card::before { position: absolute; top: -110px; right: 23%; width: 280px; height: 280px; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.025),0 0 0 52px rgba(255,255,255,.02); content: ""; pointer-events: none; }
+    .event-org-card::after { position: absolute; top: -80%; left: -35%; width: 24%; height: 260%; background: linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent); content: ""; transform: rotate(22deg); animation: eventOrgShimmer 6s ease-in-out infinite; pointer-events: none; }
+    .event-org-copy { position: relative; z-index: 1; flex: 1 1 auto; }
+    .event-org-kicker { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px; color: #ffe1a2; font-size: .74rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .event-org-copy h2 { margin: 0 0 8px; color: #fff; font-size: clamp(1.7rem,5vw,2.35rem); }
+    .event-org-copy p { max-width: 48ch; color: #dedcf2; }
+    .event-org-status { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; background: rgba(255,255,255,.08); color: #e4e2f4; font-size: .8rem; font-weight: 700; backdrop-filter: blur(8px); }
+    .event-org-status::before { width: 8px; height: 8px; border-radius: 50%; background: #aaa8bc; content: ""; }
+    .event-org-status.is-enabled { border-color: rgba(126,232,173,.36); background: rgba(68,180,119,.16); color: #c5f5d7; }
+    .event-org-status.is-enabled::before { background: #68e09b; box-shadow: 0 0 0 4px rgba(104,224,155,.14); }
+    .event-org-visual { position: relative; z-index: 1; display: grid; width: 128px; height: 128px; flex: 0 0 128px; place-items: center; }
+    .event-org-orbit { position: absolute; inset: 8px; border: 1px dashed rgba(255,255,255,.42); border-radius: 50%; animation: eventOrgOrbit 16s linear infinite; }
+    .event-org-ticket { display: grid; width: 70px; height: 70px; place-items: center; border: 1px solid rgba(255,255,255,.45); border-radius: 22px; background: linear-gradient(145deg,#ffd477,var(--marigold)); box-shadow: 0 12px 30px rgba(0,0,0,.24); font-size: 2rem; transform: rotate(-9deg); animation: eventOrgFloat 3.5s ease-in-out infinite; }
+    .event-org-sticker { position: absolute; right: -8px; bottom: 4px; padding: 5px 9px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(21,19,43,.72); color: #fff; font-size: .58rem; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+    .event-org-link { position: relative; z-index: 1; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 12px; padding: 14px 20px; border: 1px solid rgba(255,255,255,.38); border-radius: 999px; background: linear-gradient(115deg,#ffd477,var(--marigold)); box-shadow: 0 8px 22px rgba(245,179,53,.2); color: var(--night); font-weight: 800; text-decoration: none; transition: transform .22s, box-shadow .22s, opacity .22s; }
+    .event-org-link:hover { box-shadow: 0 12px 28px rgba(245,179,53,.35); transform: translateY(-3px); }
+    .event-org-arrow { display: inline-block; font-size: 1.12rem; transition: transform .22s; }
+    .event-org-link:hover .event-org-arrow { transform: translate(3px,-2px); }
+    .event-org-link[aria-disabled="true"] { border-color: rgba(255,255,255,.12); background: #47455f; box-shadow: none; color: #c4c2d3; cursor: not-allowed; opacity: .7; pointer-events: none; }
+    @keyframes eventOrgShimmer { 0%,35% { left: -35%; } 75%,100% { left: 125%; } }
+    @keyframes eventOrgOrbit { to { transform: rotate(360deg); } }
+    @keyframes eventOrgFloat { 50% { transform: translateY(-7px) rotate(-3deg); } }
+    @media (max-width: 640px) { .event-org-card { align-items: flex-start; flex-direction: column; gap: 16px; } .event-org-visual { position: absolute; top: 16px; right: 12px; width: 82px; height: 82px; opacity: .52; } .event-org-orbit { inset: 5px; } .event-org-ticket { width: 48px; height: 48px; border-radius: 15px; font-size: 1.45rem; } .event-org-sticker { display: none; } .event-org-copy { padding-right: 58px; } .event-org-link { align-self: flex-start; } }
+    @media (prefers-reduced-motion: reduce) { .event-org-card::after, .event-org-orbit, .event-org-ticket { animation: none; } .event-org-link, .event-org-arrow { transition: none; } }
     @media (min-width: 700px) { .media { grid-template-columns: 1fr 1fr; } }
     </style>
     <section class="wrap section" aria-labelledby="events-title">
@@ -871,17 +896,55 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
         </div>
     </section>
 
+    <section class="wrap section" id="event-organization" aria-labelledby="event-org-title">
+        <div class="card event-org-card" id="event-org-card">
+            <div class="event-org-copy">
+                <span class="event-org-kicker">✦ Community events</span>
+                <h2 id="event-org-title">Event Organization</h2>
+                <p>Find upcoming events, meet people and be part of something meaningful.</p>
+                <span class="event-org-status" id="event-org-status" role="status" aria-live="polite">No events listed · Disabled</span>
+            </div>
+            <div class="event-org-visual" aria-hidden="true"><span class="event-org-orbit"></span><span class="event-org-ticket">🎟️</span><span class="event-org-sticker">SHOW UP · CONNECT</span></div>
+            <a class="event-org-link" id="event-org-link" href="event.html" aria-disabled="true" tabindex="-1"><span>Explore events</span><span class="event-org-arrow" aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+    <script>
+    (function () {
+        var status = document.getElementById("event-org-status");
+        var link = document.getElementById("event-org-link");
+        var card = document.getElementById("event-org-card");
+        function setAvailability(enabled) {
+            if (enabled) {
+                status.textContent = "Event page available · Enabled";
+                status.classList.add("is-enabled");
+                link.setAttribute("aria-disabled", "false");
+                link.removeAttribute("tabindex");
+                card.classList.add("is-enabled");
+            } else {
+                status.textContent = "No events listed · Disabled";
+                status.classList.remove("is-enabled");
+                link.setAttribute("aria-disabled", "true");
+                link.setAttribute("tabindex", "-1");
+                card.classList.remove("is-enabled");
+            }
+        }
+        fetch("event.html?availability=" + Date.now(), { cache: "no-store" })
+            .then(function (response) { setAvailability(response.ok); })
+            .catch(function () { setAvailability(false); });
+    })();
+    </script>
+
     <!-- ============ 8) CONTACT ============ -->
     <section class="wrap section" aria-labelledby="contact">
         <div class="card">
             <h2 id="contact"><span class="n">8</span>Contact me at</h2>
             <div class="pills">
-                <a class="pill" style="--c:#f5b335" href="https://app.acharyaprashant.org/?id=11-2131173a-44bc-4023-a22d-05d8aeb45638">Acharya Prashant App<small>BHASKAR TIWARI</small></a>
+                <a class="pill" style="--c:#f5b335" href="https://app.acharyaprashant.org/?id=11-2131173a-44bc-4023-a22d-05d8aeb45638">Acharya Prashant app<small>BHASKAR TIWARI</small></a>
                 <a class="pill" style="--c:#e1306c" href="https://www.instagram.com/bhaskar_emperor?igsh=N3pyczE5bGlnYzI3">Instagram<small>@bhaskar_emperor</small></a>
                 <a class="pill" style="--c:#1877f2" href="https://www.facebook.com/share/14WEXHB9b5L/">Facebook<small>भास्कर अद्वैत</small></a>
                 <a class="pill" style="--c:#0a66c2" href="https://www.linkedin.com/in/bhaskar-tiwari-328646240?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android">LinkedIn</a>
-                <a class="pill" style="--c:#25d366" href="https://chat.whatsapp.com/LyIGCltkfOiF6NhHnv0qkf">Whatsapp Community<small>BhaskarAdvait Community</small></a>
-                <a class="pill" style="--c:#ff0000" href="https://www.youtube.com/@bhaskar_emperor">YouTube<small>Voice of Bhaskar with Truth</small></a>
+                <a class="pill" style="--c:#25d366" href="https://whatsapp.com/channel/0029Vb4E4aJ96H4LxXdzI402">WhatsApp channel<small>गीता समागम💫🌞</small></a>
+                <a class="pill" style="--c:#ff0000" href="https://www.youtube.com/@bhaskar_emperor">YouTube<small>BhaskarAdvait Mission🎙️</small></a>
                 <a class="pill" style="--c:#15132b" href="https://x.com/bhaskar_emperor">X<small>@bhaskar_emperor</small></a>
             </div>
         </div>
