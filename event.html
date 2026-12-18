@@ -213,10 +213,15 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
             var shareDate = date ? date.getAttribute("aria-label") : "";
             var eventTime = card.querySelector(".event-time-text");
             var venue = card.querySelector(".attendee-strip");
-            var shareText = "Join us for " + shareTitle + " · " + shareDate +
+            var registerButton = card.querySelector(".event-actions .primary");
+            var registerUrl = registerButton ? registerButton.href : "";
+            var eventSummary = "Join us for " + shareTitle + " · " + shareDate +
                 (eventTime && eventTime.textContent ? " · " + eventTime.textContent : "") +
                 (venue ? " · " + venue.textContent.trim() : "");
-            share.href = "https://wa.me/?text=" + encodeURIComponent(shareText + " · " + shareUrl);
+            var lineBreak = String.fromCharCode(10);
+            var shareText = [eventSummary, registerUrl ? "Register now: " + registerUrl : "", "Event details: " + shareUrl]
+                .filter(Boolean).join(lineBreak);
+            share.href = "https://wa.me/?text=" + encodeURIComponent(shareText);
 
             var shareCardBlob = null;
             var shareCardFile = null;
@@ -231,7 +236,7 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                 context.closePath();
             }
             function wrapCanvasText(context, text, x, y, maxWidth, lineHeight, maxLines) {
-                var words = String(text || "").split(/s+/);
+                var words = String(text || "").split(/\s+/);
                 var lines = [];
                 var line = "";
                 words.forEach(function (word) {
@@ -247,7 +252,7 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     lines = lines.slice(0, maxLines);
                     var last = lines[maxLines - 1];
                     while (last && context.measureText(last + "…").width > maxWidth) last = last.slice(0, -1);
-                    lines[maxLines - 1] = last.replace(/s+$/, "") + "…";
+                    lines[maxLines - 1] = last.replace(/\s+$/, "") + "…";
                 }
                 lines.forEach(function (item, index) {
                     context.fillText(item, x, y + index * lineHeight);
@@ -256,37 +261,44 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
             }
             function prepareShareCard(photoImage) {
                 var canvas = document.createElement("canvas");
+                var photoWidth = 1000;
+                var photoHeight = photoImage && photoImage.naturalWidth
+                    ? Math.min(650, Math.max(360, photoWidth * photoImage.naturalHeight / photoImage.naturalWidth))
+                    : 420;
+                var layoutShift = photoHeight - 420;
                 canvas.width = 1080;
-                canvas.height = 1440;
+                canvas.height = Math.ceil(1440 + layoutShift);
                 var context = canvas.getContext("2d");
                 if (!context) return;
 
                 context.fillStyle = "#eef0f6";
                 context.fillRect(0, 0, canvas.width, canvas.height);
                 context.save();
-                roundedPath(context, 40, 40, 1000, 1360, 34);
+                roundedPath(context, 40, 40, 1000, 1360 + layoutShift, 34);
                 context.clip();
                 context.fillStyle = "#ffffff";
-                context.fillRect(40, 40, 1000, 1360);
+                context.fillRect(40, 40, 1000, 1360 + layoutShift);
 
                 if (photoImage && photoImage.naturalWidth) {
-                    var photoWidth = 1000;
-                    var photoHeight = 420;
-                    var scale = Math.max(photoWidth / photoImage.naturalWidth, photoHeight / photoImage.naturalHeight);
-                    var sourceWidth = photoWidth / scale;
-                    var sourceHeight = photoHeight / scale;
-                    var sourceX = (photoImage.naturalWidth - sourceWidth) / 2;
-                    var sourceY = (photoImage.naturalHeight - sourceHeight) / 2;
-                    context.drawImage(photoImage, sourceX, sourceY, sourceWidth, sourceHeight, 40, 40, photoWidth, photoHeight);
+                    context.fillStyle = "#15132b";
+                    context.fillRect(40, 40, photoWidth, photoHeight);
+                    var fitScale = Math.min(photoWidth / photoImage.naturalWidth, photoHeight / photoImage.naturalHeight);
+                    var drawWidth = photoImage.naturalWidth * fitScale;
+                    var drawHeight = photoImage.naturalHeight * fitScale;
+                    var drawX = 40 + (photoWidth - drawWidth) / 2;
+                    var drawY = 40 + (photoHeight - drawHeight) / 2;
+                    context.drawImage(photoImage, 0, 0, photoImage.naturalWidth, photoImage.naturalHeight, drawX, drawY, drawWidth, drawHeight);
                 } else {
-                    var heroGradient = context.createLinearGradient(40, 40, 1040, 460);
+                    var heroGradient = context.createLinearGradient(40, 40, 1040, 460 + layoutShift);
                     heroGradient.addColorStop(0, "#15132b");
                     heroGradient.addColorStop(1, "#363279");
                     context.fillStyle = heroGradient;
-                    context.fillRect(40, 40, 1000, 420);
+                    context.fillRect(40, 40, 1000, photoHeight);
                 }
                 context.fillStyle = "#f5b335";
-                context.fillRect(40, 458, 1000, 5);
+                context.fillRect(40, 458 + layoutShift, 1000, 5);
+                context.save();
+                context.translate(0, layoutShift);
 
                 context.fillStyle = "#f5b335";
                 context.fillRect(82, 500, 54, 6);
@@ -315,14 +327,38 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     context.font = "17px 'Segoe UI', Arial, sans-serif";
                     wrapCanvasText(context, secondary, x + 24, 889, 394, 22, 1);
                 }
-                infoBox(82, "Date & time", shareDate || "Date to be announced", eventTime && eventTime.textContent ? eventTime.textContent : "");
-                infoBox(556, "Location", venue ? venue.textContent.trim() : "Location to be announced", "");
-                context.fillStyle = "#5b5d78";
+                roundedPath(context, 82, 772, 442, 142, 18);
+                context.fillStyle = "#f4f2ff";
+                context.fill();
+                var month = date && date.querySelector(".event-date-month") ? date.querySelector(".event-date-month").textContent : "";
+                var day = date && date.querySelector(".event-date-day") ? date.querySelector(".event-date-day").textContent : "";
+                var year = date && date.querySelector(".event-date-year") ? date.querySelector(".event-date-year").textContent : "";
+                var weekday = date && date.querySelector(".event-date-weekday") ? date.querySelector(".event-date-weekday").textContent : "";
+                roundedPath(context, 98, 784, 94, 118, 12);
+                context.fillStyle = "#ffffff";
+                context.fill();
+                context.save();
+                roundedPath(context, 98, 784, 94, 118, 12);
+                context.clip();
+                context.fillStyle = "#f5b335";
+                context.fillRect(98, 784, 94, 32);
+                context.restore();
+                context.textAlign = "center";
+                context.fillStyle = "#15132b";
+                context.font = "700 17px 'Segoe UI', Arial, sans-serif";
+                context.fillText(month, 145, 807);
+                context.font = "700 42px Georgia, serif";
+                context.fillText(day, 145, 860);
+                context.font = "700 12px 'Segoe UI', Arial, sans-serif";
+                context.fillText(year + " · " + weekday, 145, 888);
+                context.textAlign = "left";
+                context.fillStyle = "#8a6a1b";
                 context.font = "700 14px 'Segoe UI', Arial, sans-serif";
-                context.fillText("COUNTDOWN", 82, 956);
-                context.fillStyle = "#26245a";
-                context.font = "700 20px 'Segoe UI', Arial, sans-serif";
-                context.fillText(card.querySelector(".event-countdown-value") ? card.querySelector(".event-countdown-value").textContent.trim() : "", 200, 956);
+                context.fillText("EVENT TIME", 212, 819);
+                context.fillStyle = "#15132b";
+                context.font = "700 22px 'Segoe UI', Arial, sans-serif";
+                wrapCanvasText(context, eventTime ? eventTime.textContent : "", 212, 856, 292, 26, 2);
+                infoBox(556, "Location", venue ? venue.textContent.trim() : "Location to be announced", "");
 
                 context.fillStyle = "#15132b";
                 context.font = "700 17px 'Segoe UI', Arial, sans-serif";
@@ -344,22 +380,14 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     context.fillText(person.querySelector("a") ? person.querySelector("a").textContent.trim() : "", x + 18, y + 54);
                 });
 
-                var registerY = people.length > 2 ? 1218 : 1150;
-                roundedPath(context, 82, registerY, 916, 82, 22);
-                context.fillStyle = "#15132b";
-                context.fill();
-                context.fillStyle = "#ffffff";
-                context.font = "700 22px 'Segoe UI', Arial, sans-serif";
-                context.fillText("REGISTER NOW", 112, registerY + 36);
-                context.fillStyle = "#dedcf2";
-                context.font = "16px 'Segoe UI', Arial, sans-serif";
-                context.fillText("Open the event link to register and see full details", 112, registerY + 62);
+                var footerY = people.length > 2 ? 1260 : 1180;
                 context.fillStyle = "#26245a";
                 context.font = "700 14px 'Segoe UI', Arial, sans-serif";
-                context.fillText("AWARENESS  •  ACTION  •  A BETTER TOMORROW", 82, 1302);
+                context.fillText("AWARENESS  •  ACTION  •  A BETTER TOMORROW", 82, footerY);
                 context.fillStyle = "#5b5d78";
                 context.font = "15px 'Segoe UI', Arial, sans-serif";
-                context.fillText(window.location.host + window.location.pathname, 82, 1342);
+                context.fillText(window.location.host + window.location.pathname, 82, footerY + 40);
+                context.restore();
                 context.restore();
 
                 canvas.toBlob(function (blob) {
@@ -369,7 +397,6 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     shareCardFile = new File([blob], safeName + "-event.png", { type: "image/png" });
                 }, "image/png");
             }
-
             var photoElement = card.querySelector(".event-photo");
             if (photoElement) {
                 var freshPhotoUrl = new URL(photoElement.getAttribute("src"), window.location.href);
@@ -388,7 +415,7 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     navigator.share({
                         files: [shareCardFile],
                         title: shareTitle,
-                        text: shareText + " · " + shareUrl
+                        text: shareText
                     }).catch(function (error) {
                         if (error.name !== "AbortError" && status) status.textContent = "Use Copy link to share the event.";
                     });
@@ -403,16 +430,16 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                 window.ClipboardItem && window.isSecureContext) {
                 var clipboardItem = new ClipboardItem({
                     "image/png": shareCardBlob,
-                    "text/plain": new Blob([shareUrl], { type: "text/plain" })
+                    "text/plain": new Blob([shareText], { type: "text/plain" })
                 });
                 navigator.clipboard.write([clipboardItem]).then(function () {
-                    status.textContent = "Event image and link copied. Paste to share.";
+                    status.textContent = "Event image and links copied. Paste to share.";
                 }).catch(function () {
-                    copyText(shareUrl).then(function () { status.textContent = "Event link copied."; })
+                    copyText(shareText || shareUrl).then(function () { status.textContent = "Event details and links copied."; })
                         .catch(function () { status.textContent = "Could not copy automatically. Copy this link: " + shareUrl; });
                 });
             } else {
-                copyText(shareUrl).then(function () { status.textContent = "Event link copied."; })
+                copyText(shareText || shareUrl).then(function () { status.textContent = "Event details and links copied."; })
                     .catch(function () { status.textContent = "Could not copy automatically. Copy this link: " + shareUrl; });
             }
         });
