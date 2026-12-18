@@ -915,7 +915,7 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
         var card = document.getElementById("event-org-card");
         function setAvailability(enabled) {
             if (enabled) {
-                status.textContent = "Ongoing event . Live";
+                status.textContent = "Upcoming event";
                 status.classList.add("is-enabled");
                 link.setAttribute("aria-disabled", "false");
                 link.removeAttribute("tabindex");
