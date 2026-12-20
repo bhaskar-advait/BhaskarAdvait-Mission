@@ -439,7 +439,9 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
 @media (min-width: 900px) { .mission { padding: 60px 32px 56px; } .count { gap: 14px; } }
 
 /* ---------- top bar: feedback + login ---------- */
-.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 95; display: flex; justify-content: space-between; gap: 8px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 0; pointer-events: none; }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 95; display: flex; justify-content: space-between; align-items:center; gap: 8px; padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px; background:var(--night); border-bottom:1px solid rgba(245,179,53,.2); pointer-events: none; }
+body { padding-top:calc(env(safe-area-inset-top, 0px) + 46px); }
+#about,#climate,#overshoot,#test,#operation-2030,#know-your-impact,#daily-activity,#needs,#distracted,#events-title,#event-organization,#contact { scroll-margin-top:calc(env(safe-area-inset-top, 0px) + 60px); }
 .topbar > * { pointer-events: auto; }
 .top-pill { font: inherit; font-size: .8rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; border: 0; border-radius: 999px; padding: 8px 14px; box-shadow: 0 6px 18px rgba(21,19,43,.3); }
 .pill-fb { background: #25d366; color: #06210f; }
@@ -547,6 +549,127 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
 .page-share-copy:hover { background: var(--mist); }
 .page-share-note { min-height: 1.3em; margin: 7px 0 0; color: var(--muted); font-size: .8rem; }
 .daily-share { margin-top: 14px; border-top: 0; padding-top: 0; }
+/* Mission values */
+.hero-visual { display:flex; flex-direction:column; }
+.mission-values {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px;
+    padding:18px; border:1px solid rgba(245,179,53,.25); border-radius:var(--r-lg);
+    background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(38,36,90,.5));
+    box-shadow:0 18px 45px rgba(0,0,0,.22);
+}
+.mission-values span {
+    display:flex; align-items:center; gap:10px; min-height:62px; padding:12px;
+    border:1px solid rgba(255,255,255,.14); border-radius:14px;
+    background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(38,36,90,.28));
+    color:#fff; font:600 clamp(.8rem,2.6vw,1.05rem) var(--sans);
+    transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.mission-values svg {
+    position:static; flex:0 0 27px; width:27px; height:27px;
+    fill:none; stroke:var(--marigold); stroke-width:4; stroke-linecap:round; stroke-linejoin:round;
+    opacity:1; transform:none;
+}
+.mission-values span:nth-child(even) svg { stroke:#c3b8ff; }
+.mission-values b { display:block; font-weight:600; }
+.value-copy { min-width:0; line-height:1.3; font-weight:400; }
+.value-copy small { display:block; margin-top:4px; color:#dedcf2; font-size:.77rem; font-weight:400; }
+.mission-values span { align-items:flex-start; }
+@media(max-width:480px) {
+    .mission-values span { flex-direction:column; gap:7px; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .mission-values span:hover { transform:translateY(-4px); border-color:rgba(245,179,53,.5); box-shadow:0 8px 22px rgba(245,179,53,.15); }
+}
+.hero-visual .me {
+    position:static; align-self:flex-end; flex-direction:row; gap:12px; margin-top:16px;
+    padding:9px 14px 9px 9px; border:1px solid rgba(255,255,255,.18); border-radius:18px;
+    background:rgba(255,255,255,.08); text-align:left;
+}
+.hero-visual .me img { width:52px; height:52px; border-width:2px; box-shadow:none; }
+.hero-visual .me span { display:flex; flex-direction:column; gap:1px; padding:0; background:none; color:#fff; border-radius:0; }
+.hero-visual .me small { color:#ffe2a3; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; }
+.hero-visual .me strong { font-size:.9rem; text-decoration:underline; text-underline-offset:3px; }
+.test-explanation { margin:14px 0 10px; color:#dedcf2; font-size:1rem; }
+@media (prefers-reduced-motion:reduce) {
+    .mission-values span { transition:none; }
+}
+.hero-grid { grid-template-areas:"title" "visual"; }
+@media (min-width:900px) { .hero-grid { grid-template-areas:"title visual"; } }
+.split { grid-template-columns:1fr; }
+@media (min-width:900px) { .split { grid-template-columns:1fr; margin-top:0; } }
+/* Main navigation */
+.site-navigation {
+    position:sticky; top:0; z-index:45; background:rgba(21,19,43,.97);
+    border-bottom:1px solid rgba(245,179,53,.22); color:#fff;
+}
+.nav-inner { display:flex; justify-content:flex-end; align-items:center; min-height:58px; }
+.nav-links { display:flex; align-items:center; gap:8px; }
+.nav-links a {
+    padding:8px 14px; color:#dedcf2; font-weight:600; font-size:.92rem;
+    text-decoration:none; border-radius:999px;
+}
+.nav-links a:hover,.nav-links a:focus-visible { color:#fff; background:rgba(245,179,53,.16); }
+.nav-toggle { display:none; }
+#about,#operation-2030,#initiatives,#contact { scroll-margin-top:74px; }
+@media(max-width:700px) {
+    .nav-inner { flex-wrap:wrap; padding-block:8px; }
+    .nav-toggle {
+        display:inline-flex; align-items:center; gap:9px; padding:9px 13px;
+        border:1px solid rgba(255,255,255,.2); border-radius:12px; background:var(--indigo);
+        color:#fff; font:600 .9rem var(--sans); cursor:pointer;
+    }
+    .nav-toggle-icon { display:grid; gap:4px; }
+    .nav-toggle-icon span { display:block; width:19px; height:2px; background:var(--marigold); border-radius:2px; }
+    .nav-links { display:none; width:100%; padding:10px 0 2px; align-items:stretch; flex-direction:column; }
+    .site-navigation.is-open .nav-links { display:flex; }
+    .nav-links a { border-radius:10px; }
+    .site-navigation:not(.is-ready) .nav-links { display:flex; }
+}
+.nav-group { position:relative; }
+.nav-group summary {
+    padding:6px 10px; border-radius:999px; color:#dedcf2; font-weight:600;
+    font-size:.84rem; cursor:pointer; list-style:none;
+}
+.nav-group summary::-webkit-details-marker { display:none; }
+.nav-group summary::after { content:" ▾"; color:var(--marigold); }
+.nav-group[open] summary,.nav-group summary:hover { color:#fff; background:rgba(245,179,53,.16); }
+.nav-group-links {
+    position:absolute; top:calc(100% + 5px); left:0; z-index:50; min-width:190px;
+    padding:7px; border:1px solid rgba(245,179,53,.25); border-radius:14px;
+    background:var(--night); box-shadow:0 12px 28px rgba(0,0,0,.25);
+}
+.nav-group-links a { display:block; border-radius:9px; white-space:nowrap; }
+@media(max-width:700px) {
+    .nav-group summary { padding:9px 12px; font-size:.92rem; }
+    .nav-group-links { position:static; margin:4px 0 6px 12px; box-shadow:none; }
+    .nav-group-links a { white-space:normal; }
+}
+/* Section navigation */
+.site-navigation { position:relative; }
+.nav-inner { justify-content:center; }
+.nav-links { flex-wrap:wrap; justify-content:center; padding:8px 0; gap:3px; }
+.nav-links a { padding:6px 10px; font-size:.84rem; }
+#climate,#overshoot,#test,#operation-2030,#know-your-impact,#daily-activity,#needs,#distracted,#events-title,#event-organization,#contact { scroll-margin-top:16px; }
+@media(max-width:700px) {
+    .nav-links { flex-wrap:nowrap; align-items:stretch; }
+    .nav-links a { padding:9px 12px; font-size:.92rem; }
+    .nav-inner { justify-content:flex-end; }
+}
+/* Upcoming event preview */
+.upcoming-preview[hidden],.upcoming-preview-photo[hidden] { display:none; }
+.upcoming-preview {
+    margin-top:22px; padding:17px; max-width:430px; border:1px solid rgba(245,179,53,.3);
+    border-radius:18px; background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(38,36,90,.45));
+    box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+.upcoming-preview-label { color:#ffe2a3; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.upcoming-preview-label span { color:var(--marigold); }
+.upcoming-preview-content { display:flex; gap:13px; align-items:center; margin:10px 0; }
+.upcoming-preview-photo { width:72px; height:72px; object-fit:cover; border-radius:12px; flex:none; }
+.upcoming-preview-title { display:block; color:#fff; font:400 1.2rem var(--serif); }
+.upcoming-preview-content p { margin:2px 0; font-size:.83rem; color:#dedcf2; }
+.upcoming-preview-content .upcoming-preview-timer { color:#ffe2a3; font-variant-numeric:tabular-nums; }
+.upcoming-preview-link { color:#ffe2a3; font-size:.85rem; font-weight:700; text-underline-offset:3px; }
 </style>
 </head>
 
@@ -554,7 +677,7 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
 <div id="progress" aria-hidden="true"></div>
 <div class="topbar">
     <a class="top-pill pill-fb" href="https://wa.me/message/CIOIAOCZEYESP1" target="_blank" rel="noopener noreferrer">💬 Feedback / Any question?</a>
-    <button class="top-pill pill-login" id="login-btn" type="button">Login</button>
+    <button class="top-pill pill-login" id="login-btn" type="button">👤 Profile</button>
 </div>
 <div class="modal" id="fb-modal" role="dialog" aria-modal="true" aria-labelledby="fb-title">
     <div class="modal-box">
@@ -602,45 +725,84 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
 </div>
 
 <!-- ============ 1) BHASKARADVAIT MISSION ============ -->
-<header class="hero">
+<nav class="site-navigation" id="site-navigation" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+            <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            Menu
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="#about">About</a>
+            <details class="nav-group">
+                <summary>Climate</summary>
+                <div class="nav-group-links">
+                    <a href="#climate">Climate</a>
+                    <a href="#overshoot">Earth Overshoot Day</a>
+                    <a href="#operation-2030">Operation2030</a>
+                    <a href="#know-your-impact">Know Your Impact</a>
+                </div>
+            </details>
+            <a href="#test">Consciousness Test</a>
+            <a href="#daily-activity">Daily Activity</a>
+            <details class="nav-group">
+                <summary>The Awakening</summary>
+                <div class="nav-group-links">
+                    <a href="#needs">What Humanity Needs Today</a>
+                    <a href="#distracted">How Are We Distracted</a>
+                </div>
+            </details>
+            <details class="nav-group">
+                <summary>Events</summary>
+                <div class="nav-group-links">
+                    <a href="#events-title">Events I Attended</a>
+                    <a href="#event-organization">Event Organization</a>
+                </div>
+            </details>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+<header class="hero" id="about">
     <div class="wrap hero-grid">
         <div class="hero-title">
-            <p class="hint">You can click images for more results 🧐</p>
             <h1>BhaskarAdvait Mission🎙️</h1>
+            <p class="test-explanation">Question Your Beliefs. Expand Your Awareness.</p>
             <a class="btn" href="#test">Take the Test</a>
+            <aside class="upcoming-preview" id="upcoming-preview" aria-label="Upcoming event" hidden>
+                <div class="upcoming-preview-label"><span aria-hidden="true">●</span> Upcoming Event</div>
+                <div class="upcoming-preview-content">
+                    <img class="upcoming-preview-photo" alt="" hidden>
+                    <div>
+                        <strong class="upcoming-preview-title"></strong>
+                        <p class="upcoming-preview-date"></p>
+                        <p class="upcoming-preview-place"></p>
+                        <p class="upcoming-preview-timer"></p>
+                    </div>
+                </div>
+                <a class="upcoming-preview-link" href="event.html">Explore event ↗</a>
+            </aside>
         </div>
 
         <div class="hero-visual">
-            <a class="ap-photo" href="https://acharyaprashant.org/">
-                <img src="ach.jpg" alt="Bhaskar with Acharya Prashant at a book signing" width="1452" height="993">
-                <span class="ap-cap"><small>Preceptor</small><strong>Acharya Prashant</strong></span>
-            </a>
+            <div class="mission-values" aria-label="Mission values">
+                <span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M6 35Q50 0 94 35Q50 70 6 35Z"/><circle cx="50" cy="35" r="13"/><path d="M50 4v8M22 10l5 8M78 10l-5 8"/></svg><strong class="value-copy"><b>Truth</b><small>Stand for what is real.</small></strong></span>
+                <span><svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="34" cy="35" r="22"/><circle cx="66" cy="35" r="22"/><path d="M42 35h16"/></svg><strong class="value-copy"><b>Solidarity</b><small>Stand for the weak.</small></strong></span>
+                <span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M15 55L36 12h28l21 43ZM36 12l14 43 14-43M8 24l23 7M69 31l23-7"/></svg><strong class="value-copy"><b>Unfiltered</b><small>See beyond conditioning.</small></strong></span>
+                <span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M12 59h77M20 59V9M20 49l20-16 17 7 29-29M72 11h14v14"/><circle cx="40" cy="33" r="3"/><circle cx="57" cy="40" r="3"/></svg><strong class="value-copy"><b>Rational</b><small>Think independently (fact + truth).</small></strong></span>
+                <span><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M18 57Q18 10 84 8Q80 59 34 58M20 62L70 20M35 48l-2-15M48 36l16 1"/></svg><strong class="value-copy"><b>Nature</b><small>Our earth, our responsibility.</small></strong></span>
+                <span><svg viewBox="0 0 100 70" aria-hidden="true"><circle cx="50" cy="25" r="17"/><path d="M50 42v24M39 55h22M16 28Q24 6 44 5M84 28Q76 6 56 5"/></svg><strong class="value-copy"><b>SheVolution</b><small>Question inequality &amp; grow together.</small></strong></span>
+            </div>
             <a class="me" href="https://bhaskar-advait.github.io/My-Portfolio/" aria-label="Bhaskar's portfolio">
                 <img src="profile.jpg" alt="Bhaskar" width="1150" height="1368">
-                <span>Portfolio</span>
+                <span><small>Founder</small><strong>Portfolio ↗</strong></span>
             </a>
         </div>
 
-        <p class="bio">I'm connected to Acharya Prashant's gita community over 3 years. I joined the community on 1st January 2024. Currently working for <mark>vedanta, social awareness, veganism, climate change (environment), women empowerment</mark> according to my capacity/ability of consciousness.</p>
     </div>
 </header>
 
 <main>
     <div class="wrap split">
-        <!-- video -->
-        <div>
-            <div class="phone">
-                <video controls playsinline preload="metadata" poster="poster.jpg" src="AP.mp4">
-                    <a href="AP.mp4">Watch the video</a>
-                </video>
-            </div>
-            <div class="video-cap">
-                <h3>Meet up with Acharya Prashant at Crossword Mumbai</h3>
-                <p><time datetime="2025-12-11">11 December 2025</time></p>
-            </div>
-            <a class="video-link" href="AP.mp4">Open video in a new tab</a>
-        </div>
-
         <!-- ============ 2) CLIMATE ============ -->
         <section class="card" aria-labelledby="climate">
             <h2 id="climate"><span class="n">2</span>Climate change is the result of our inner emptiness</h2>
@@ -727,6 +889,7 @@ footer strong { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; 
     </section>
 
     <!-- ============ 3) KNOW YOUR IMPACT ============ -->
+    
     <section class="wrap section" id="know-your-impact" aria-labelledby="impact-title">
         <div class="card impact-card">
             <h2 id="impact-title"><span class="n">3</span>Know your impact 🌱</h2>
@@ -1071,7 +1234,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     function paint() {
         var u = user();
-        btn.textContent = u ? "👤 " + u : "Login";
+        btn.textContent = u ? "👤 " + u : "👤 Profile";
         $("login-form-view").hidden = !!u;
         $("login-out-view").hidden = !u;
         $("login-who").textContent = u || "";
@@ -1227,5 +1390,100 @@ document.addEventListener("DOMContentLoaded", function () {
     if (daily) bindShare("daily-share", daily.href, "Daily Activity: take one minute a day for the planet.");
 })();
 </script><script src="bodh.js"></script>
+<script>
+(function () {
+    var nav = document.getElementById("site-navigation");
+    var toggle = nav.querySelector(".nav-toggle");
+    function setOpen(open) {
+        nav.classList.toggle("is-open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+    }
+    nav.classList.add("is-ready");
+    nav.querySelectorAll(".nav-group").forEach(function (group) {
+        group.addEventListener("toggle", function () {
+            if (group.open) nav.querySelectorAll(".nav-group").forEach(function (other) {
+                if (other !== group) other.open = false;
+            });
+        });
+    });
+    toggle.addEventListener("click", function () {
+        setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    nav.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () { setOpen(false); nav.querySelectorAll(".nav-group").forEach(function (group) { group.open = false; }); });
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("is-open")) {
+            setOpen(false); toggle.focus();
+        }
+    });
+    document.addEventListener("click", function (event) {
+        if (!nav.contains(event.target)) {
+            setOpen(false);
+            nav.querySelectorAll(".nav-group").forEach(function (group) { group.open = false; });
+        }
+    });
+    window.matchMedia("(min-width:701px)").addEventListener("change", function () { setOpen(false); });
+})();
+</script>
+
+<script>
+(function () {
+    var preview = document.getElementById("upcoming-preview");
+    if (!preview) return;
+    var photo = preview.querySelector(".upcoming-preview-photo");
+    var timer = preview.querySelector(".upcoming-preview-timer");
+    var nextStart = 0;
+    var eventUrl = new URL("event.html", location.href);
+    function tick() {
+        if (!nextStart) return;
+        var seconds = Math.max(0, Math.ceil((nextStart - Date.now()) / 1000));
+        if (!seconds) { preview.hidden = true; nextStart = 0; refresh(); return; }
+        var days = Math.floor(seconds / 86400);
+        var hours = Math.floor(seconds % 86400 / 3600);
+        var minutes = Math.floor(seconds % 3600 / 60);
+        timer.textContent = "Starts in " + days + "d " + hours + "h " + minutes + "m " + (seconds % 60) + "s";
+    }
+    function refresh() {
+        var url = new URL(eventUrl.href);
+        url.searchParams.set("preview", String(Date.now()));
+        fetch(url.href, { cache: "no-store" }).then(function (response) {
+            if (!response.ok) throw new Error("Event unavailable");
+            return response.text();
+        }).then(function (html) {
+            var page = new DOMParser().parseFromString(html, "text/html");
+            var events = Array.prototype.slice.call(page.querySelectorAll("article[data-event-card]"))
+                .map(function (card) {
+                    var time = card.querySelector(".event-start-data");
+                    return { card: card, start: time ? Date.parse(time.getAttribute("datetime")) : NaN };
+                }).filter(function (event) { return Number.isFinite(event.start) && event.start > Date.now(); })
+                .sort(function (a, b) { return a.start - b.start; });
+            if (!events.length) { preview.hidden = true; nextStart = 0; return; }
+            var event = events[0], card = event.card;
+            var title = card.querySelector(".event-title");
+            var place = card.querySelector(".attendee-strip span");
+            var image = card.querySelector(".event-photo");
+            nextStart = event.start;
+            preview.querySelector(".upcoming-preview-title").textContent = title ? title.textContent.trim() : "Upcoming event";
+            preview.querySelector(".upcoming-preview-date").textContent = new Intl.DateTimeFormat("en-IN", {
+                timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "long",
+                year: "numeric", hour: "numeric", minute: "2-digit", hour12: true
+            }).format(new Date(event.start)) + " IST";
+            preview.querySelector(".upcoming-preview-place").textContent = place ? place.textContent.trim() : "";
+            if (image && image.getAttribute("src")) {
+                photo.src = new URL(image.getAttribute("src"), eventUrl).href;
+                photo.hidden = false;
+                photo.onerror = function () { photo.hidden = true; };
+            } else photo.hidden = true;
+            preview.querySelector(".upcoming-preview-link").href = eventUrl.href + (card.id ? "#" + encodeURIComponent(card.id) : "");
+            preview.hidden = false;
+            tick();
+        }).catch(function () { preview.hidden = true; nextStart = 0; });
+    }
+    refresh();
+    setInterval(tick, 1000);
+    setInterval(function () { if (!document.hidden) refresh(); }, 60000);
+})();
+</script>
 </body>
 </html>
