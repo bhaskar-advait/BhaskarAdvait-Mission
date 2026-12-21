@@ -670,6 +670,37 @@ body { padding-top:calc(env(safe-area-inset-top, 0px) + 46px); }
 .upcoming-preview-content p { margin:2px 0; font-size:.83rem; color:#dedcf2; }
 .upcoming-preview-content .upcoming-preview-timer { color:#ffe2a3; font-variant-numeric:tabular-nums; }
 .upcoming-preview-link { color:#ffe2a3; font-size:.85rem; font-weight:700; text-underline-offset:3px; }
+/* Awareness quote */
+.hero-awareness-quote {
+    position:relative; margin:20px 0 0; padding:13px 16px 13px 20px; max-width:430px;
+    border-left:3px solid var(--marigold); border-radius:0 14px 14px 0;
+    background:linear-gradient(110deg,rgba(245,179,53,.12),rgba(255,255,255,.04));
+    color:#dedcf2; font:italic 400 clamp(1rem,3vw,1.2rem)/1.5 var(--serif);
+}
+.hero-awareness-quote p { margin:0; }
+.hero-awareness-quote strong { color:#ffe2a3; font-weight:400; }
+@media(prefers-reduced-motion:no-preference) {
+    .hero-awareness-quote { animation:quoteReveal .8s ease both; }
+    .hero-awareness-quote strong { animation:quoteGlow 4s ease-in-out infinite; }
+    @keyframes quoteReveal { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    @keyframes quoteGlow { 50% { text-shadow:0 0 14px rgba(245,179,53,.55); } }
+}
+/* Animated quote words */
+@media(prefers-reduced-motion:no-preference) {
+    .hero-awareness-quote { overflow:hidden; }
+    .hero-awareness-quote::after {
+        content:""; position:absolute; top:0; left:-35%; width:30%; height:100%;
+        background:linear-gradient(90deg,transparent,rgba(245,179,53,.12),transparent);
+        pointer-events:none; animation:quoteSweep 5s ease-in-out infinite;
+    }
+    .quote-word {
+        display:inline-block; opacity:0; animation:quoteWordIn .55s cubic-bezier(.2,.7,.2,1) forwards;
+        animation-delay:calc(var(--word) * 70ms);
+    }
+    .hero-awareness-quote strong { animation:quoteGlow 2.8s ease-in-out infinite; }
+    @keyframes quoteWordIn { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes quoteSweep { 0%,25% { left:-35%; } 75%,100% { left:110%; } }
+}
 </style>
 </head>
 
@@ -781,6 +812,9 @@ body { padding-top:calc(env(safe-area-inset-top, 0px) + 46px); }
                 </div>
                 <a class="upcoming-preview-link" href="event.html">Explore event ↗</a>
             </aside>
+            <blockquote class="hero-awareness-quote">
+                <p aria-label="The world doesn't need more noise. It needs more awareness."><span class="quote-word" style="--word:0">“The</span> <span class="quote-word" style="--word:1">world</span> <span class="quote-word" style="--word:2">doesn't</span> <span class="quote-word" style="--word:3">need</span> <span class="quote-word" style="--word:4">more</span> <span class="quote-word" style="--word:5">noise.</span> <strong><span class="quote-word" style="--word:6">It</span> <span class="quote-word" style="--word:7">needs</span> <span class="quote-word" style="--word:8">more</span> <span class="quote-word" style="--word:9">awareness.”</span></strong></p>
+            </blockquote>
         </div>
 
         <div class="hero-visual">
