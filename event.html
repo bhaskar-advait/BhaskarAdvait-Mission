@@ -92,6 +92,22 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
 .event-competition li{margin-bottom:4px}
 .event-competition p:last-child{margin-bottom:0}
 
+.guest-speaker{margin-top:18px;padding:clamp(16px,3vw,24px);border:1px solid rgba(85,68,166,.2);border-radius:20px;background:linear-gradient(135deg,#f3f0ff,#fffaf0);box-shadow:0 10px 26px rgba(38,36,90,.09)}
+.guest-speaker-top{display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);gap:18px;align-items:center}
+.guest-speaker-photo{overflow:hidden;aspect-ratio:1;border:3px solid var(--marigold);border-radius:20px;background:var(--indigo)}
+.guest-speaker-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.guest-speaker-label{margin:0 0 5px;color:#735111;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.guest-speaker-bio h3{margin:0 0 7px;color:var(--night);font:400 clamp(1.25rem,3.5vw,1.8rem)/1.2 var(--serif)}
+.guest-speaker-bio p:not(.guest-speaker-label){margin:3px 0;color:var(--muted);font-size:.87rem;line-height:1.45}
+.guest-session{margin-top:18px;padding-top:15px;border-top:1px solid rgba(38,36,90,.14)}
+.guest-session-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.guest-session-meta span{padding:4px 10px;border-radius:999px;background:#fff;color:var(--indigo);font-size:.72rem;font-weight:700}
+.guest-session h4{margin:0 0 7px;color:var(--night);font-size:1rem}
+.guest-session ul{margin:0;padding:0;list-style:none}
+.guest-session li{position:relative;padding-left:22px;margin:5px 0;color:var(--muted);font-size:.87rem}
+.guest-session li::before{content:"✓";position:absolute;left:0;color:#23744a;font-weight:800}
+@media(max-width:420px){.guest-speaker-top{grid-template-columns:1fr;gap:12px}.guest-speaker-photo{width:110px}}
+@media(prefers-reduced-motion:no-preference){.guest-speaker{animation:guestReveal .65s ease both;transition:transform .22s,box-shadow .22s}.guest-speaker:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(38,36,90,.16)}@keyframes guestReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
 </style>
 </head>
 <body>
@@ -123,6 +139,29 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     <div class="attendee-strip"><span>📍Online at zoom </span><span class="event-fee">Registration fee ₹20</span></div> <!-- 🟨 -->
                     <div class="event-coordinators"><span class="event-coordinators-label">Coordinators</span><span class="event-coordinator"><strong>Bhaskar Tiwari</strong><a href="tel:8959342071">8959342071</a></span><span class="event-coordinator"><strong>Shalini Ade</strong><a href="tel:9111643973">9111643973</a></span></div> <!-- 🟨 -->
                 </div>
+                <section class="guest-speaker" aria-labelledby="guest-speaker-name">
+    <div class="guest-speaker-top">
+        <div class="guest-speaker-photo"><img src="guest1.jpg" alt="Dr. Ajay Kumar Choubey" loading="lazy"></div>
+        <div class="guest-speaker-bio">
+            <p class="guest-speaker-label">Guest Speaker</p>
+            <h3 id="guest-speaker-name">Dr. Ajay Kumar Choubey</h3>
+            <p><strong>B.E. · M.Tech. · Ph.D. (MANIT Bhopal)</strong></p>
+            <p>Founder, eSkill Bharat | Startup India Mentor</p>
+            <p>MANIT Alumnus · 17+ Years of Experience</p>
+            <p>Published Research on Biomass &amp; Global Warming</p>
+        </div>
+    </div>
+    <div class="guest-session">
+        <div class="guest-session-meta"><span>Inaugural Session</span><span>30 minutes</span><span>Zoom</span></div>
+        <h4>What’s in the session?</h4>
+        <ul>
+            <li>Climate change: causes, consequences and challenges</li>
+            <li>Sustainability and responsible environmental practices</li>
+            <li>How students can contribute to a sustainable future</li>
+            <li>Live Q&amp;A with our Guest Speaker</li>
+        </ul>
+    </div>
+</section>
                 <section class="event-competition" aria-label="Competition tasks and awards">
                     <h3>Competition Tasks</h3>
                     <h4>AI Art</h4>
