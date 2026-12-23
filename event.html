@@ -18,177 +18,226 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
 <style>
-:root{--night:#15132b;--indigo:#26245a;--marigold:#f5b335;--mist:#eef0f6;--ink:#1b1a2e;--muted:#5b5d78;--line:#d9dce8;--serif:"Young Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--r-lg:28px;--r-md:18px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;background:var(--mist);color:var(--ink);font:16px/1.6 var(--sans)}
-a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
-.wrap{width:min(1000px,100% - 36px);margin-inline:auto}
-.hero{position:relative;overflow:hidden;padding:28px 0 58px;border-radius:0 0 34px 34px;background:radial-gradient(circle at 82% 20%,rgba(245,179,53,.27),transparent 38%),linear-gradient(135deg,var(--night),var(--indigo));color:#fff}
-.back{display:inline-flex;margin-bottom:28px;color:#f7e8c4;text-decoration:none;font-weight:700}
-.eyebrow{color:#ffe1a2;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-h1,h2,h3,p{margin-top:0}
-h1{max-width:720px;margin-bottom:10px;font:400 clamp(2.3rem,8vw,4.5rem)/1.08 var(--serif);letter-spacing:-.02em}
-.hero p{max-width:55ch;margin-bottom:0;color:#dedcf2}
-.hero-glow{position:absolute;right:-68px;bottom:-120px;width:240px;height:240px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);animation:slowPulse 5s ease-in-out infinite;pointer-events:none}
-main{padding:30px 0 64px}
-.empty-state{padding:28px;border:1px dashed #bbbfd0;border-radius:var(--r-lg);background:rgba(255,255,255,.76);color:var(--muted);text-align:center}
-.empty-icon{display:grid;width:56px;height:56px;margin:0 auto 12px;place-items:center;border-radius:18px;background:#fff4d8;color:#8a5d00;font-size:1.6rem}
-.empty-state h2{margin-bottom:6px;color:var(--night);font:400 1.4rem var(--serif)}
-.event-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.event-card{overflow:hidden;border:1px solid rgba(38,36,90,.1);border-radius:var(--r-lg);background:#fff;box-shadow:0 12px 32px rgba(21,19,43,.08);animation:cardIn .55s ease both;transition:transform .22s,box-shadow .22s}
-.event-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(21,19,43,.14)}
-.event-photo{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--mist)}
-.event-body{padding:20px}
-.event-title{margin-bottom:8px;color:var(--night);font:400 1.35rem/1.25 var(--serif)}
-.event-meta{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px;padding:0;list-style:none}
-.event-meta li{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid rgba(38,36,90,.08);border-radius:999px;background:linear-gradient(135deg,#f7f6ff,#fff);color:var(--indigo);font-size:.8rem;font-weight:700;box-shadow:0 5px 14px rgba(38,36,90,.07);animation:eventDetailIn .48s cubic-bezier(.2,.8,.2,1) both}
-.event-meta li:first-child.event-date{display:grid;width:86px;min-height:98px;grid-template-rows:auto 1fr auto;align-items:stretch;overflow:hidden;padding:0;border:1px solid rgba(201,138,11,.28);border-radius:16px;background:#fff;color:var(--night);box-shadow:0 9px 20px rgba(201,138,11,.13);transition:transform .22s,box-shadow .22s}
-.event-date-month{display:block;padding:5px 7px 4px;background:linear-gradient(110deg,#ffd477,var(--marigold));color:var(--night);font-size:.64rem;font-weight:800;letter-spacing:.14em;line-height:1.2;text-align:center}
-.event-date-day{display:block;align-self:center;padding-top:5px;color:var(--night);font:700 1.8rem/1 var(--serif);text-align:center}
-.event-date-bottom{display:flex;justify-content:space-between;gap:4px;padding:3px 7px 7px;color:var(--muted);font-size:.54rem;font-weight:800;line-height:1;text-transform:uppercase}
-.event-meta li:first-child.event-date:hover{box-shadow:0 13px 24px rgba(201,138,11,.2);transform:translateY(-3px) rotate(-1deg)}
-.event-meta li:nth-child(2){animation-delay:.1s}
-.event-meta li.event-time{gap:8px;border-color:rgba(85,68,166,.14);border-radius:14px;background:linear-gradient(135deg,#f3f0ff,#fff);color:var(--indigo)}
-.event-meta li.event-countdown{gap:9px;border-color:rgba(201,138,11,.22);border-radius:14px;background:linear-gradient(125deg,#fff8e7,#fff 72%);color:var(--night)}
-.event-countdown-copy{display:flex;flex-direction:column;gap:1px;line-height:1.15}
-.event-countdown-label{color:var(--muted);font-size:.57rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.event-countdown-value{font-size:.75rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-.event-clock{position:relative;display:inline-block;width:25px;height:25px;flex:0 0 25px;border:1.5px solid currentColor;border-radius:50%;animation:clockPulse 2.4s ease-in-out infinite}
-.event-clock::before{position:absolute;top:4px;left:50%;width:2px;height:7px;border-radius:2px;background:currentColor;content:"";transform:translateX(-50%);transform-origin:50% 100%;animation:clockTurn 4s linear infinite}
-.event-clock::after{position:absolute;top:50%;left:50%;width:6px;height:2px;border-radius:2px;background:currentColor;content:"";transform:translateY(-50%)}
-.event-description{margin-bottom:16px;padding:14px 16px;border-left:3px solid var(--marigold);border-radius:0 14px 14px 0;background:linear-gradient(110deg,#fffaf0,#f7f7fc);color:var(--muted);animation:eventInfoReveal .55s ease .1s both}
-.event-info-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:10px}
-.attendee-strip{display:flex;width:fit-content;flex-wrap:wrap;gap:9px;padding:9px 11px;border:1px solid rgba(201,138,11,.2);border-radius:14px;background:linear-gradient(120deg,#fff8e7,#fff);color:var(--night);font-size:.86rem;font-weight:700;box-shadow:0 7px 18px rgba(21,19,43,.06);animation:eventInfoReveal .55s ease .18s both}
-.attendee-strip span{display:inline-flex;align-items:center;min-height:30px;padding:4px 10px;border-radius:999px;background:rgba(245,179,53,.13)}
-.event-coordinators{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(85,68,166,.15);border-radius:14px;background:linear-gradient(120deg,#f3f0ff,#fff);color:var(--indigo);animation:eventInfoReveal .55s ease .24s both}
-.event-coordinators-label{padding:0 4px;color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-.event-coordinator{display:flex;min-width:128px;flex-direction:column;gap:1px;padding:5px 9px;border-radius:10px;background:rgba(255,255,255,.85);font-size:.75rem;line-height:1.35}
-.event-coordinator a{color:var(--indigo);font-size:.72rem;font-weight:700;text-decoration:none}
-.event-coordinator a:hover{text-decoration:underline}
-.event-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.event-button{display:inline-flex;min-height:42px;align-items:center;justify-content:center;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--night);font:700 .86rem var(--sans);text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
-.event-button:hover{transform:translateY(-2px);background:#f7f5ff}
-.event-button.primary{border-color:var(--night);background:var(--night);color:#fff}
-.event-button.primary:hover{background:var(--indigo)}
-.event-button.whatsapp{border-color:#25d366;background:#25d366;color:#fff}
-.event-button.whatsapp:hover{border-color:#1ebe5d;background:#1ebe5d}
-.copy-status{min-height:1.4em;margin:10px 0 0;color:#246344;font-size:.8rem}
-footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center}
-@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@keyframes eventDetailIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes eventInfoReveal{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:translateX(0)}}
-@keyframes clockTurn{to{transform:translateX(-50%) rotate(360deg)}}
-@keyframes clockPulse{50%{box-shadow:0 0 0 5px rgba(85,68,166,.1)}}
-@keyframes slowPulse{50%{transform:scale(1.06);opacity:.7}}
-@media(max-width:620px){.wrap{width:min(100% - 26px,1000px)}.hero{padding-top:22px}.event-body{padding:16px}.event-info-row{grid-template-columns:1fr}.attendee-strip{width:100%}.event-actions .event-button{flex:1 1 130px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.event-competition{margin-top:18px;padding:18px;border:1px solid rgba(38,36,90,.12);border-radius:18px;background:linear-gradient(120deg,#fffaf0,#f7f6ff);color:var(--muted)}
-.event-competition h3{margin:0 0 9px;color:var(--night);font:400 1.2rem var(--serif)}
-.event-competition h4{margin:12px 0 4px;color:var(--indigo)}
-.event-competition p{margin:0 0 8px}
-.event-competition ul{margin:0 0 12px;padding-left:22px}
-.event-competition li{margin-bottom:4px}
-.event-competition p:last-child{margin-bottom:0}
-
-.guest-speaker{margin-top:18px;padding:clamp(16px,3vw,24px);border:1px solid rgba(85,68,166,.2);border-radius:20px;background:linear-gradient(135deg,#f3f0ff,#fffaf0);box-shadow:0 10px 26px rgba(38,36,90,.09)}
-.guest-speaker-top{display:grid;grid-template-columns:minmax(100px,145px) minmax(0,1fr);gap:18px;align-items:center}
-.guest-speaker-photo{overflow:hidden;aspect-ratio:1;border:3px solid var(--marigold);border-radius:20px;background:var(--indigo)}
-.guest-speaker-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.guest-speaker-label{margin:0 0 5px;color:#735111;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.guest-speaker-bio h3{margin:0 0 7px;color:var(--night);font:400 clamp(1.25rem,3.5vw,1.8rem)/1.2 var(--serif)}
-.guest-speaker-bio p:not(.guest-speaker-label){margin:3px 0;color:var(--muted);font-size:.87rem;line-height:1.45}
-.guest-session{margin-top:18px;padding-top:15px;border-top:1px solid rgba(38,36,90,.14)}
-.guest-session-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.guest-session-meta span{padding:4px 10px;border-radius:999px;background:#fff;color:var(--indigo);font-size:.72rem;font-weight:700}
-.guest-session h4{margin:0 0 7px;color:var(--night);font-size:1rem}
-.guest-session ul{margin:0;padding:0;list-style:none}
-.guest-session li{position:relative;padding-left:22px;margin:5px 0;color:var(--muted);font-size:.87rem}
-.guest-session li::before{content:"✓";position:absolute;left:0;color:#23744a;font-weight:800}
-@media(max-width:420px){.guest-speaker-top{grid-template-columns:1fr;gap:12px}.guest-speaker-photo{width:110px}}
-@media(prefers-reduced-motion:no-preference){.guest-speaker{animation:guestReveal .65s ease both;transition:transform .22s,box-shadow .22s}.guest-speaker:hover{transform:translateY(-3px);box-shadow:0 15px 32px rgba(38,36,90,.16)}@keyframes guestReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
-.event-organizer{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:12px 15px;border:1px solid rgba(201,138,11,.25);border-radius:15px;background:linear-gradient(115deg,#fff4d8,#f3f0ff);color:var(--night)}
-.event-organizer div{display:flex;flex-direction:column;gap:1px}
-.event-organizer-logo{width:48px;height:48px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid rgba(38,36,90,.12)}
-.event-organizer a{margin-left:auto}
-.event-organizer-label{color:#77530c;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.event-organizer strong{font:400 1.15rem var(--serif)}
-.event-organizer a{padding:5px 11px;border-radius:999px;background:#fff;color:var(--indigo);font-size:.8rem;font-weight:700;text-decoration:none}
-.event-organizer a:hover{text-decoration:underline}
-@media(prefers-reduced-motion:no-preference){.event-organizer{animation:eventInfoReveal .55s ease both}.event-organizer::after{content:"";position:absolute;inset:0 auto 0 -30%;width:20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:organizerShine 5s ease-in-out infinite}@keyframes organizerShine{0%,25%{left:-30%}75%,100%{left:120%}}}
-.event-team{margin-top:16px;padding:16px;border:1px solid rgba(85,68,166,.16);border-radius:18px;background:linear-gradient(120deg,#f3f0ff,#fffaf0);color:var(--night)}
-.event-team h3{margin:0 0 10px;font:400 1.25rem var(--serif)}
-.event-team-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:10px;margin:0;padding:0;list-style:none}
-.event-team-member{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid rgba(38,36,90,.1);border-radius:14px;background:rgba(255,255,255,.85)}
-.event-team-avatar{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--indigo),#6756ad);color:#fff;font-size:.85rem;font-weight:800}
-.event-team-member div{display:flex;flex-direction:column;line-height:1.4}
-.event-team-member strong{font-size:.9rem}
-.event-team-member div span{color:var(--muted);font-size:.75rem}
-.event-team-member a{width:fit-content;color:var(--indigo);font-size:.77rem;font-weight:700;text-decoration:none}
-.event-team-member a:hover{text-decoration:underline}
-@media(prefers-reduced-motion:no-preference){.event-team{animation:eventInfoReveal .55s ease both}.event-team-member{transition:transform .2s,box-shadow .2s}.event-team-member:hover{transform:translateY(-3px);box-shadow:0 7px 18px rgba(38,36,90,.12)}}
-.event-team-more{display:grid;place-items:center;min-height:66px;border:1.5px dashed rgba(85,68,166,.35);border-radius:14px;background:rgba(255,255,255,.42)}
-.team-more-icon{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(85,68,166,.25);border-radius:50%;background:rgba(243,240,255,.8);color:#6756ad;font:400 1.5rem/1 var(--sans)}
-.registration-deadline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:fit-content;margin:14px 0 0;padding:7px 12px;border:1px solid rgba(201,138,11,.22);border-radius:12px;background:#fff8e7;color:var(--muted);font-size:.8rem}
-.registration-deadline span,.registration-deadline time{color:var(--night);font-weight:700}
-@media(prefers-reduced-motion:no-preference){.team-more-icon{animation:teamPlusPulse 3s ease-in-out infinite}@keyframes teamPlusPulse{50%{transform:scale(1.08);box-shadow:0 0 0 5px rgba(103,86,173,.08)}}}
-.event-competition .course-award{margin:14px 0 0;padding:13px 15px;border:1px solid rgba(201,138,11,.3);border-left:4px solid var(--marigold);border-radius:12px;background:linear-gradient(110deg,#fff4d8,#f3f0ff);color:var(--night);font-size:.9rem}
-.course-award strong{color:var(--indigo)}
-@media(prefers-reduced-motion:no-preference){.course-award{animation:eventInfoReveal .6s ease both}}
-.event-competition .course-award{position:relative;overflow:hidden;margin:8px 0 16px}
-@media(prefers-reduced-motion:no-preference){
-    .event-competition .course-award{animation:courseGlow 3.5s ease-in-out infinite}
-    .course-award::after{content:"";position:absolute;top:0;bottom:0;left:-35%;width:25%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:courseSweep 4.5s ease-in-out infinite}
-    @keyframes courseGlow{50%{box-shadow:0 0 18px rgba(245,179,53,.3)}}
-    @keyframes courseSweep{0%,25%{left:-35%}75%,100%{left:115%}}
+:root {
+    --night:#17152d; --indigo:#30295f; --accent:#f5b335; --paper:#fff;
+    --canvas:#f2f1f8; --ink:#211f39; --muted:#575973; --line:#ddddea;
+    --serif:"Young Serif",Georgia,serif;
+    --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-.event-flow{margin-top:18px;padding:18px;border:1px solid rgba(85,68,166,.16);border-radius:18px;background:linear-gradient(130deg,#f3f0ff,#fffaf0);color:var(--night)}
-.event-flow h3{margin:0 0 14px;font:400 1.25rem var(--serif)}
-.event-flow-steps{position:relative;display:grid;gap:12px;margin:0;padding:0;list-style:none}
-.event-flow-steps::before{content:"";position:absolute;top:18px;bottom:18px;left:17px;width:2px;background:linear-gradient(var(--marigold),#8b7acf)}
-.event-flow-steps li{position:relative;display:flex;align-items:flex-start;gap:12px}
-.flow-number{position:relative;display:grid;place-items:center;flex:0 0 36px;height:36px;border:2px solid #fff;border-radius:50%;background:var(--indigo);color:#fff;font-size:.72rem;font-weight:800}
-.event-flow-steps li:last-child .flow-number{background:var(--marigold);color:var(--night)}
-.event-flow-steps strong{font-size:.88rem;color:var(--indigo)}
-.event-flow-steps p{margin:2px 0 0;color:var(--muted);font-size:.86rem;line-height:1.5}
-@media(prefers-reduced-motion:no-preference){.event-flow-steps li{animation:eventInfoReveal .5s ease both}.event-flow-steps li:nth-child(2){animation-delay:.08s}.event-flow-steps li:nth-child(3){animation-delay:.16s}.event-flow-steps li:nth-child(4){animation-delay:.24s}.event-flow-steps li:nth-child(5){animation-delay:.32s}}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 85% 8%,#e2ddf9,transparent 34rem),var(--canvas); color:var(--ink); font:16px/1.6 var(--sans); }
+a { color:inherit; }
+a:focus-visible,button:focus-visible { outline:3px solid #b97700; outline-offset:3px; }
+h1,h2,h3,h4,p { margin-top:0; }
+h1,h2,h3 { line-height:1.2; }
+h1,h2 { font-family:var(--serif); font-weight:400; }
+.wrap { width:min(1000px,calc(100% - 36px)); margin-inline:auto; }
+.hero { background:var(--night); color:#fff; border-bottom:1px solid #423b70; }
+.hero .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 18px; padding-block:13px; }
+.back { color:#ffe1a2; font-size:.86rem; font-weight:700; text-decoration:none; }
+.back:hover { text-decoration:underline; }
+.eyebrow { font-size:.8rem; font-weight:700; letter-spacing:.08em; }
+main.wrap { padding:26px 0 calc(94px + env(safe-area-inset-bottom,0px)); }
+.empty-state { padding:24px; border:1px dashed var(--line); border-radius:20px; background:#fff; text-align:center; }
+.empty-state[hidden] { display:none; }
+.empty-icon { color:#9b6700; font-size:1.5rem; }
+.event-grid { display:grid; gap:24px; }
+.event-card { min-width:0; border:1px solid var(--line); border-radius:26px; background:var(--paper); box-shadow:0 18px 48px rgba(29,24,65,.09); }
+.event-hero { display:grid; grid-template-columns:1.05fr .95fr; gap:24px; padding:clamp(20px,4vw,38px); border-radius:25px 25px 0 0; color:#fff; background:radial-gradient(circle at 95% 0%,rgba(245,179,53,.2),transparent 45%),linear-gradient(135deg,var(--night),var(--indigo)); }
+.hero-kicker { margin:0 0 8px; color:#ffe1a2; font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+.event-title { margin:0 0 10px; font:400 clamp(2rem,5.5vw,3.6rem)/1.08 var(--serif); letter-spacing:-.025em; }
+.event-description { margin:0 0 16px; color:#e0ddf1; font-size:.98rem; }
+.hero-tags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:17px; }
+.hero-tags span { padding:5px 10px; border:1px solid rgba(255,255,255,.22); border-radius:999px; background:rgba(255,255,255,.08); font-size:.75rem; font-weight:700; }
+.hero-poster { align-self:center; overflow:hidden; border:1px solid rgba(255,255,255,.2); border-radius:18px; background:#26245a; }
+.event-photo { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.event-meta { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:0; padding:0; list-style:none; }
+.event-meta li { display:flex; align-items:center; padding:8px 11px; border:1px solid rgba(255,255,255,.18); border-radius:12px; background:rgba(255,255,255,.1); font-size:.8rem; font-weight:700; }
+.event-meta li.event-date { display:grid; min-width:68px; padding:0; overflow:hidden; text-align:center; background:#fff; color:var(--night); }
+.event-date-month { padding:2px 6px; background:var(--accent); font-size:.65rem; letter-spacing:.09em; }
+.event-date-day { font:700 1.65rem/1.15 var(--serif); }
+.event-date-bottom { display:flex; justify-content:center; gap:4px; padding:2px 5px 4px; color:var(--muted); font-size:.58rem; }
+.event-countdown { gap:8px; }
+.event-countdown-copy { display:grid; gap:2px; }
+.event-countdown-label { color:#ffe1a2; font-size:.62rem; text-transform:uppercase; letter-spacing:.06em; }
+.event-countdown-value { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.event-clock { position:relative; width:20px; height:20px; border:1.5px solid currentColor; border-radius:50%; }
+.event-clock::after { content:""; position:absolute; left:8px; top:4px; width:5px; height:6px; border-left:1.5px solid; border-bottom:1.5px solid; }
+.event-body { display:grid; gap:20px; padding:clamp(18px,4vw,38px); }
+.event-body section { min-width:0; margin:0; padding:clamp(16px,3vw,24px); border:1px solid var(--line); border-radius:19px; background:#fff; }
+.event-body h2,.event-body h3 { margin:0 0 10px; color:var(--night); }
+.event-body h2 { font:400 clamp(1.45rem,3vw,1.9rem)/1.2 var(--serif); }
+.event-body h3 { font:400 1.25rem/1.25 var(--serif); }
+.guest-speaker { background:linear-gradient(135deg,#f5f2ff,#fffaf0)!important; }
+.guest-speaker-top { display:grid; grid-template-columns:minmax(100px,150px) minmax(0,1fr); gap:20px; align-items:center; }
+.guest-speaker-photo { overflow:hidden; aspect-ratio:1; border:2px solid var(--accent); border-radius:17px; background:var(--indigo); }
+.guest-speaker-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.guest-speaker-label { margin:0 0 4px; color:#77530c; font-size:.75rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.guest-speaker-bio p:not(.guest-speaker-label) { margin:3px 0; color:var(--muted); font-size:.92rem; }
+.guest-session { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
+.guest-session-meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+.guest-session-meta span { padding:4px 10px; border-radius:999px; background:#fff; color:var(--indigo); font-size:.76rem; font-weight:700; }
+.guest-session h4 { margin:0 0 8px; }
+.guest-session ul { margin:0; padding-left:22px; color:var(--muted); }
+.event-flow-steps { display:grid; gap:12px; margin:0; padding:0; list-style:none; }
+.event-flow-steps li { display:flex; gap:12px; align-items:flex-start; padding:8px 0; }
+.flow-number { display:grid; place-items:center; flex:0 0 36px; height:36px; border-radius:50%; background:var(--indigo); color:#fff; font-size:.75rem; font-weight:800; }
+.event-flow-steps li:last-child .flow-number { background:var(--accent); color:var(--night); }
+.event-flow-steps strong { color:var(--indigo); }
+.event-flow-steps p { margin:2px 0 0; color:var(--muted); font-size:.92rem; }
+.competition-cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.competition-card { padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--canvas); }
+.competition-card p,.competition-card ul,.awards-section p,.awards-section ul { margin:0 0 9px; color:var(--muted); font-size:.92rem; }
+.competition-card ul,.awards-section ul { padding-left:20px; }
+.awards-section { background:linear-gradient(135deg,#fff8e8,#fff)!important; }
+.awards-section .course-award { padding:13px; border-left:3px solid var(--accent); border-radius:8px; background:#fff0ca; color:var(--ink); }
+.awards-section h4 { margin:13px 0 6px; }
+.event-organizer { display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px; border-radius:13px; background:var(--canvas); }
+.event-organizer-logo { width:48px; height:48px; object-fit:contain; border-radius:10px; background:#fff; }
+.event-organizer div { display:grid; }
+.event-organizer-label { color:var(--muted); font-size:.72rem; font-weight:700; text-transform:uppercase; }
+.event-organizer a { margin-left:auto; }
+.attendee-strip { display:flex; flex-wrap:wrap; gap:7px; margin:12px 0; }
+.attendee-strip span { padding:4px 10px; border-radius:999px; background:#fff4d8; font-size:.8rem; }
+.event-coordinators,.event-team-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:9px; margin:12px 0 0; padding:0; list-style:none; }
+.event-coordinators-label { grid-column:1/-1; color:var(--muted); font-size:.75rem; font-weight:800; text-transform:uppercase; }
+.event-coordinator,.event-team-member { display:flex; flex-direction:column; gap:3px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f9f8ff; font-size:.9rem; }
+.event-team-member { flex-direction:row; align-items:center; gap:9px; }
+.event-team-member div { display:grid; }
+.event-team-member div span { color:var(--muted); font-size:.78rem; }
+.event-team-avatar { display:grid; place-items:center; flex:0 0 34px; height:34px; border-radius:10px; background:var(--indigo); color:#fff; font-size:.72rem; font-weight:700; }
+.event-coordinator a,.event-team-member a,.event-organizer a { width:fit-content; color:var(--indigo); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.event-team { margin-top:15px!important; }
+.event-actions { display:flex; flex-wrap:wrap; gap:9px; }
+.event-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:9px 17px; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--night); font:700 .9rem var(--sans); text-decoration:none; cursor:pointer; transition:transform .18s,box-shadow .18s; }
+.event-button.primary { border-color:var(--night); background:var(--night); color:#fff; }
+.event-button.whatsapp { border-color:#25d366; background:#25d366; color:#102b1a; }
+.copy-status { margin:6px 0 0; color:var(--muted); font-size:.8rem; }
+.copy-status:empty { display:none; }
+.registration-bar { position:fixed; z-index:20; bottom:0; left:0; right:0; display:flex; justify-content:center; align-items:center; gap:clamp(10px,4vw,32px); padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); background:rgba(255,255,255,.97); box-shadow:0 -8px 26px rgba(23,21,45,.1); }
+.registration-deadline { margin:0; color:var(--muted); font-size:.86rem; }
+.registration-deadline time { color:var(--night); font-weight:800; }
+footer { padding:16px 0 90px; color:var(--muted); text-align:center; font-size:.8rem; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+    .event-button:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(23,21,45,.15); }
+}
+@media(max-width:700px) {
+    .wrap { width:calc(100% - 24px); }
+    .event-hero { grid-template-columns:1fr; gap:16px; }
+    .hero-poster { grid-row:1; width:100%; }
+    .competition-cards { grid-template-columns:1fr; }
+    .guest-speaker-top { grid-template-columns:90px minmax(0,1fr); gap:12px; }
+    .registration-bar .event-button { flex-shrink:0; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+.hero-tags .attendee-strip { display:flex; flex-wrap:wrap; gap:7px; margin:0; }
+.hero-tags .attendee-strip span { padding:5px 10px; border:1px solid rgba(255,255,255,.22); border-radius:999px; background:rgba(255,255,255,.08); font-size:.75rem; font-weight:700; }
+.header-tagline { flex:1 1 100%; margin:0; color:#dedcf2; font-size:.83rem; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+    .competition-card,.event-team-member { transition:transform .18s ease,box-shadow .18s ease; }
+    .competition-card:hover,.event-team-member:hover { transform:translateY(-2px); box-shadow:0 6px 16px rgba(48,41,95,.1); }
+}
 </style>
 </head>
 <body>
-<header class="hero">
-    <div class="wrap">
-        <a class="back" href="index.html">← Back to the mission</a>
-        <div class="eyebrow">BhaskarAdvait Mission🎙️</div>
-        <h1>Event Organization</h1>
-        <p>Meet people, share ideas and take part in meaningful events.</p>
-    </div>
-    <span class="hero-glow" aria-hidden="true"></span>
-</header>
+<header class="hero"><div class="wrap"><a class="back" href="index.html">← Back to the mission</a><span class="eyebrow">Event Organization</span><p class="header-tagline">Meet people, share ideas and take part in meaningful events.</p></div></header>
 <main class="wrap">
     <div class="empty-state" id="empty-state"><span class="empty-icon" aria-hidden="true">✦</span><h2>No events listed right now</h2><p>Check back soon for the next one.</p></div>
     <div class="event-grid" id="event-grid">
         <!-- 🟨 -->
         <article class="event-card" data-event-card id="climate">
-            <img class="event-photo" src="event.jpg" alt="Online Climate Event" loading="lazy"> <!-- 🟨 -->
-            <div class="event-body">
-                <h2 class="event-title">Climate Awareness</h2> <!-- 🟨 -->
-                <ul class="event-meta">
+    <section class="event-hero" aria-label="Climate event">
+        <div class="event-hero-copy">
+            <p class="hero-kicker">BhaskarAdvait Mission🎙️</p>
+            <h1 class="event-title">Climate Awareness</h1>
+            <p class="event-description">Join us for Climate, a gathering to explore climate awareness, exchange ideas and discuss practical steps for a healthier planet.</p>
+            <div class="hero-tags">
+                <div class="attendee-strip"><span>📍Online at zoom</span><span class="event-fee">Registration fee ₹20</span></div>
+
+            </div>
+            <ul class="event-meta">
                     <li class="event-date" aria-label=""><span class="event-date-month" aria-hidden="true"></span><span class="event-date-day" aria-hidden="true"></span><span class="event-date-bottom" aria-hidden="true"><span class="event-date-year"></span><span class="event-date-weekday"></span></span></li>
                     <li class="event-time"><span class="event-time-text"></span></li>
                     <li class="event-countdown" role="timer" aria-label="Time until the event starts"><span class="event-clock" aria-hidden="true"></span><span class="event-countdown-copy"><span class="event-countdown-label">Event starts in</span><strong class="event-countdown-value" data-countdown>--d --h --m --s</strong></span></li>
                 </ul>
-                <time class="event-start-data" datetime="2027-01-03T10:00:00+05:30" hidden></time> <!-- 🟨 -->
-                <p class="event-description">Join us for Climate, a gathering to explore climate awareness, exchange ideas and discuss practical steps for a healthier planet.</p> <!-- 🟨 -->
-                <div class="event-organizer">
+            <time class="event-start-data" datetime="2027-01-03T10:00:00+05:30" hidden></time>
+        </div>
+        <div class="hero-poster"><img class="event-photo" src="event.jpg" alt="Online Climate Event" loading="lazy"></div>
+    </section>
+    <div class="event-body">
+        <section class="guest-speaker" aria-labelledby="guest-speaker-name">
+    <div class="guest-speaker-top">
+        <div class="guest-speaker-photo"><img src="guest1.jpg" alt="Dr. Ajay Kumar Choubey" loading="lazy"></div>
+        <div class="guest-speaker-bio">
+            <p class="guest-speaker-label">Guest Speaker</p>
+            <h3 id="guest-speaker-name">Dr. Ajay Kumar Choubey</h3>
+            <p><strong>B.E. · M.Tech. · Ph.D. (MANIT Bhopal)</strong></p>
+            <p>Founder, eSkill Bharat | Startup India Mentor</p>
+            <p>MANIT Alumnus · 17+ Years of Experience</p>
+            <p>Published Research on Biomass &amp; Global Warming</p>
+        </div>
+    </div>
+    <div class="guest-session">
+        <div class="guest-session-meta"><span>Inaugural Session</span><span>30 minutes</span><span>Zoom</span></div>
+        <h4>What’s in the session?</h4>
+        <ul>
+            <li>Climate change: causes, consequences and challenges</li>
+            <li>Sustainability and responsible environmental practices</li>
+            <li>How students can contribute to a sustainable future</li>
+            <li>Live Q&amp;A with our Guest Speaker</li>
+        </ul>
+    </div>
+</section>
+        <section class="event-flow" aria-labelledby="event-flow-title">
+    <h3 id="event-flow-title">Event Flow</h3>
+    <ol class="event-flow-steps">
+        <li><span class="flow-number" aria-hidden="true">01</span><div><strong>Phase 1</strong><p>Introduction to the event, followed by a session by Dr. Ajay Kumar Choubey Sir in the Zoom meeting.</p></div></li>
+        <li><span class="flow-number" aria-hidden="true">02</span><div><strong>Phase 2</strong><p>The competition will begin, and participants will submit their entries through Google Forms.</p></div></li>
+        <li><span class="flow-number" aria-hidden="true">03</span><div><strong>Phase 3</strong><p>Participants will share their reflections in the Zoom meeting.</p></div></li>
+        <li><span class="flow-number" aria-hidden="true">04</span><div><strong>Phase 4</strong><p>Climate Quiz through Google Forms.</p></div></li>
+        <li><span class="flow-number" aria-hidden="true">05</span><div><strong>Final Phase</strong><p>Award ceremony and winner announcements in the Zoom meeting.</p></div></li>
+    </ol>
+</section>
+        <section class="competition-section" aria-labelledby="competition-title">
+            <h2 id="competition-title">Competitions</h2>
+            <div class="competition-cards">
+                <div class="competition-card"><h3>AI Art</h3>
+                    <p>Create two visuals showing possible climate futures in 2030.</p>
+                    <ul>
+                        <li>Visual 1: What if we act on climate change by 2030?</li>
+                        <li>Visual 2: What if we do not act by 2030?</li>
+                    </ul>
+                    </div>
+                <div class="competition-card"><h3>Reel Making</h3>
+                    <p>Create a reel presenting one climate problem, evidence and a solution.</p>
+                    <p>Suggested problems: Meat industry, dairy products, population, private jets.</p>
+                    </div>
+            </div>
+        </section>
+        <section class="event-competition awards-section" aria-label="Awards"><h3>Awards</h3>
+                    <p class="course-award">Top performers will get free courses like <strong>AI, Power BI, ML, and Web Dev</strong> etc. from IIT Roorkee as well as certificates.</p>
+                    <ul>
+                        <li>Competition: Hardcopy certificates for 1st and 2nd rank, in association with E-Summit IIT Roorkee and special awards.</li>
+                        <li>Lucky draw: Two winners receive e-certificates in association with E-Summit IIT Roorkee and exciting awards.</li>
+                    </ul>
+                    <h4>Audience Awards</h4>
+                    <ul>
+                        <li>Most Curious Mind</li>
+                        <li>Most Active Participant</li>
+                    </ul>
+                    <p>Audience awards include e-certificates in association with E-Summit IIT Roorkee and exciting awards.</p>
+                    <p><strong>All participants will receive e-certificates in association with E-Summit IIT Roorkee.</strong></p>
+                    
+                </section>
+        <section class="people-section" aria-labelledby="people-title">
+            <h2 id="people-title">Organizers &amp; Coordinators</h2>
+            <div class="event-organizer">
     <img class="event-organizer-logo" src="favicon.png" alt="" width="48" height="48"><div><span class="event-organizer-label">Organised by</span><strong>BhaskarAdvait Mission</strong></div>
     <a href="tel:8959342071">8959342071</a>
 </div>
-                <div class="event-info-row">
-                    <div class="attendee-strip"><span>📍Online at zoom </span><span class="event-fee">Registration fee ₹20</span></div> <!-- 🟨 -->
-                    <div class="event-coordinators"><span class="event-coordinators-label">Organizers</span><span class="event-coordinator"><strong>Bhaskar Tiwari</strong><a href="tel:7828837829">7828837829</a></span><span class="event-coordinator"><strong>Shalini Ade</strong><a href="tel:9111643973">9111643973</a></span></div> <!-- 🟨 -->
-                </div>
-                <section class="event-team" aria-labelledby="event-team-title">
+            <div class="event-coordinators"><span class="event-coordinators-label">Organizers</span><span class="event-coordinator"><strong>Bhaskar Tiwari</strong><a href="tel:7828837829">7828837829</a></span><span class="event-coordinator"><strong>Shalini Ade</strong><a href="tel:9111643973">9111643973</a></span></div>
+            <section class="event-team" aria-labelledby="event-team-title">
     <h3 id="event-team-title">Coordinators</h3>
     <ul class="event-team-list">
         <li class="event-team-member">
@@ -217,74 +266,17 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
         </li>
     </ul>
 </section>
-                <section class="guest-speaker" aria-labelledby="guest-speaker-name">
-    <div class="guest-speaker-top">
-        <div class="guest-speaker-photo"><img src="guest1.jpg" alt="Dr. Ajay Kumar Choubey" loading="lazy"></div>
-        <div class="guest-speaker-bio">
-            <p class="guest-speaker-label">Guest Speaker</p>
-            <h3 id="guest-speaker-name">Dr. Ajay Kumar Choubey</h3>
-            <p><strong>B.E. · M.Tech. · Ph.D. (MANIT Bhopal)</strong></p>
-            <p>Founder, eSkill Bharat | Startup India Mentor</p>
-            <p>MANIT Alumnus · 17+ Years of Experience</p>
-            <p>Published Research on Biomass &amp; Global Warming</p>
-        </div>
+        </section>
+        <section class="share-section" aria-label="Share event">
+            <div class="event-actions"><a class="event-button whatsapp" data-share-event href="#" target="_blank" rel="noopener noreferrer">WhatsApp share</a> <button class="event-button" data-copy-event type="button">Copy link</button></div>
+            <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+        </section>
     </div>
-    <div class="guest-session">
-        <div class="guest-session-meta"><span>Inaugural Session</span><span>30 minutes</span><span>Zoom</span></div>
-        <h4>What’s in the session?</h4>
-        <ul>
-            <li>Climate change: causes, consequences and challenges</li>
-            <li>Sustainability and responsible environmental practices</li>
-            <li>How students can contribute to a sustainable future</li>
-            <li>Live Q&amp;A with our Guest Speaker</li>
-        </ul>
+    <div class="registration-bar">
+        <p class="registration-deadline"><span aria-hidden="true">◷</span> Last date to register <time datetime="2026-12-31">31 December 2026</time></p>
+        <a class="event-button primary register-now" href="https://docs.google.com/forms/d/e/1FAIpQLSe0lcLXtt-4VTskOD2HZlxsyjgkY2KnmlccCPY0jAPVQg_I0Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register now</a>
     </div>
-</section>
-                <section class="event-flow" aria-labelledby="event-flow-title">
-    <h3 id="event-flow-title">Event Flow</h3>
-    <ol class="event-flow-steps">
-        <li><span class="flow-number" aria-hidden="true">01</span><div><strong>Phase 1</strong><p>Introduction to the event, followed by a session by Dr. Ajay Kumar Choubey Sir in the Zoom meeting.</p></div></li>
-        <li><span class="flow-number" aria-hidden="true">02</span><div><strong>Phase 2</strong><p>The competition will begin, and participants will submit their entries through Google Forms.</p></div></li>
-        <li><span class="flow-number" aria-hidden="true">03</span><div><strong>Phase 3</strong><p>Participants will share their reflections in the Zoom meeting.</p></div></li>
-        <li><span class="flow-number" aria-hidden="true">04</span><div><strong>Phase 4</strong><p>Climate Quiz through Google Forms.</p></div></li>
-        <li><span class="flow-number" aria-hidden="true">05</span><div><strong>Final Phase</strong><p>Award ceremony and winner announcements in the Zoom meeting.</p></div></li>
-    </ol>
-</section>
-                <section class="event-competition" aria-label="Competition tasks and awards">
-                    <h3>Competition Tasks</h3>
-                    <h4>AI Art</h4>
-                    <p>Create two visuals showing possible climate futures in 2030.</p>
-                    <ul>
-                        <li>Visual 1: What if we act on climate change by 2030?</li>
-                        <li>Visual 2: What if we do not act by 2030?</li>
-                    </ul>
-                    <h4>Reel Making</h4>
-                    <p>Create a reel presenting one climate problem, evidence and a solution.</p>
-                    <p>Suggested problems: Meat industry, dairy products, population, private jets.</p>
-                    <h3>Awards</h3>
-                    <p class="course-award">Top performers will get free courses like <strong>AI, Power BI, ML, and Web Dev</strong> etc. from IIT Roorkee as well as certificates.</p>
-                    <ul>
-                        <li>Competition: Hardcopy certificates for 1st and 2nd rank, in association with E-Summit IIT Roorkee and special awards.</li>
-                        <li>Lucky draw: Two winners receive e-certificates in association with E-Summit IIT Roorkee and exciting awards.</li>
-                    </ul>
-                    <h4>Audience Awards</h4>
-                    <ul>
-                        <li>Most Curious Mind</li>
-                        <li>Most Active Participant</li>
-                    </ul>
-                    <p>Audience awards include e-certificates in association with E-Summit IIT Roorkee and exciting awards.</p>
-                    <p><strong>All participants will receive e-certificates in association with E-Summit IIT Roorkee.</strong></p>
-                    
-                </section>
-                <p class="registration-deadline"><span aria-hidden="true">◷</span> Last date to register <time datetime="2026-12-31">31 December 2026</time></p>
-                <div class="event-actions">
-                    <a class="event-button primary" href="https://docs.google.com/forms/d/e/1FAIpQLSe0lcLXtt-4VTskOD2HZlxsyjgkY2KnmlccCPY0jAPVQg_I0Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register now</a>
-                    <a class="event-button whatsapp" data-share-event href="#" target="_blank" rel="noopener noreferrer">WhatsApp share</a>
-                    <button class="event-button" data-copy-event type="button">Copy link</button>
-                </div>
-                <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
-            </div>
-        </article>
+</article>
     </div>
 </main>
 <footer class="wrap">BhaskarAdvait Mission🎙️</footer>
@@ -375,7 +367,7 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
             var shareDate = date ? date.getAttribute("aria-label") : "";
             var eventTime = card.querySelector(".event-time-text");
             var venue = card.querySelector(".attendee-strip");
-            var registerButton = card.querySelector(".event-actions .primary");
+            var registerButton = card.querySelector(".register-now");
             var registerUrl = registerButton ? registerButton.href : "";
             var eventSummary = "Join us for " + shareTitle + " · " + shareDate +
                 (eventTime && eventTime.textContent ? " · " + eventTime.textContent : "") +
