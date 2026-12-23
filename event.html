@@ -133,6 +133,16 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
 .registration-deadline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:fit-content;margin:14px 0 0;padding:7px 12px;border:1px solid rgba(201,138,11,.22);border-radius:12px;background:#fff8e7;color:var(--muted);font-size:.8rem}
 .registration-deadline span,.registration-deadline time{color:var(--night);font-weight:700}
 @media(prefers-reduced-motion:no-preference){.team-more-icon{animation:teamPlusPulse 3s ease-in-out infinite}@keyframes teamPlusPulse{50%{transform:scale(1.08);box-shadow:0 0 0 5px rgba(103,86,173,.08)}}}
+.event-competition .course-award{margin:14px 0 0;padding:13px 15px;border:1px solid rgba(201,138,11,.3);border-left:4px solid var(--marigold);border-radius:12px;background:linear-gradient(110deg,#fff4d8,#f3f0ff);color:var(--night);font-size:.9rem}
+.course-award strong{color:var(--indigo)}
+@media(prefers-reduced-motion:no-preference){.course-award{animation:eventInfoReveal .6s ease both}}
+.event-competition .course-award{position:relative;overflow:hidden;margin:8px 0 16px}
+@media(prefers-reduced-motion:no-preference){
+    .event-competition .course-award{animation:courseGlow 3.5s ease-in-out infinite}
+    .course-award::after{content:"";position:absolute;top:0;bottom:0;left:-35%;width:25%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none;animation:courseSweep 4.5s ease-in-out infinite}
+    @keyframes courseGlow{50%{box-shadow:0 0 18px rgba(245,179,53,.3)}}
+    @keyframes courseSweep{0%,25%{left:-35%}75%,100%{left:115%}}
+}
 </style>
 </head>
 <body>
@@ -217,8 +227,9 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     <p>Create a reel presenting one climate problem, evidence and a solution.</p>
                     <p>Suggested problems: Meat industry, dairy products, population, private jets.</p>
                     <h3>Awards</h3>
+                    <p class="course-award">Top performers will get free courses like <strong>AI, Power BI, ML, and Web Dev</strong> etc. from IIT Roorkee as well as certificates.</p>
                     <ul>
-                        <li>Competition: Hardcopy certificates for 1st and 2nd rank, in association with E-Summit IIT Roorkee.</li>
+                        <li>Competition: Hardcopy certificates for 1st and 2nd rank, in association with E-Summit IIT Roorkee and special awards.</li>
                         <li>Lucky draw: Two winners receive e-certificates in association with E-Summit IIT Roorkee and exciting awards.</li>
                     </ul>
                     <h4>Audience Awards</h4>
@@ -228,6 +239,7 @@ footer{padding:20px 0 30px;color:var(--muted);font-size:.82rem;text-align:center
                     </ul>
                     <p>Audience awards include e-certificates in association with E-Summit IIT Roorkee and exciting awards.</p>
                     <p><strong>All participants will receive e-certificates in association with E-Summit IIT Roorkee.</strong></p>
+                    
                 </section>
                 <p class="registration-deadline"><span aria-hidden="true">◷</span> Last date to register <time datetime="2026-12-31">31 December 2026</time></p>
                 <div class="event-actions">
