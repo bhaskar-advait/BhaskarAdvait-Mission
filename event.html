@@ -143,23 +143,37 @@ footer { padding:16px 0 90px; color:var(--muted); text-align:center; font-size:.
 .registration-deadline { align-self:center; }
 .registration-action { display:flex; flex-direction:column; gap:7px; width:clamp(230px,25vw,290px); min-width:0; }
 .registration-action .register-now { width:100%; }
-.registration-live { position:relative; padding:10px 14px; border:1px solid #49416e; border-radius:16px; color:#fff; background:linear-gradient(135deg,#17152d,#30295f); box-shadow:0 5px 14px rgba(23,21,45,.16); line-height:1.25; }
+.registration-live { position:relative; padding:12px 14px; border:1px solid rgba(91,225,193,.48); border-radius:17px; color:#fff; background:linear-gradient(135deg,rgba(23,21,45,.93),rgba(48,41,95,.88)); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 5px 18px rgba(23,21,45,.16),0 0 12px rgba(46,190,157,.10); line-height:1.25; }
 .registration-live[hidden] { display:none; }
-.registration-live-label { display:flex; align-items:center; gap:7px; color:#b7efcf; font-size:.65rem; font-weight:800; letter-spacing:.12em; }
-.registration-live-dot { width:8px; height:8px; flex:none; border-radius:50%; background:#46df90; box-shadow:0 0 0 3px rgba(70,223,144,.17); animation:registration-live-pulse 2s ease-in-out infinite; }
-.registration-live-value { margin-top:3px; color:#f7f5ff; font-size:.9rem; font-weight:700; }
-.registration-live-value strong { font-size:1.5rem; font-weight:800; font-variant-numeric:tabular-nums; }
-.registration-live-subtitle { margin:3px 0 0; color:#d8d5ee; font-size:.75rem; }
+.registration-live-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.registration-live-label { display:flex; align-items:center; gap:7px; color:#b7efcf; font-size:.68rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.registration-live-dot { width:8px; height:8px; flex:none; border-radius:50%; background:#46df90; box-shadow:0 0 0 3px rgba(70,223,144,.17); animation:registration-live-pulse 2.6s ease-in-out infinite; }
+.registration-live-value { margin-top:2px; color:#fff; line-height:1; }
+.registration-live-value strong { font-size:clamp(1.9rem,4vw,2.45rem); font-weight:800; font-variant-numeric:tabular-nums; }
+.registration-live-subtitle { margin:3px 0 0; color:#e0dff2; font-size:.75rem; font-weight:600; }
+.registration-avatar-stack { display:flex; align-items:center; padding-left:3px; }
+.registration-avatar-stack span { display:grid; place-items:center; width:28px; height:28px; margin-left:-4px; border:2px solid #292346; border-radius:50%; background:#326a60; color:#d1ffe8; }
+.registration-avatar-stack span:nth-child(2) { background:#385a79; color:#dcf3ff; }
+.registration-avatar-stack span:nth-child(3) { background:#514882; color:#eee6ff; }
+.registration-avatar-stack svg { width:16px; height:16px; }
+.registration-earth-visual { margin:9px 0 0; padding:4px 7px; border:1px solid rgba(91,225,193,.22); border-radius:11px; background:rgba(91,225,193,.08); }
+.registration-earth-visual svg { display:block; width:100%; height:40px; }
+.registration-earth-visual .earth-pulse { animation:registration-earth-pulse 2.4s ease-in-out infinite; }
+.registration-earth-visual .earth-flow { animation:registration-earth-flow 2s linear infinite; }
+.registration-earth-visual .earth-hourglass { transform-box:fill-box; transform-origin:center; animation:registration-hourglass 5s ease-in-out infinite; }
+@keyframes registration-earth-pulse { 50% { opacity:.3; } }
+@keyframes registration-earth-flow { to { stroke-dashoffset:-32; } }
+@keyframes registration-hourglass { 0%,70% { transform:rotate(0); } 90%,100% { transform:rotate(180deg); } }
+@media(prefers-reduced-motion:reduce) { .registration-earth-visual .earth-pulse,.registration-earth-visual .earth-flow,.registration-earth-visual .earth-hourglass { animation:none; } }
+.registration-urgency { margin:7px 0 0; color:#d8d5ee; font-size:.69rem; }
 .registration-live-status { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-@keyframes registration-live-pulse { 50% { box-shadow:0 0 0 5px rgba(70,223,144,.08); } }
-body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 180px) + 12px); }
+@keyframes registration-live-pulse { 50% { box-shadow:0 0 0 5px rgba(70,223,144,.08); opacity:.75; } }
+body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) + 12px); }
 @media(max-width:600px) {
     .registration-bar { flex-direction:column; align-items:center; gap:6px; padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px)); }
     .registration-action { width:min(100%,460px); }
-    .registration-live { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; column-gap:10px; padding:8px 12px; border-radius:13px; }
-    .registration-live-value { margin:0; justify-self:end; text-align:right; }
-    .registration-live-value strong { font-size:1.25rem; }
-    .registration-live-subtitle { grid-column:1 / -1; margin-top:2px; }
+    .registration-live { padding:9px 12px; border-radius:14px; }
+    .registration-live-value strong { font-size:1.9rem; }
 }
 @media(prefers-reduced-motion:reduce) { .registration-live-dot { animation:none; } }
 </style>
@@ -301,9 +315,36 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 180px) +
             <span aria-hidden="true">◷</span> Last date to register <time datetime="2026-12-31">31 December 2026</time></p>
         <div class="registration-action">
             <div id="live-registration-count" class="registration-live" hidden>
-                <div class="registration-live-label"><span class="registration-live-dot" aria-hidden="true"></span> LIVE</div>
-                <div class="registration-live-value" aria-hidden="true"><strong data-registration-number></strong> <span data-registration-label>people registered</span></div>
-                <p class="registration-live-subtitle">Be part of the change. Join them!</p>
+                <div class="registration-live-top">
+                    <div>
+                        <div class="registration-live-label"><span class="registration-live-dot" aria-hidden="true"></span> Live</div>
+                        <div class="registration-live-value" aria-hidden="true"><strong data-registration-number></strong></div>
+                        <p class="registration-live-subtitle">participants registered</p>
+                    </div>
+                    <div class="registration-avatar-stack" aria-hidden="true">
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C9 4 4 8 4 15a5 5 0 0 0 5 5c7 0 11-6 11-16Z"/><path d="M3 21c3-6 7-10 13-13"/></svg></span>
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18Z"/></svg></span>
+                        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2 4-7 9-7 13a7 7 0 0 0 14 0c0-4-5-9-7-13Z"/></svg></span>
+                    </div>
+                </div>
+                <div class="registration-earth-visual" role="img" aria-label="Earth needs urgent action">
+                    <svg viewBox="0 0 240 44" aria-hidden="true" focusable="false">
+                        <g class="earth-pulse" fill="none" stroke="#72e4b9">
+                            <circle cx="24" cy="22" r="19" opacity=".45"/>
+                        </g>
+                        <g stroke="#a1f2ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="24" cy="22" r="15" fill="#245a60"/>
+                            <path d="M10 18l6-5 5 2 2 4-4 3 1 5-4 4-3-6m13-17-2 5 6 3 5-2 4 5-3 4-5 1-2 6-5 4" fill="#65cfa1"/>
+                            <path class="earth-flow" d="M49 22h135" fill="none" stroke="#70dfb5" stroke-dasharray="3 5"/>
+                            <path d="m179 18 6 4-6 4" fill="none" stroke="#70dfb5"/>
+                        </g>
+                        <g class="earth-hourglass" stroke="#b3f5d5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M201 7h24m-24 30h24M204 8c0 8 2 10 9 14-7 4-9 6-9 14m18-28c0 8-2 10-9 14 7 4 9 6 9 14" fill="none"/>
+                            <path d="M207 13h12l-6 7Zm0 20 6-6 6 6Z" fill="#70dfb5" stroke="none"/>
+                        </g>
+                    </svg>
+                </div>
+                <p class="registration-urgency"><time datetime="2026-12-31">Register before 31 December</time></p>
                 <span class="registration-live-status" role="status" aria-live="polite"></span>
             </div>
             <a class="event-button primary register-now" href="https://docs.google.com/forms/d/e/1FAIpQLSe0lcLXtt-4VTskOD2HZlxsyjgkY2KnmlccCPY0jAPVQg_I0Q/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">Register now</a>
@@ -642,10 +683,16 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 180px) +
     var counter = document.getElementById("live-registration-count");
     var bar = counter.closest(".registration-bar");
     var number = counter.querySelector("[data-registration-number]");
-    var label = counter.querySelector("[data-registration-label]");
     var status = counter.querySelector(".registration-live-status");
     var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var shown = 0, target = null, frame = 0;
+    var shown = 0, target = null, frame = 0, hasAppeared = false;
+    var visibilityObserver = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) { return entry.isIntersecting; })) {
+            hasAppeared = true;
+            visibilityObserver.disconnect();
+            if (target !== null) animateCount(target);
+        }
+    }) : null;
 
     function measureBar() {
         document.documentElement.style.setProperty("--registration-bar-height", bar.getBoundingClientRect().height + "px");
@@ -657,31 +704,42 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 180px) +
     }
     measureBar();
 
-    function renderCount(value) {
-        if (target === value) return;
+    function paint(value) {
+        shown = value;
+        number.textContent = value.toLocaleString("en");
+    }
+    function animateCount(value) {
         cancelAnimationFrame(frame);
-        target = value;
-        label.textContent = value === 1 ? "person registered" : "people registered";
-        status.textContent = value.toLocaleString("en") + " " + label.textContent;
-        counter.hidden = false;
-        measureBar();
-        if (reducedMotion.matches) {
-            shown = value;
-            number.textContent = value.toLocaleString("en");
-            return;
-        }
+        if (reducedMotion.matches) { paint(value); return; }
         var from = shown, start = null;
         function tick(time) {
             if (start === null) start = time;
-            var progress = Math.min((time - start) / 650, 1);
-            shown = Math.round(from + (value - from) * (1 - Math.pow(1 - progress, 3)));
-            number.textContent = shown.toLocaleString("en");
-            if (progress < 1) frame = requestAnimationFrame(tick);
+            var fraction = Math.min((time - start) / 650, 1);
+            paint(Math.round(from + (value - from) * (1 - Math.pow(1 - fraction, 3))));
+            if (fraction < 1) frame = requestAnimationFrame(tick);
         }
         frame = requestAnimationFrame(tick);
     }
+    function renderCount(value) {
+        if (target === value) return;
+        target = value;
+        status.textContent = value.toLocaleString("en") + " participants registered.";
+        counter.hidden = false;
+        measureBar();
+        if (!hasAppeared && visibilityObserver) {
+            visibilityObserver.observe(counter);
+        } else {
+            hasAppeared = true;
+            animateCount(value);
+        }
+    }
+    var requestPending = false;
     function updateRegistrationCount() {
-        fetch("https://script.google.com/macros/s/AKfycbxaOKbZZDCm7lTx9VihYu7SYTTMQwTWVEFedKlwne0i2MKwC_Rp18UQnZdQMOkzLAbXcg/exec", { cache: "no-store" })
+        if (requestPending) return;
+        requestPending = true;
+        var controller = "AbortController" in window ? new AbortController() : null;
+        var timeout = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+        fetch("https://script.google.com/macros/s/AKfycbxaOKbZZDCm7lTx9VihYu7SYTTMQwTWVEFedKlwne0i2MKwC_Rp18UQnZdQMOkzLAbXcg/exec", { cache: "no-store", signal: controller ? controller.signal : undefined })
             .then(function (response) {
                 if (!response.ok) throw new Error("Count unavailable");
                 return response.json();
@@ -692,15 +750,24 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 180px) +
             })
             .catch(function () {
                 cancelAnimationFrame(frame);
+                if (visibilityObserver) visibilityObserver.disconnect();
                 counter.hidden = true;
                 target = null;
                 shown = 0;
+                hasAppeared = false;
                 status.textContent = "";
                 measureBar();
+            })
+            .finally(function () {
+                if (timeout !== null) clearTimeout(timeout);
+                requestPending = false;
             });
     }
     updateRegistrationCount();
     setInterval(function () { if (!document.hidden) updateRegistrationCount(); }, 60000);
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) updateRegistrationCount();
+    });
 })();
 </script>
 </body>
