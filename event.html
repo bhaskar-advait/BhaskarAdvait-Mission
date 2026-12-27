@@ -71,8 +71,8 @@ main.wrap { padding:26px 0 calc(94px + env(safe-area-inset-bottom,0px)); }
 .event-body h3 { font:400 1.25rem/1.25 var(--serif); }
 .guest-speaker { background:linear-gradient(135deg,#f5f2ff,#fffaf0)!important; }
 .guest-speaker-top { display:grid; grid-template-columns:minmax(100px,150px) minmax(0,1fr); gap:20px; align-items:center; }
-.guest-speaker-photo { overflow:hidden; aspect-ratio:1; border:2px solid var(--accent); border-radius:17px; background:var(--indigo); }
-.guest-speaker-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.guest-speaker-photo { overflow:hidden; aspect-ratio:4 / 5; border:2px solid var(--accent); border-radius:17px; background:var(--indigo); }
+.guest-speaker-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
 .guest-speaker-label { margin:0 0 4px; color:#77530c; font-size:.75rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
 .guest-speaker-bio p:not(.guest-speaker-label) { margin:3px 0; color:var(--muted); font-size:.92rem; }
 .guest-session { margin-top:18px; padding-top:16px; border-top:1px solid var(--line); }
@@ -227,13 +227,37 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
         </ul>
     </div>
 </section>
+        <section class="guest-speaker" aria-labelledby="guest-khushboo-name">
+            <div class="guest-speaker-top">
+                <div class="guest-speaker-photo"><img src="kb.jpeg" alt="Prof. Khushboo Bhardwaj" loading="lazy"></div>
+                <div class="guest-speaker-bio">
+                    <p class="guest-speaker-label">Guest Speaker</p>
+                    <h3 id="guest-khushboo-name">Prof. Khushboo Bhardwaj</h3>
+                    <p><strong>B.Tech. · M.Tech.</strong></p>
+                    <p>Ph.D. Scholar, MANIT Bhopal</p>
+                    <p>Assistant Professor and Technical Trainer</p>
+                    <p>GATE &amp; UGC-NET Qualified</p>
+                    <p>14+ Years of Professional Experience</p>
+                    <p>Expertise in C, C++, C#, Java, Python, .NET and Prolog · Data Science · Machine Learning · Deep Learning</p>
+                </div>
+            </div>
+            <div class="guest-session">
+                <div class="guest-session-meta"><span>Guidance Session</span><span>30 minutes</span><span>Zoom</span></div>
+                <h4>What’s in the session?</h4>
+                <ul>
+                    <li><strong>Welcome &amp; Speaker Introduction</strong><br>Opening note by Bhaskar Tiwari (Founder, BhaskarAdvait Mission) — Connecting tech skills and AI-era innovation with real-world problem-solving.</li>
+                    <li><strong>Starting &amp; Planning Your Coding Journey in the AI Era</strong><br>Guest Speaker: Prof. Khushboo Bhardwaj. A step-by-step coding roadmap for students, smart use of AI tools, and common beginner mistakes to avoid.</li>
+                    <li><strong>Student Q&amp;A, Feedback Form &amp; Closing</strong><br>Quick Q&amp;A with Prof. Khushboo Bhardwaj.</li>
+                </ul>
+            </div>
+        </section>
         <section class="event-flow" aria-labelledby="event-flow-title">
     <h3 id="event-flow-title">Event Flow</h3>
     <ol class="event-flow-steps">
         <li><span class="flow-number" aria-hidden="true">01</span><div><strong>Phase 1</strong><p>Introduction to the event, followed by a session by Dr. Ajay Kumar Choubey Sir in the Zoom meeting.</p></div></li>
         <li><span class="flow-number" aria-hidden="true">02</span><div><strong>Phase 2</strong><p>The competition will begin, and participants will submit their entries through Google Forms.</p></div></li>
         <li><span class="flow-number" aria-hidden="true">03</span><div><strong>Phase 3</strong><p>Participants will share their reflections in the Zoom meeting.</p></div></li>
-        <li><span class="flow-number" aria-hidden="true">04</span><div><strong>Phase 4</strong><p>Climate Quiz through Google Forms.</p></div></li>
+        <li><span class="flow-number" aria-hidden="true">04</span><div><strong>Phase 4</strong><p>Climate Quiz through Google Forms and Guidance Session by Prof. Khushboo Bhardwaj in the Zoom meeting.</p></div></li>
         <li><span class="flow-number" aria-hidden="true">05</span><div><strong>Final Phase</strong><p>Award ceremony and winner announcements in the Zoom meeting.</p></div></li>
     </ol>
 </section>
