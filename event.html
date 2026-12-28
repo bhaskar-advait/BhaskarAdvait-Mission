@@ -195,6 +195,15 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
 @keyframes climate-quiz-spark { 50% { opacity:.45; } }
 @media(max-width:480px) { .climate-quiz-content { gap:8px; } .climate-quiz-art { width:60px; } }
 @media(prefers-reduced-motion:reduce) { .climate-quiz-art .quiz-orbit,.climate-quiz-art .quiz-spark { animation:none; } }
+
+/* Climate Quiz sharing */
+.event-body section.climate-quiz { scroll-margin-top:16px; }
+.climate-quiz-share { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.climate-quiz-share a,.climate-quiz-share button { display:inline-flex; align-items:center; justify-content:center; padding:7px 12px; border:1px solid rgba(202,255,220,.45); border-radius:999px; font:700 .8rem var(--sans); cursor:pointer; text-decoration:none; }
+.climate-quiz-share-whatsapp { background:#b9f4c8; color:#123b2c; }
+.climate-quiz-share .climate-quiz-copy { background:transparent; color:#e2ffe9; }
+.climate-quiz-share-status { margin:5px 0 0; color:#d3f9df; font-size:.75rem; overflow-wrap:anywhere; }
+.climate-quiz-share-status:empty { display:none; }
 </style>
 </head>
 <body>
@@ -297,12 +306,17 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
             </div>
         </section>
         <!-- 🟩 CLIMATE QUIZ SETTINGS: change "on" to "off" to hide. Paste your Slido link in data-slido-url. -->
-        <section class="climate-quiz" aria-labelledby="climate-quiz-title" data-quiz-status="on" data-slido-url="https://app.sli.do/event/bFYPWn48mvtbmWbGRD8h9T/embed/polls/dab96b26-7e7f-45dc-bbbc-7a08d4af00b8" hidden>
+        <section id="climate-quiz" class="climate-quiz" aria-labelledby="climate-quiz-title" data-quiz-status="on" data-slido-url="https://app.sli.do/event/bFYPWn48mvtbmWbGRD8h9T/embed/polls/dab96b26-7e7f-45dc-bbbc-7a08d4af00b8" hidden>
             <div class="climate-quiz-content">
                 <div>
                     <p class="climate-quiz-kicker">Climate Quiz</p>
                     <h3 id="climate-quiz-title">Real change starts from within</h3>
                     <a class="climate-quiz-button" aria-disabled="true" tabindex="-1">Take the challenge <span aria-hidden="true">→</span></a>
+                    <div class="climate-quiz-share" aria-label="Share Climate Quiz">
+                        <a class="climate-quiz-share-whatsapp" href="https://wa.me/?text=Climate%20Quiz%20%E2%80%94%20Real%20change%20starts%20from%20within%0Ahttps%3A%2F%2Fbhaskar-advait.github.io%2FBhaskarAdvait-Mission%2Fevent.html%23climate-quiz" target="_blank" rel="noopener noreferrer">WhatsApp share</a>
+                        <button class="climate-quiz-copy" type="button">Copy link</button>
+                    </div>
+                    <p class="climate-quiz-share-status" role="status" aria-live="polite"></p>
                 </div>
                 <div class="climate-quiz-art" aria-hidden="true">
                     <svg viewBox="0 0 100 100" fill="none">
@@ -319,6 +333,32 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
                 var section = document.currentScript.closest(".climate-quiz");
                 if (!section || section.dataset.quizStatus.trim().toLowerCase() !== "on") return;
                 var button = section.querySelector(".climate-quiz-button");
+                var shareUrl = "https://bhaskar-advait.github.io/BhaskarAdvait-Mission/event.html#climate-quiz";
+                var copyButton = section.querySelector(".climate-quiz-copy");
+                var shareStatus = section.querySelector(".climate-quiz-share-status");
+                copyButton.addEventListener("click", async function () {
+                    try {
+                        if (!navigator.clipboard || !window.isSecureContext) throw new Error("Clipboard unavailable");
+                        await navigator.clipboard.writeText(shareUrl);
+                        shareStatus.textContent = "Quiz link copied.";
+                    } catch (error) {
+                        var field = document.createElement("textarea");
+                        field.value = shareUrl;
+                        field.style.position = "fixed";
+                        field.style.left = "-9999px";
+                        document.body.appendChild(field);
+                        try {
+                            field.select();
+                            if (!document.execCommand("copy")) throw new Error("Copy failed");
+                            shareStatus.textContent = "Quiz link copied.";
+                        } catch (copyError) {
+                            shareStatus.textContent = "Copy this link: " + shareUrl;
+                        } finally {
+                            field.remove();
+                            copyButton.focus();
+                        }
+                    }
+                });
                 try {
                     var url = new URL(section.dataset.slidoUrl);
                     if (url.protocol === "https:") {
