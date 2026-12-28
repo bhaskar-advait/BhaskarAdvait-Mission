@@ -176,6 +176,25 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
     .registration-live-value strong { font-size:1.9rem; }
 }
 @media(prefers-reduced-motion:reduce) { .registration-live-dot { animation:none; } }
+
+
+/* 🟩 CLIMATE QUIZ — green animated section */
+.event-body section.climate-quiz { background:radial-gradient(ellipse at 90% 20%,rgba(105,213,151,.22),transparent 45%),linear-gradient(135deg,#113d32,#175343); border:1px solid #4d9e76; color:#f0fff5; box-shadow:0 7px 20px rgba(22,83,57,.14); }
+.event-body section.climate-quiz[hidden] { display:none; }
+.climate-quiz-content { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.climate-quiz .climate-quiz-kicker { margin:0 0 5px; color:#b8f3ce; font-size:.73rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+.event-body .climate-quiz h3 { color:#fff; font:400 clamp(1.45rem,3.5vw,2rem)/1.15 var(--serif); margin:0 0 14px; }
+.climate-quiz-button { display:inline-flex; align-items:center; gap:9px; padding:9px 15px; border-radius:999px; background:#b9f4c8; color:#123b2c; font-size:.9rem; font-weight:800; text-decoration:none; }
+.climate-quiz-button:not([aria-disabled="true"]):hover { background:#dbffe4; }
+.climate-quiz-button[aria-disabled="true"] { opacity:.72; cursor:default; }
+.climate-quiz-art { width:clamp(66px,14vw,112px); flex:none; color:#9be9b5; }
+.climate-quiz-art svg { display:block; width:100%; }
+.climate-quiz-art .quiz-orbit { transform-origin:50px 50px; animation:climate-quiz-orbit 18s linear infinite; }
+.climate-quiz-art .quiz-spark { animation:climate-quiz-spark 2.4s ease-in-out infinite; }
+@keyframes climate-quiz-orbit { to { transform:rotate(360deg); } }
+@keyframes climate-quiz-spark { 50% { opacity:.45; } }
+@media(max-width:480px) { .climate-quiz-content { gap:8px; } .climate-quiz-art { width:60px; } }
+@media(prefers-reduced-motion:reduce) { .climate-quiz-art .quiz-orbit,.climate-quiz-art .quiz-spark { animation:none; } }
 </style>
 </head>
 <body>
@@ -277,7 +296,43 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
                     </div>
             </div>
         </section>
-        <section class="event-competition awards-section" aria-label="Awards"><h3>Awards</h3>
+        <!-- 🟩 CLIMATE QUIZ SETTINGS: change "on" to "off" to hide. Paste your Slido link in data-slido-url. -->
+        <section class="climate-quiz" aria-labelledby="climate-quiz-title" data-quiz-status="on" data-slido-url="https://app.sli.do/event/bFYPWn48mvtbmWbGRD8h9T/embed/polls/dab96b26-7e7f-45dc-bbbc-7a08d4af00b8" hidden>
+            <div class="climate-quiz-content">
+                <div>
+                    <p class="climate-quiz-kicker">Climate Quiz</p>
+                    <h3 id="climate-quiz-title">Real change starts from within</h3>
+                    <a class="climate-quiz-button" aria-disabled="true" tabindex="-1">Take the challenge <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="climate-quiz-art" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" fill="none">
+                        <circle class="quiz-orbit" cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5"/>
+                        <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="2"/>
+                        <ellipse cx="50" cy="50" rx="13" ry="30" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M20 50h60M25 34h50M25 66h50" stroke="currentColor" stroke-width="1.5"/>
+                        <circle class="quiz-spark" cx="83" cy="19" r="4" fill="currentColor"/>
+                    </svg>
+                </div>
+            </div>
+            <script>
+            (function () {
+                var section = document.currentScript.closest(".climate-quiz");
+                if (!section || section.dataset.quizStatus.trim().toLowerCase() !== "on") return;
+                var button = section.querySelector(".climate-quiz-button");
+                try {
+                    var url = new URL(section.dataset.slidoUrl);
+                    if (url.protocol === "https:") {
+                        button.href = url.href;
+                        button.target = "_blank";
+                        button.rel = "noopener noreferrer";
+                        button.removeAttribute("aria-disabled");
+                        button.removeAttribute("tabindex");
+                    }
+                } catch (error) { /* Link stays disabled until a valid URL is added. */ }
+                section.hidden = false;
+            })();
+            </script>
+        </section><section class="event-competition awards-section" aria-label="Awards"><h3>Awards</h3>
                     <p class="course-award">Top performers will get free courses like <strong>AI, Power BI, ML, and Web Dev</strong> etc. from IIT Roorkee as well as certificates.</p>
                     <ul>
                         <li>Competition: Hardcopy certificates for 1st and 2nd rank, in association with E-Summit IIT Roorkee and special awards.</li>
