@@ -206,6 +206,39 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
 .climate-quiz-share-status:empty { display:none; }
 .event-team-photo-frame { display:block; width:44px; height:44px; flex:0 0 44px; overflow:hidden; border:1px solid var(--line); } .event-team-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:center top; transform:scale(1.12); transform-origin:center 25%; }
 .event-team-photo-brij { object-position:center 60%; }
+
+/* Coordinator recognition */
+.awards-section .coordinator-award {
+    margin-top:20px; padding:clamp(15px,3vw,22px);
+    border:1px solid #b9afe4; border-left:4px solid #6852ae; border-radius:15px;
+    background:linear-gradient(135deg,#f1edff,#fff);
+    box-shadow:0 5px 16px rgba(61,43,121,.09);
+}
+.awards-section .coordinator-award .coordinator-award-label {
+    display:inline-block; margin:0 0 3px; padding:4px 9px; border-radius:999px;
+    background:#e2dcfa; color:#493682; font-size:.7rem; font-weight:800;
+    letter-spacing:.07em; text-transform:uppercase;
+}
+.awards-section .coordinator-award h4 { margin:5px 0 8px; color:#352660; }
+.awards-section .coordinator-award p:last-child { margin-bottom:0; }
+
+/* Award trophy images */
+.awards-section .special-awards-layout {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(110px,30%);
+    align-items:center; gap:16px;
+}
+.awards-section .award-trophy-image {
+    display:block; width:100%; height:auto; max-height:200px; object-fit:contain; justify-self:center;
+}
+.awards-section .coordinator-award {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(65px,95px); align-items:center; gap:16px;
+}
+.awards-section .coordinator-award .award-trophy-image { max-width:95px; max-height:160px; }
+@media(max-width:600px) {
+    .awards-section .special-awards-layout,.awards-section .coordinator-award { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .awards-section .special-awards-layout .award-trophy-image { width:min(100%,240px); }
+    .awards-section .coordinator-award .award-trophy-image { width:80px; height:140px; }
+}
 </style>
 </head>
 <body>
@@ -378,16 +411,24 @@ body > footer.wrap { padding-bottom:calc(var(--registration-bar-height, 200px) +
     <h3>Awards</h3>
     <h4>1. Top 3 Winners</h4>
     <p class="course-award">Free courses &amp; Certificates offered by IIT Roorkee (e.g., Data Science and other skill-based courses).</p>
-    <h4>2. Special Awards</h4>
+    <div class="special-awards-layout"><div class="special-awards-copy"><h4>2. Special Awards</h4>
     <p>The following winners will receive a <strong>Trophy + Hardcopy of Certificate</strong> in association with E-Summit IIT Roorkee:</p>
     <ul>
         <li>Most Curious Mind Award</li>
         <li>Best Reel Award</li>
         <li>Best AI Art Award</li>
-    </ul>
+        
+    </ul></div><img class="award-trophy-image" src="par.png" alt="Trophies for Best AI Art, Best Reel and Most Curious Mind" loading="lazy" decoding="async"></div>
     <h4>3. Lucky Draw Winners</h4>
     <p>2 Lucky Draw Winners will receive E-Certificates + Exciting Prizes.</p>
-    <p><strong>All participants will receive E-Certificate in association with E-Summit, IIT Roorkee.</strong></p>
+    <p class="course-award"><strong>All participants will receive E-Certificate in association with E-Summit, IIT Roorkee.</strong></p>
+    <div class="coordinator-award" role="region" aria-labelledby="coordinator-award-title"><div class="coordinator-award-copy">
+        <p class="coordinator-award-label">For Coordinators</p>
+        <h4 id="coordinator-award-title">Best Coordinator Award</h4>
+    <p><strong>Trophy + Hardcopy Certificate</strong> in association with E-Summit IIT Roorkee.</p>
+    <p class="course-award"><em>All coordinators will receive a hardcopy certificate of appreciation in association with E-Summit IIT Roorkee.</em></p>
+    </div><img class="award-trophy-image" src="co.png" alt="Best Coordinator Award trophy" loading="lazy" decoding="async"></div>
+    
 </section>
         <section class="people-section" aria-labelledby="people-title">
             <h2 id="people-title">Organizers &amp; Coordinators</h2>
